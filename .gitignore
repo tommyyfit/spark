@@ -1,0 +1,11 @@
+/out/
+/dist/
+/.wrangler/
+.env*
+.dev.vars*
+*.pem
+*.sparkbackup
+spark-journal*.json
+*.pyc
+__pycache__/
+.DS_Store
