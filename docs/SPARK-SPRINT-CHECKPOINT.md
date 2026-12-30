@@ -19,3 +19,5 @@
 
 - 12:40 CET: Pages run 52742222713 SUCCESS. Public HTTPS returned 200; index.html, app.v0.5.6.js, sw.js and manifest all byte-identical to independently tested build. Direct external Chromium smoke was blocked by ERR_EMPTY_RESPONSE in this runtime; real local Chromium tests against exact same bytes passed. Next cycle 13:09 CET.
 - User requested an individual visual PDF per actual cycle and a combined PDF at the deadline; verified Drive folder https://drive.google.com/drive/folders/1BThuu0_D4VitxK2OrAQZboPKO7dVwW_n. Use synthetic/test screenshots, actual commits and tests, clear before/after, no invented progress. Preserve original PDFs and merge at end.
+
+- Cycle 1 PDF complete: https://drive.google.com/file/d/1IDVYjuo_e3pBMDDST1xRKuLdQtnfgsWN/view (3 pages, 505840 bytes, SHA256 73a8b030ae531de00779c527d65793083b4f0486aa3235faadcd9ed6ea114f85 verified Drive metadata). Next cycle use same PDF style and deduplicate by cycle number. Existing automation was updated in place, schedule unchanged, next 13:09 CET.
