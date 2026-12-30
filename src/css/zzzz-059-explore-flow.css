@@ -1,0 +1,24 @@
+/* Desktop shows both sections side by side. In the stacked layout expose
+   the second section without a second panel, a filter, or hiding any content. */
+#view-explore > .page-top .explore-tools-jump {
+  display:none;
+}
+@media (width < 1180px) {
+  #view-explore > .page-top .explore-tools-jump {
+    display:inline-flex; align-items:center; gap:.4em; flex:0 0 auto;
+    min-height:44px; margin:0; padding:0 .45rem; border:0;
+    border-radius:.4rem; background:transparent; color:var(--space-text);
+    font:600 .85rem/1.35 var(--spark050-sans,system-ui);
+    text-underline-offset:.25em;
+  }
+  #view-explore .explore-tools-jump .spark-icon {
+    width:1rem;height:1rem;transform:rotate(90deg);color:var(--space-accent);
+  }
+  #view-explore :is(.explore-tools-jump,#sparkOtherToolsTitle):focus-visible {
+    outline:2px solid currentColor;outline-offset:3px;
+  }
+  #view-explore #sparkOtherToolsTitle {scroll-margin-block-start:.75rem}
+}
+@media (width < 1180px) and (hover:hover) {
+  #view-explore > .page-top .explore-tools-jump:hover {text-decoration:underline}
+}

@@ -184,7 +184,7 @@ function syncFocusDurationUI() {
   });
 }
 
-function updateFocus() {
+function renderFocusClock() {
   const remaining = Math.max(0, Math.ceil(Number(focusSeconds) || 0));
   const total = focusTotalSeconds();
   const pct = Math.round(((total - remaining) / total) * 100);
@@ -192,6 +192,12 @@ function updateFocus() {
   $('#focusTimer').setAttribute('aria-label', `${Math.floor(remaining / 60)} minutes ${remaining % 60} seconds remaining`);
   $('#focusProgress').style.width = `${Math.max(0, Math.min(100, pct))}%`;
   $('#focusProgressTrack')?.setAttribute('aria-valuenow', String(Math.max(0, Math.min(100, pct))));
+}
+
+// Re-sync all focus controls on startup, restore, reset, or selection changes.
+// A running timer changes only its clock and progress indicator.
+function updateFocus() {
+  renderFocusClock();
   syncFocusDurationUI();
 }
 
@@ -232,7 +238,7 @@ function resetFocusRuntime({ announce = false } = {}) {
 function tickFocus() {
   if (!focusDeadline || focusCompleting) return;
   const nextSeconds = Math.max(0, Math.ceil((focusDeadline - Date.now()) / 1000));
-  if (nextSeconds !== focusSeconds) { focusSeconds = nextSeconds; updateFocus(); }
+  if (nextSeconds !== focusSeconds) { focusSeconds = nextSeconds; renderFocusClock(); }
   if (focusSeconds > 0) return;
 
   const completedMinutes = Math.max(1, Number(state.focusDuration) || 5);
@@ -294,8 +300,8 @@ $('#startFocus').addEventListener('click', () => {
   }
   focusDeadline = Date.now() + focusSeconds * 1000;
   haptic(7);
-  setFocusRunningUI(true, `Stay with one thing for ${state.focusDuration} minutes.`);
   focusTimerId = setInterval(tickFocus, 250);
+  setFocusRunningUI(true, `Stay with one thing for ${state.focusDuration} minutes.`);
   startFocusAudio();
   tickFocus();
 });

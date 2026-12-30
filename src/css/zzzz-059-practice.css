@@ -1,0 +1,44 @@
+/* Guided Pause: first choose a practice and a length, then act. No new motion or storage. */
+body.v25-premium-liquid.v30-clean #mindfulDialog .practice-picker {
+  margin-block:14px 10px; padding:0; border:1px solid var(--space-line);
+  border-radius:12px; background:var(--space-elevated); color:var(--space-text);
+}
+#mindfulDialog[data-session]:not([data-session="ready"]) .practice-picker {display:none}
+body.v25-premium-liquid.v30-clean #mindfulDialog .practice-picker > summary {
+  display:flex; align-items:center; gap:8px; min-height:48px; padding:8px 12px;
+  cursor:pointer; list-style:none; color:inherit; font:500 .9rem/1.35 system-ui,sans-serif;
+}
+#mindfulDialog .practice-picker > summary::-webkit-details-marker {display:none}
+#mindfulDialog .practice-picker > summary > span {color:var(--space-muted)}
+#mindfulDialog .practice-picker > summary strong {margin-inline-start:auto; text-align:end; font-weight:650;}
+#mindfulDialog .practice-picker > summary svg {width:18px;height:18px;flex:none}
+#mindfulDialog .practice-picker[open] > summary svg {transform:rotate(180deg)}
+#mindfulDialog .practice-picker > summary:focus-visible {outline:3px solid currentColor;outline-offset:2px;border-radius:10px}
+body.v25-premium-liquid.v30-clean #mindfulDialog .practice-picker .mindful-modes {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));
+  padding:0 10px 10px;margin:0;
+}
+body.v25-premium-liquid.v30-clean #mindfulDialog .practice-picker .mindful-modes label > span {
+  display:flex;justify-content:start;align-items:center;text-align:start;gap:7px;padding:7px 9px;
+}
+body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="ready"] #mindfulDurations {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0;
+}
+body.v25-premium-liquid.v30-clean #mindfulDialog #mindfulDurations label > span {padding:5px 2px; min-width:0; font-size:.82rem;}
+body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="ready"] .mindful-stage {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading time" "prompt prompt";
+  align-items:center;gap:7px 12px;text-align:start;padding:13px 15px;margin-top:12px;
+}
+#mindfulDialog[data-session="ready"] .mindful-stage :is(.mindful-phase,.mindful-timer-ring,.mindful-track),
+#mindfulDialog[data-session="ready"] .mindful-timer-face::before {display:none}
+#mindfulDialog[data-session="ready"] .mindful-timer-face {grid-area:time;display:block;width:auto;height:auto;margin:0;}
+body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="ready"] #mindfulTime {font:600 .94rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;}
+body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="ready"] #mindfulPromptTitle {grid-area:heading;font:600 1rem/1.35 system-ui,sans-serif;margin:0}
+body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="ready"] #mindfulPrompt {grid-area:prompt;text-align:start;max-width:none;margin:0;}
+body.v25-premium-liquid.v30-clean #mindfulDialog .mindful-actions {margin:8px 0 15px;padding:0;border:0;gap:8px}
+body.v25-premium-liquid.v30-clean #mindfulDialog .mindful-actions button {min-height:44px}
+@media (max-width:575px) {
+  body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="running"] .mindful-stage,
+  body.v25-premium-liquid.v30-clean #mindfulDialog[data-session="paused"] .mindful-stage {padding:16px 13px}
+  #mindfulDialog:is([data-session="running"],[data-session="paused"]) .mindful-timer-face {width:90px;height:90px}
+}

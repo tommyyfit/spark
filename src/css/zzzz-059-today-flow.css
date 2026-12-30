@@ -1,0 +1,44 @@
+/* Today: keep the one-minute action first. Inside the optional chooser, give
+   direct selection and time-based matching independent, easily reached places. */
+#view-dashboard #sparkPauseTitle { scroll-margin-block-start:90px; }
+#view-dashboard #sparkPauseTitle:focus-visible {
+  outline:2px solid var(--space-accent); outline-offset:3px; border-radius:3px;
+}
+#view-dashboard .today-time-shortcut {
+  display:inline-flex; align-items:center; gap:5px; min-height:44px;
+  margin:0; border:0; padding:4px 0; background:none; color:var(--space-accent);
+  font:600 14px/1.35 var(--font-sans,system-ui,sans-serif);
+  text-decoration:underline; text-underline-offset:.2em; cursor:pointer;
+}
+#view-dashboard .today-time-shortcut svg { width:14px; height:14px; flex:none; }
+#view-dashboard .today-time-shortcut:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+#view-dashboard .today-pick-actions { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; }
+#view-dashboard .today-pick-actions .today-pick-toggle { padding-inline:0; }
+@media (min-width:1024px) {
+  @supports selector(details::details-content) {
+    #view-dashboard .pause-room-more[open]::details-content {
+      display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+      align-items:start; gap:clamp(20px,2.4vw,36px);
+      padding:4px clamp(16px,2vw,26px) clamp(18px,2vw,28px);
+    }
+    body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-more .pause-room-choices {
+      padding:12px 0 0!important; min-width:0;
+    }
+    #view-dashboard .pause-room-more .pause-room-grid {
+      grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px;
+    }
+    body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-more .spark-pause {
+      min-width:0; margin:0; padding:clamp(16px,1.5vw,22px);
+    }
+    #view-dashboard .pause-room-more .spark-v40-choices {grid-template-columns:repeat(3,minmax(0,1fr));}
+    #view-dashboard .today-time-shortcut {display:none;}
+  }
+}
+@media (max-width:620px) {
+  #view-dashboard .pause-room-more .today-pick-head {align-items:start; gap:0 12px;}
+  #view-dashboard .today-pick-actions {justify-content:start;}
+}
+@media (forced-colors:active) {
+  #view-dashboard .today-time-shortcut {color:LinkText;}
+  #view-dashboard #sparkPauseTitle:focus-visible {outline-color:Highlight;}
+}

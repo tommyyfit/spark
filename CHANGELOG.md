@@ -1,5 +1,12 @@
 # Release history
 
+## 0.5.9 — 2026-12-30
+
+- Made Today’s optional practice chooser easier to scan, with side-by-side choices on wider screens and a direct shortcut to time-based matching on phones.
+- Added a keyboard-accessible shortcut to Everyday tools in the stacked Explore layout, retaining all practices.
+- Reorganized Guided Pause: a compact practice selector, all five lengths, clear Start and Stop before sound settings, and unchanged session and privacy behavior.
+- Fixed Focus duration controls so they are disabled immediately when a session begins and no longer receive unnecessary attribute updates on every timer tick.
+
 ## 0.5.8 — 2026-12-30
 
 - Simplified the footer into a quiet, accessible version link without a surrounding box; refined its layout on phones, tablets and desktops.
