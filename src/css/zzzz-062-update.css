@@ -1,0 +1,7 @@
+/* Keep recovery instructions beside the action in About & updates, not in a toast. */
+.settings-app #sparkCheckUpdateStatus:not([hidden]){
+  margin:2px 0 8px; padding:9px 13px;
+  border-inline-start:2px solid var(--space-accent,currentColor);
+  color:var(--space-text,inherit);
+  line-height:1.55; overflow-wrap:anywhere;
+}

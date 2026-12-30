@@ -1,70 +1,82 @@
-/* SPARK V43.2 — optional protection against browser storage eviction.
-   No new data or analytics are collected. Never call persist() automatically. */
+/* Local, optional browser storage controls. Read permission status only;
+   request persistence and estimate site usage only on their respective clicks. */
 (() => {
   const status = document.getElementById('sparkV432StorageStatus');
   const requestButton = document.getElementById('sparkV432StorageRequest');
   const capacity = document.getElementById('sparkV433StorageCapacity');
   const checkCapacity = document.getElementById('sparkV433StorageCheck');
+  const storage = navigator.storage;
   if (capacity && checkCapacity) {
+    const canEstimate = typeof storage?.estimate === 'function';
+    const unavailable = 'Site usage is unavailable in this browser.';
+    if (!canEstimate) {
+      capacity.textContent = unavailable;
+      checkCapacity.hidden = true;
+    }
     checkCapacity.addEventListener('click', async () => {
-      if (typeof navigator.storage?.estimate !== 'function') {
-        capacity.textContent = 'Storage capacity information is unavailable in this browser. Keep a separate backup.';
-        return;
-      }
+      if (!canEstimate) { capacity.textContent = unavailable; return; }
+      if (checkCapacity.disabled) return;
       checkCapacity.disabled = true;
-      capacity.textContent = 'Checking browser storage capacity…';
+      capacity.textContent = 'Checking this site’s browser storage…';
       try {
-        const estimate = await navigator.storage.estimate();
-        const used = Number(estimate?.usage);
-        const quota = Number(estimate?.quota);
-        if (!Number.isFinite(used) || !Number.isFinite(quota) || quota <= 0 || used < 0) {
-          capacity.textContent = 'The browser did not provide a reliable storage estimate. Keep a separate backup.';
+        const { usage, quota } = (await storage.estimate()) || {};
+        // Missing properties, nulls and impossible totals must not read as 0%.
+        if (!Number.isFinite(usage) || !Number.isFinite(quota) || quota <= 0 || usage < 0 || usage > quota) {
+          capacity.textContent = 'The browser did not provide a reliable site storage estimate.';
         } else {
-          const percent = Math.min(100, Math.max(0, Math.round(100 * used / quota)));
-          capacity.textContent = `Estimated site storage usage: ${percent}% of the browser-reported quota. This is approximate and does not guarantee your data will be retained. ${percent >= 80 ? 'Storage is nearing its reported limit; export a backup.' : 'Keep a separate backup file.'}`;
+          const fraction = usage / quota;
+          const percent = fraction > 0 && fraction < .01 ? 'Less than 1' : String(Math.round(100 * fraction));
+          capacity.textContent = percent + '% of this site’s browser allowance is used (estimate). ' +
+            (fraction >= .8 ? 'Near the reported limit; export a backup.' : 'This is not your device’s free space.');
         }
       } catch {
-        capacity.textContent = 'Storage usage could not be checked. Your data has not been changed.';
+        capacity.textContent = 'Site usage could not be checked. Try again if you like.';
       } finally {
         checkCapacity.disabled = false;
       }
     });
   }
   if (!status || !requestButton) return;
-  const storage = navigator.storage;
-  if (!storage || typeof storage.persisted !== 'function' || typeof storage.persist !== 'function') {
-    status.textContent = 'This browser does not offer a storage-protection control here. Export a backup file regularly.';
+  const canRequest = typeof storage?.persist === 'function';
+  const unavailable = 'This browser does not offer a protection request here.';
+  if (typeof storage?.persisted !== 'function') {
+    status.textContent = unavailable;
     requestButton.hidden = true;
     return;
   }
+  requestButton.hidden = true;
   async function refresh() {
     try {
-      const granted = await storage.persisted();
-      if (granted) {
-        status.textContent = 'Storage protection is enabled for this site. Keep a separate backup for device loss or manual deletion.';
+      const current = await storage.persisted();
+      if (current === true) {
+        status.textContent = 'Protection is enabled. The browser should not clear this site automatically when space runs low.';
         requestButton.hidden = true;
       } else {
-        status.textContent = 'Browser data may be cleared automatically when storage is low. You can request extra protection.';
-        requestButton.hidden = false;
+        const state = current === false ? 'Protection is off.' : 'Protection status is unknown.';
+        status.textContent = state + ' ' + (canRequest ? 'Your browser decides whether to grant it.' : unavailable);
+        requestButton.hidden = !canRequest;
       }
     } catch {
-      status.textContent = 'Could not check browser storage protection. Your existing data has not been changed.';
-      requestButton.hidden = false;
+      status.textContent = 'Could not check the current protection status. ' + (canRequest ? 'You can still ask your browser for protection.' : unavailable);
+      requestButton.hidden = !canRequest;
     }
   }
   requestButton.addEventListener('click', async () => {
+    if (!canRequest || requestButton.hidden || requestButton.disabled) return;
     requestButton.disabled = true;
-    status.textContent = 'Requesting storage protection from your browser…';
+    status.textContent = 'Requesting protection from your browser…';
     try {
       const granted = await storage.persist();
-      if (granted) {
-        status.textContent = 'Storage protection was granted. Keep a separate backup for device loss or manual deletion.';
+      if (granted === true) {
+        status.textContent = 'Protection granted. The browser should not clear this site automatically when space runs low.';
         requestButton.hidden = true;
+      } else if (granted === false) {
+        status.textContent = 'The browser did not grant protection. This request did not delete your data.';
       } else {
-        status.textContent = 'The browser did not grant storage protection. Your data remains available here; export a backup file regularly.';
+        status.textContent = 'The browser did not confirm whether protection was granted.';
       }
     } catch {
-      status.textContent = 'The request could not be completed. Existing data has not been changed; please keep a separate backup.';
+      status.textContent = 'The request could not be completed. Your saved data has not been changed.';
     } finally {
       requestButton.disabled = false;
     }

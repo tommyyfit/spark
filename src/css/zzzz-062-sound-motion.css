@@ -1,0 +1,34 @@
+/* Same native controls and On/Off labels as Personalisation. These four
+   feedback controls now ship in the initial document, not generated rows. */
+#view-settings .spark-feedback-choices {
+  margin: 4px 0 0;
+}
+#view-settings .spark-feedback-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 3px 2px;
+}
+#view-settings .spark-feedback-choice + .spark-feedback-choice {
+  border-block-start: 1px solid var(--space-line);
+}
+#view-settings .spark-feedback-choice .spark-pref-copy {
+  max-width: 56ch;
+}
+#view-settings .spark-feedback-choice .spark-motion-reduced {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-settings .spark-feedback-choice .spark-motion-usual { display: none; }
+  #view-settings .spark-feedback-choice .spark-motion-reduced { display: inline; }
+}
+@media (min-width: 1050px) {
+  #view-settings .spark-feedback-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+  }
+  #view-settings .spark-feedback-choice:nth-child(2) { border-block-start: 0; }
+}

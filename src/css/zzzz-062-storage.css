@@ -1,0 +1,34 @@
+/* Two different questions: can the browser protect this site, and how much
+   of its allowance is used? Keep their actions beside the relevant answer. */
+#view-settings .spark-v432-storage {
+  margin:2px 0 16px; padding:clamp(12px,2vw,20px); gap:14px;
+  color:var(--space-text); border:1px solid var(--space-line);
+  background:var(--space-surface); border-radius:14px;
+}
+#view-settings .spark-v432-storage-heading {align-items:start;gap:10px;}
+#view-settings .spark-v432-storage-heading>span {
+  width:32px;height:32px;color:var(--space-accent);background:var(--space-elevated);
+}
+#view-settings .spark-v432-storage-heading h4 {
+  font-size:1.04rem!important;line-height:1.35!important;margin:0 0 3px;color:var(--space-text);
+}
+#view-settings .spark-storage-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;}
+#view-settings .spark-storage-option {
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;
+  margin:0;padding:12px;background:var(--space-elevated);border-radius:9px;
+}
+#view-settings .spark-storage-option h5 {
+  margin:0;color:var(--space-text);font:650 .92rem/1.35 var(--spark050-sans,system-ui);
+}
+#view-settings .spark-v432-storage :is(p,small),#view-settings #sparkV432StorageStatus {
+  padding:0;background:transparent;color:var(--space-muted);line-height:1.45;font-size:.86rem;
+}
+#view-settings .spark-v432-storage :is(#sparkV432StorageRequest,#sparkV433StorageCheck) {
+  min-height:44px;min-width:44px;max-width:100%;margin-top:auto;padding:6px 12px;color:var(--space-text);
+  border:1px solid var(--space-line);border-radius:8px;background:var(--space-surface);
+  font:600 .85rem/1.35 var(--spark050-sans,system-ui);text-align:start;
+}
+#view-settings .spark-v432-storage button:focus-visible {outline:2px solid var(--space-accent);outline-offset:2px;}
+@media (max-width:520px) {
+  #view-settings .spark-v432-storage :is(#sparkV432StorageRequest,#sparkV433StorageCheck) {width:100%;text-align:center;}
+}

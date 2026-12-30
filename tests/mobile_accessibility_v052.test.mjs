@@ -93,7 +93,7 @@ test('Optional writing is preserved while stepping but cleared on close; origina
 test('Sources dialog retains its own heading and returns focus to its launcher',()=>{
   const {dialog,content,triggers,focused}=mount();
   triggers[2].click();
-  assert.equal(focused().textContent,'What these practices are based on');
+  assert.equal(focused().textContent,'Privacy & sources');
   assert.equal(content.querySelector('.spark-tool-count'),undefined);
   dialog.close();
   assert.equal(focused(),triggers[2]);

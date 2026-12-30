@@ -117,11 +117,6 @@ function v26InjectUI() {
         </div>
       </div>
     `);
-    const soundRow = $('#settingSound')?.closest('.setting-row');
-    soundRow?.insertAdjacentHTML('afterend', `
-      <div class="setting-row v26-setting-row"><div><b>Haptic Feedback</b><small>Light vibration on progress and completion</small></div><label class="switch"><input id="settingHaptics" type="checkbox" checked aria-label="Haptic feedback"><span></span></label></div>
-      <div class="setting-row v26-setting-row"><div><b>Interface sounds</b><small>Play a tone when you press a button</small></div><label class="switch"><input id="settingSoundDesign" type="checkbox" checked aria-label="Interface micro sounds"><span></span></label></div>
-    `);
   }
 
   if (!$('#v26StoryPanel')) {
