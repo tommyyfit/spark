@@ -1,0 +1,24 @@
+/* Recovery defaults prioritise actual backup actions, with diagnostics optional. */
+#view-settings .backup-settings-card {grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px;}
+#view-settings .backup-settings-card > div:nth-child(2) {min-width:0;}
+#view-settings #backupSettingsSummary {white-space:normal; overflow-wrap:anywhere; line-height:1.55;}
+#view-settings .backup-manage-button {min-height:44px; white-space:normal;}
+#recoveryCenterDialog .recovery-main-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); margin-block:14px;}
+#recoveryCenterDialog .backup-health-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+#recoveryCenterDialog .recovery-technical-grid,#recoveryCenterDialog .recovery-technical-actions {grid-template-columns:repeat(2,minmax(0,1fr));}
+#recoveryCenterDialog .recovery-main-actions button,#recoveryCenterDialog .snapshot-actions button {min-height:44px;}
+#recoveryCenterDialog .snapshot-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+#recoveryCenterDialog .recovery-advanced {border:1px solid var(--space-line);border-radius:14px;padding:12px 14px;margin:12px 0;color:var(--space-text);background:var(--space-surface);}
+#recoveryCenterDialog .recovery-advanced summary {cursor:pointer;min-height:44px;align-content:center;font-weight:650;}
+#recoveryCenterDialog .recovery-advanced > p {color:var(--space-muted);font-size:.875rem;line-height:1.5;}
+#recoveryCenterDialog .recovery-advanced .system-diagnostics {margin-top:12px;}
+#recoveryCenterDialog .recovery-advanced summary:focus-visible {outline:2px solid var(--space-accent);outline-offset:3px;}
+@media (max-width:640px) {
+  #recoveryCenterDialog .backup-health-grid,#recoveryCenterDialog .recovery-technical-grid {grid-template-columns:minmax(0,1fr);}
+  #recoveryCenterDialog .snapshot-title-row {align-items:start;flex-wrap:wrap;}
+  #view-settings .backup-settings-card {grid-template-columns:auto minmax(0,1fr);}
+  #view-settings .backup-manage-button {grid-column:2; justify-self:start;}
+}
+@media (max-width:375px) {
+  #recoveryCenterDialog .recovery-main-actions,#recoveryCenterDialog .recovery-technical-actions {grid-template-columns:minmax(0,1fr);}
+}

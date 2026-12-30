@@ -34,8 +34,8 @@ function v28FormatDuration(row) {
 }
 
 function v28FeedbackLabel(row) {
-  if (row.feedback > 0) return 'Helped 👍';
-  if (row.feedback < 0) return 'Didn’t help 👎';
+  if (row.feedback > 0) return 'Helped';
+  if (row.feedback < 0) return 'Didn’t help';
   return '';
 }
 
@@ -55,7 +55,7 @@ function v28EnsureSheet() {
   if ($('#v28DaySheet')) return;
   document.body.insertAdjacentHTML('beforeend', `
     <dialog id="v28DaySheet" class="modal-card info-dialog v28-sheet" aria-labelledby="v28SheetTitle">
-      <button class="modal-close" id="v28SheetClose" type="button" aria-label="Close day journal">×</button>
+      <button class="modal-close" id="v28SheetClose" type="button" aria-label="Close day journal"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-close"></use></svg></button>
       <div class="v28-sheet-head">
         <span class="eyebrow">DAY JOURNAL</span>
         <h2 id="v28SheetTitle">Your day</h2>
@@ -90,7 +90,7 @@ function v28OpenDay(key) {
 
   $('#v28SheetTotals').innerHTML = rows.length ? `
     <div><b>${totals.actions}</b><small>Actions</small></div>
-    <div><b>${totals.xp}</b><small>XP</small></div>
+    ${state.gentleMode?'':`<div><b>${totals.xp}</b><small>XP</small></div>`}
     <div><b>${totals.focusMins}</b><small>Focus min</small></div>
     <div><b>${totals.wins}</b><small>Quick wins</small></div>` : '';
 
@@ -102,15 +102,15 @@ function v28OpenDay(key) {
         const duration = v28FormatDuration(row);
         const feedback = v28FeedbackLabel(row);
         return `<li class="v28-entry">
-          <span class="v28-entry-icon" aria-hidden="true">${meta.icon}</span>
+          <span class="v28-entry-icon" aria-hidden="true">${sparkUiIcon(meta.icon)}</span>
           <div class="v28-entry-main"><b>${v28Escape(row.label || meta.name)}</b><small>${v28Escape(meta.name)} · ${v28Escape(time)}${duration ? ` · ${v28Escape(duration)}` : ''}</small></div>
-          <div class="v28-entry-side">+${Math.max(0, Number(row.xp) || 0)} XP${feedback ? `<em>${v28Escape(feedback)}</em>` : ''}</div>
+          <div class="v28-entry-side">${state.gentleMode?'':`+${Math.max(0, Number(row.xp) || 0)} XP`}${feedback ? `<em>${v28Escape(feedback)}</em>` : ''}</div>
         </li>`;
       }).join('')
     : `<li class="v28-empty"><b>${isToday ? 'Nothing logged yet today' : 'No detailed entries for this day'}</b>${isToday ? 'One tiny action is enough to start.' : 'Days can still show activity from older versions that did not keep a per-action log.'}</li>`;
 
   const dayXp = Math.max(0, Number(state.dailyStats?.[key]?.xp) || Number(state.dailyXp?.[key]) || 0);
-  $('#v28SheetNote').textContent = rows.length && dayXp > totals.xp
+  $('#v28SheetNote').textContent = !state.gentleMode && rows.length && dayXp > totals.xp
     ? 'Some XP that day came from bonuses and missions, so it can be higher than the sum of the actions above.'
     : '';
 
@@ -135,7 +135,7 @@ function v28MakeCalendarInteractive() {
     cell.setAttribute('aria-label', `${label}. Open day journal.`);
   });
   if (!$('#v28CalendarHint') && $('#v24StatsCalendar')) {
-    $('#v24StatsCalendar').insertAdjacentHTML('afterend', '<p id="v28CalendarHint" class="v28-calendar-hint">Tap any day to see what you did.</p>');
+    $('#v24StatsCalendar').insertAdjacentHTML('afterend', '<p id="v28CalendarHint" class="v28-calendar-hint">Open any day to view its recorded history.</p>');
   }
 }
 
@@ -249,7 +249,7 @@ function v28Export(kind) {
   const ok = kind === 'csv'
     ? v28Download(`spark-history-${stamp}.csv`, `\ufeff${v28BuildCsv()}`, 'text/csv;charset=utf-8')
     : v28Download(`spark-history-${stamp}.json`, v28BuildJson(), 'application/json');
-  toast(ok ? `Exported ${count} entr${count === 1 ? 'y' : 'ies'} as ${kind.toUpperCase()} ✓` : 'Export was blocked by the browser.');
+  toast(ok ? `Exported ${count} entr${count === 1 ? 'y' : 'ies'} as ${kind.toUpperCase()}` : 'Export was blocked by the browser.');
 }
 
 function v28InjectExportPanel() {

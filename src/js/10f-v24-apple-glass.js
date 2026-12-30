@@ -96,8 +96,8 @@ function v24RenderCommandPalette() {
   v24CommandIndex = Math.max(0, Math.min(v24CommandIndex, Math.max(0, commands.length - 1)));
   list.innerHTML = commands.length ? commands.map((c, i) => `
     <button type="button" class="v24-command-row ${i === v24CommandIndex ? 'selected' : ''}" data-v24-command="${c.key}" role="option" aria-selected="${i === v24CommandIndex}">
-      <span>${c.icon}</span><div><b>${c.title}</b><small>${c.hint}</small></div><em>↵</em>
-    </button>`).join('') : '<div class="v24-command-empty"><span>⌕</span><b>No command found</b><small>Try “focus”, “theme”, “backup” or “calendar”.</small></div>';
+      <span>${sparkUiIcon(c.icon)}</span><div><b>${c.title}</b><small>${c.hint}</small></div><em><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em>
+    </button>`).join('') : '<div class="v24-command-empty"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-search"></use></svg></span><b>No command found</b><small>Try “focus”, “theme”, “backup” or “calendar”.</small></div>';
   $$('[data-v24-command]', list).forEach(btn => btn.addEventListener('click', () => {
     $('#v24CommandDialog')?.close();
     v24LaunchAction(btn.dataset.v24Command);
@@ -165,7 +165,7 @@ function v24RenderDailyPlan() {
   list.innerHTML = plan.map((key, index) => {
     const def = defs[key], progress = v24ActionProgress(key);
     return `<button class="v24-plan-item ${progress.done ? 'done' : ''}" data-v24-plan-action="${key}" type="button">
-      <span class="v24-plan-number">${progress.done ? '✓' : index + 1}</span><span class="v24-plan-icon">${def.icon}</span><span class="v24-plan-copy"><b>${def.title}</b><small>${def.hint}</small></span><span class="v24-plan-status">${progress.done ? 'Done' : progress.value}<i>›</i></span>
+      <span class="v24-plan-number">${progress.done ? sparkUiIcon('check') : index + 1}</span><span class="v24-plan-icon">${sparkUiIcon(def.icon)}</span><span class="v24-plan-copy"><b>${def.title}</b><small>${def.hint}</small></span><span class="v24-plan-status">${progress.done ? 'Done' : progress.value}<i><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></i></span>
     </button>`;
   }).join('');
   $$('[data-v24-plan-action]', list).forEach(btn => btn.addEventListener('click', () => v24LaunchAction(btn.dataset.v24PlanAction)));
@@ -176,6 +176,13 @@ $('#refreshDailyPlan')?.addEventListener('click', () => { v24RenderDailyPlan(); 
 
 // ----- Stats Calendar -----
 let v24CalendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+function sparkDayDisplayStatus(current, key) {
+  const row = current.dailyStats?.[key] || {};
+  const scored = ['wins','focusSessions','resetSeconds','moodCheckins'].some(field => Number(row[field]) > 0);
+  const mood = current.moodEntries?.[key]?.mood;
+  const recorded = scored || (Number.isInteger(mood) && mood >= 1 && mood <= 5) || Number(row.xp)>0 || Number(current.dailyXp?.[key])>0 || (current.activityHistory || []).some(entry => entry && Number.isFinite(entry.at) && localDateKey(new Date(entry.at)) === key);
+  return {recorded, scored};
+}
 function v24CalendarScore(key) {
   const s = state.dailyStats?.[key] || {};
   return Math.max(0, Number(s.wins)||0) + Math.max(0, Number(s.focusSessions)||0) * 2 + Math.max(0, Number(s.moodCheckins)||0) + Math.floor(Math.max(0, Number(s.resetSeconds)||0)/30) + Math.floor(Math.max(0, Number(s.xp)||0)/40);
@@ -195,7 +202,11 @@ function v24RenderCalendar() {
     const level = score <= 0 ? 0 : score <= 2 ? 1 : score <= 5 ? 2 : score <= 9 ? 3 : 4;
     const xp = Math.max(0, Number(state.dailyStats?.[key]?.xp)||Number(state.dailyXp?.[key])||0);
     const isToday = key === localDateKey();
-    cells.push(`<span class="v24-calendar-day level-${level} ${isToday?'today':''}" role="gridcell" aria-label="${date.toLocaleDateString()}: activity level ${level}, ${xp} XP"><b>${d}</b><small>${xp ? `${xp} XP` : ''}</small></span>`);
+    const evidence=sparkDayDisplayStatus(state,key);
+    const gentle=state.gentleMode===true;
+    const displayLevel=gentle?(evidence.recorded?1:0):level;
+    const description=!evidence.recorded?(key>localDateKey()?'Future date':'No entry'):gentle?'Activity recorded':`activity level ${level}, ${xp} XP`;
+    cells.push(`<span class="v24-calendar-day level-${displayLevel} ${isToday?'today':''}" role="gridcell" aria-label="${date.toLocaleDateString()}: ${description}"><b>${d}</b><small>${!gentle && xp ? `${xp} XP` : ''}</small></span>`);
   }
   grid.innerHTML = cells.join('');
   const now = new Date();
@@ -227,7 +238,7 @@ function v24RenderDashboardEditor() {
   v24NormalizeDashboardLayout();
   editor.innerHTML = state.dashboardLayout.map((key,index) => {
     const meta=V24_DASHBOARD_META[key], hidden=state.dashboardHidden.includes(key), locked=key==='smart';
-    return `<div class="v24-dashboard-editor-row" data-v24-editor-key="${key}"><span>${meta.icon}</span><div><b>${meta.name}</b><small>${meta.desc}</small></div><div class="v24-editor-actions"><button type="button" data-v24-move="up" ${index===0?'disabled':''} aria-label="Move ${meta.name} up">↑</button><button type="button" data-v24-move="down" ${index===state.dashboardLayout.length-1?'disabled':''} aria-label="Move ${meta.name} down">↓</button><label class="v24-visibility-switch"><input type="checkbox" data-v24-visible ${hidden?'':'checked'} ${locked?'disabled':''}><span></span><em>${locked?'Pinned':'Show'}</em></label></div></div>`;
+    return `<div class="v24-dashboard-editor-row" data-v24-editor-key="${key}"><span>${sparkUiIcon(meta.icon)}</span><div><b>${meta.name}</b><small>${meta.desc}</small></div><div class="v24-editor-actions"><button type="button" data-v24-move="up" ${index===0?'disabled':''} aria-label="Move ${meta.name} up"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-arrow-up"></use></svg></button><button type="button" data-v24-move="down" ${index===state.dashboardLayout.length-1?'disabled':''} aria-label="Move ${meta.name} down"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-arrow-down"></use></svg></button><label class="v24-visibility-switch"><input type="checkbox" data-v24-visible ${hidden?'':'checked'} ${locked?'disabled':''}><span></span><em>${locked?'Pinned':'Show'}</em></label></div></div>`;
   }).join('');
 }
 function v24SaveDashboardMutation(label, mutate) {
@@ -273,7 +284,7 @@ $('#v24OnboardingNext')?.addEventListener('click',()=>{
   if(v24OnboardingStep<3){v24OnboardingStep+=1;v24SyncOnboarding();return;}
   const tx=v24Commit('onboarding-complete',()=>{state.onboardingDone=true;});
   if(tx?.ok===false)return;
-  $('#v24OnboardingDialog')?.close();showView('dashboard');toast('SPARK is ready. Start with one clean move. ✦');
+  $('#v24OnboardingDialog')?.close();showView('dashboard');toast('SPARK is ready. Start with one clean move.');
 });
 $$('[data-v24-onboard-theme]').forEach(btn=>btn.addEventListener('click',()=>{
   const theme=btn.dataset.v24OnboardTheme;
@@ -302,7 +313,7 @@ function v24MobileContextConfig(view=currentView){
 }
 function v24UpdateMobileContext(){
   const cfg=v24MobileContextConfig();
-  $('#v24MobileContextIcon')&&($('#v24MobileContextIcon').textContent=cfg.icon);
+  $('#v24MobileContextIcon')&&($('#v24MobileContextIcon').innerHTML=sparkUiIcon(cfg.icon));
   $('#v24MobileContextLabel')&&($('#v24MobileContextLabel').textContent=cfg.label);
   $('#v24MobileContextHint')&&($('#v24MobileContextHint').textContent=cfg.hint);
   $('#v24MobileContextAction')?.setAttribute('data-v24-context-action',cfg.action);

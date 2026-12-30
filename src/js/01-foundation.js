@@ -125,8 +125,8 @@ const quickWins = [
 ];
 
 const quotes = [
-  'Progress feels good — and you’re doing great. 💜',
-  'Small wins create big momentum. ⚡',
+  'Progress feels good — and you’re doing great.',
+  'Small wins create big momentum.',
   'Action first. Motivation often follows.',
   'You only need one clean next move.',
   'One focused block can change your whole momentum.'
@@ -470,7 +470,7 @@ function showRewardBurst({ xp = 0, coins = 0, label = '', anchor = null } = {}) 
     burst.style.setProperty('--burst-y', `${Math.min(innerHeight - 90, Math.max(90, rect.top + rect.height / 2))}px`);
   }
   const amount = document.createElement('strong'); amount.textContent = xp ? `+${xp} XP` : ''; burst.append(amount);
-  if (coins) { const coinLabel = document.createElement('span'); coinLabel.textContent = `+${coins} 🪙`; burst.append(coinLabel); }
+  if (coins) { const coinLabel = document.createElement('span'); coinLabel.textContent = `+${coins} coins`; burst.append(coinLabel); }
   if (label) { const caption = document.createElement('small'); caption.textContent = String(label); burst.append(caption); }
   layer.appendChild(burst);
   if (state.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

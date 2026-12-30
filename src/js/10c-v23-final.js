@@ -159,7 +159,7 @@ renderSmartNextMove = function() {
   const next = getSmartNextMove();
   card.dataset.action = next.key;
   card.dataset.priority = String(next.priority || 'EVEN').toLowerCase();
-  $('#smartNextIcon').textContent = next.icon;
+  $('#smartNextIcon').innerHTML = sparkUiIcon(next.icon);
   $('#smartNextTitle').textContent = next.title;
   $('#smartNextReason').textContent = next.reason;
   $('#smartNextScore').textContent = next.priority || 'EVEN';
@@ -205,10 +205,10 @@ v22RunDiagnostics = async function(options = {}) {
   if (grid) {
     const row = document.createElement('div');
     row.className = `diagnostic-row ${previousOk ? 'ok' : 'warn'}`;
-    row.innerHTML = `<span>${previousOk ? '✓' : '!'}</span><div><b>Previous save fallback</b><small>${previousOk ? 'Verified fallback copy ready' : 'Created after the next verified save'}</small></div>`;
+    row.innerHTML = `<span role="img" aria-label="${previousOk?'Passed':'Needs attention'}">${sparkUiIcon(previousOk?'check':'alert')}</span><div><b>Previous save fallback</b><small>${previousOk ? 'Verified fallback copy ready' : 'Created after the next verified save'}</small></div>`;
     grid.append(row);
   }
-  if (options.announce !== false) toast(result.score === 100 ? 'Full diagnostics passed. ✓' : `Diagnostics completed at ${result.score}%.`);
+  if (options.announce !== false) toast(result.score === 100 ? 'Full diagnostics passed.' : `Diagnostics completed at ${result.score}%.`);
   return { ...result, previousPrimary: previousOk };
 };
 

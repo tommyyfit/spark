@@ -1,6 +1,6 @@
 # SPARK
 
-**Version 0.5.1** · [Release history](CHANGELOG.md).
+**Version 0.5.2** · [Release history](CHANGELOG.md).
 
 ![SPARK — Take a moment for yourself](assets/share.jpg)
 
@@ -14,7 +14,7 @@ SPARK is for everyday wellbeing in adults. It does not diagnose or treat illness
 
 Notes and check-ins stay in your browser profile. Local copies and exported backups are unencrypted. Use a device you trust. [Storage, recovery and deletion](docs/SAFETY.md#data-and-deletion)
 
-Before changing devices, browsers or domains, download a full backup from **Settings**. Restore it under **Data & Backup → Manage** and check your entries before removing the original. A journal export alone cannot restore the app.
+Before changing devices, browsers or domains, download a full backup from **Settings**. Restore it under **Data & Backup → Restore & manage** and check your entries before removing the original. A journal export alone cannot restore the app.
 
 ## Run locally
 
@@ -36,6 +36,7 @@ node --check "out/dist/app.v$(cat VERSION).js"
 node --check out/sw.js
 node --test tests/*.test.mjs
 python3 tests/browser.py
+python3 tests/mobile_accessibility_v052.py
 ```
 
 The browser tests use an isolated profile, synthetic notes and the response headers from `_headers`. Keep personal notes and backup files out of public issues.

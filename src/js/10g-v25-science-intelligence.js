@@ -134,7 +134,7 @@ function v25SaveFeedback(value) {
   v25PendingFeedbackId = '';
   $('#feedbackDialog')?.close();
   render();
-  toast('Feedback saved — future suggestions can use it gently. ✓');
+  toast('Feedback saved — future suggestions can use it gently.');
 }
 
 $$('[data-feedback]').forEach(btn => btn.addEventListener('click', () => v25SaveFeedback(Number(btn.dataset.feedback))));
@@ -175,23 +175,31 @@ function v25DailyMomentum(key) {
 
 // The progress chart is a behavior score now, not recycled XP.
 renderChart = function() {
-  const chart = $('#barChart');
-  if (!chart) return;
-  chart.innerHTML = '';
-  const points = [];
+  const chart = $('#barChart'); if (!chart) return;
+  const gentle = state.gentleMode === true;
+  const points=[];
   for (let i=6;i>=0;i--) {
     const d = new Date(); d.setDate(d.getDate()-i);
-    points.push({ d, value:v25DailyMomentum(localDateKey(d)) });
+    const key=localDateKey(d), evidence=sparkDayDisplayStatus(state,key);
+    points.push({d,...evidence,value:evidence.scored?v25DailyMomentum(key):null});
   }
-  points.forEach(({d,value}) => {
-    const el = document.createElement('div');
-    el.className = 'bar';
-    el.title = `${value}% momentum — normalized to your weekly goals`;
-    el.innerHTML = `<div class="bar-track"><div class="bar-fill" style="height:${value}%"></div></div><small>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]}</small>`;
+  const recorded=points.filter(p=>p.recorded), scored=points.filter(p=>p.scored);
+  const hasData=gentle?recorded.length>0:scored.length>0;
+  const panel=chart.closest('.chart-panel'), group=chart.closest('.progress-lower-grid');
+  if(panel) panel.hidden=!hasData;
+  if(group) group.hidden=gentle&&!hasData;
+  chart.replaceChildren();
+  if($('#progressChartTitle')) $('#progressChartTitle').textContent=gentle?'Days with recorded activity':'Last 7 days';
+  if($('#chartTotal')) $('#chartTotal').textContent=hasData?(gentle?`${recorded.length} of 7 days`:`${Math.round(scored.reduce((s,p)=>s+p.value,0)/scored.length)}% avg · ${scored.length} scored day${scored.length===1?'':'s'}`):'';
+  if(!hasData)return;
+  for(const point of points){
+    const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][point.d.getDay()];
+    const description=gentle?(point.recorded?'Activity recorded':'No entry'):point.scored?`${point.value}% momentum — normalized to your weekly goals`:point.recorded?'Entry recorded, no score available':'No entry';
+    const el=document.createElement('div'); el.className='bar'+(point.recorded?' has-entry':'');
+    el.setAttribute('role','img'); el.setAttribute('aria-label',`${day}: ${description}`); el.title=`${day}: ${description}`;
+    el.innerHTML=`<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="height:${gentle?(point.recorded?100:0):point.value??0}%"></div></div><small aria-hidden="true">${day}</small>`;
     chart.appendChild(el);
-  });
-  const avg = Math.round(points.reduce((sum,p)=>sum+p.value,0) / points.length);
-  if ($('#chartTotal')) $('#chartTotal').textContent = `${avg}% avg`;
+  }
 };
 
 function v25RenderScienceLayer() {
@@ -228,7 +236,11 @@ function v25RenderFeedbackHistory() {
     const badge = document.createElement('span');
     badge.dataset.v25FeedbackBadge = 'true';
     badge.className = 'v25-feedback-badge';
-    badge.textContent = row.feedback === 1 ? '👍' : row.feedback === 0 ? '➖' : row.feedback === -1 ? '👎' : 'unrated';
+    const feedback = row.feedback === 1 ? ['thumb-up','Helpful'] : row.feedback === 0 ? ['minus','Neutral'] : row.feedback === -1 ? ['thumb-down','Not helpful'] : null;
+    if (feedback) {
+      badge.innerHTML = sparkUiIcon(feedback[0]);
+      badge.setAttribute('role','img'); badge.setAttribute('aria-label',feedback[1]); badge.title = feedback[1];
+    } else badge.textContent = 'unrated';
     node.appendChild(badge);
   });
 }
@@ -237,7 +249,7 @@ function v25RenderTinyActions() {
   const list = $('#tinyActionList');
   if (!list) return;
   const rows = state.tinyActions || [];
-  list.innerHTML = rows.length ? rows.map(row => `<article class="tiny-action-item" data-tiny-id="${v25EscapeHtml(row.id)}"><div><small>AFTER I</small><b>${v25EscapeHtml(row.cue)}</b><span>→ ${v25EscapeHtml(row.action)}</span></div><div><button type="button" data-tiny-do="${v25EscapeHtml(row.id)}">Do it</button><button type="button" data-tiny-delete="${v25EscapeHtml(row.id)}" aria-label="Delete Tiny Action">×</button></div></article>`).join('') : '<div class="empty-state"><span>→</span><b>No Tiny Actions yet</b><small>Add one concrete cue and one tiny next step.</small></div>';
+  list.innerHTML = rows.length ? rows.map(row => `<article class="tiny-action-item" data-tiny-id="${v25EscapeHtml(row.id)}"><div><small>AFTER I</small><b>${v25EscapeHtml(row.cue)}</b><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg> ${v25EscapeHtml(row.action)}</span></div><div><button type="button" data-tiny-do="${v25EscapeHtml(row.id)}">Do it</button><button type="button" data-tiny-delete="${v25EscapeHtml(row.id)}" aria-label="Delete Tiny Action"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-close"></use></svg></button></div></article>`).join('') : '<div class="empty-state"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></span><b>No Tiny Actions yet</b><small>Add one concrete cue and one tiny next step.</small></div>';
 }
 
 function v25EscapeHtml(value='') {
@@ -290,7 +302,7 @@ $('#tinyActionList')?.addEventListener('click', event => {
   if (!tx) {
     state.wins++; recordDaily('wins',1); awardAction({xp:20,coins:10,label:'Tiny Action',anchor:$('#openTinyActions'),meaningful:true,actionType:'quick'});
   }
-  if (tx?.ok !== false) { celebrate(18); successTone(); toast(`Done: ${row.action} ✓`); }
+  if (tx?.ok !== false) { celebrate(18); successTone(); toast(`Done: ${row.action}`); }
 });
 
 // Ensure the V25 layer wins after every existing render wrapper.

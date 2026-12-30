@@ -78,7 +78,7 @@ v26ShowCompletionCard = function(payload = {}) {
   v27BaseShowCompletionCard(payload);
   const note = $('#v26CompletionMeta');
   if (!note) return;
-  const reward = `+${payload.xp || 0} XP · +${payload.coins || 0} 🪙`;
+  const reward = `+${payload.xp || 0} XP · +${payload.coins || 0} coins`;
   const context = {
     quick:'Momentum started',
     focus:'Deep work banked',
@@ -102,7 +102,7 @@ function v27UpgradeInjectedUI() {
 
   const dialog = $('#v26WeeklyReviewDialog');
   if (dialog && !dialog.querySelector('.v27-review-mark')) {
-    dialog.querySelector('.info-dialog-head')?.insertAdjacentHTML('afterbegin','<span class="v27-review-mark" aria-hidden="true">✦</span>');
+    dialog.querySelector('.info-dialog-head')?.insertAdjacentHTML('afterbegin','<span class="v27-review-mark" aria-hidden="true"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span>');
   }
 }
 

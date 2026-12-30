@@ -31,7 +31,9 @@ function renderGentleWeek() {
   document.getElementById('sparkWeekDates').textContent = (range.formatRange ? range.formatRange(days[0].date, days[6].date) : [range.format(days[0].date),range.format(days[6].date)].join(' to '));
   document.getElementById('sparkWeekSummary').textContent = rows.length
     ? 'A look at the moments you recorded in this browser.'
-    : 'No activities or check-ins saved for these dates. You can still take a moment to reflect.';
+    : days.some(day => sparkDayDisplayStatus(state,localDateKey(day.date)).recorded)
+      ? 'Some activity is recorded, but detailed session totals and check-ins are unavailable for these dates.'
+      : 'No activities or check-ins saved yet. You can check in whenever you like.';
   document.getElementById('sparkWeekPrompt').textContent = prompt;
   metrics.hidden = !rows.length;
   metrics.replaceChildren(...rows.map(([value,label])=>{
@@ -47,5 +49,5 @@ function renderGentleWeek() {
   moods.hidden = !checkins;
   document.getElementById('sparkWeekMoodNote').textContent = checkins
     ? 'Only days you checked in are shown. There is no score.'
-    : 'No mood check-ins saved for these dates.';
+    : rows.length ? 'No mood check-ins saved for these dates.' : '';
 }

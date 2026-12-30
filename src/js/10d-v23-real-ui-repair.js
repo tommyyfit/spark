@@ -29,7 +29,7 @@ function syncThemeUiRepair() {
         note.className = 'theme-override-note';
         row.insertAdjacentElement('afterend', note);
       }
-      note.textContent = `${premium.icon} ${premium.name} is equipped from the Store. Choose a built-in theme above to replace it.`;
+      note.textContent = `${premium.name} is equipped from the Store. Choose a built-in theme above to replace it.`;
     } else note?.remove();
   }
 

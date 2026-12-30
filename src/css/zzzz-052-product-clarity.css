@@ -1,0 +1,11 @@
+#view-dashboard .pause-room-more {margin-block-start:18px;}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-more .pause-room-choices {padding:8px clamp(14px,2.1vw,24px) 15px!important;}
+#view-dashboard .pause-room-more .spark-pause {margin:0 clamp(10px,1.3vw,16px) clamp(10px,1.3vw,16px);}
+body.v25-premium-liquid.v30-clean #view-progress :is(.progress-lower-grid,.chart-panel,#v26StoryPanel)[hidden] {display:none!important;}
+#view-progress #sparkWeekMoodNote:empty {display:none;}
+body.spark-gentle-mode #view-progress .v24-calendar-legend {display:none;}
+body.spark-gentle-mode #view-progress .chart-panel {min-height:0!important;}
+body.spark-gentle-mode #view-progress #barChart {height:auto!important;min-height:0!important;}
+body.spark-gentle-mode #view-progress #barChart .bar-track {height:28px!important;min-height:0!important;}
+body.spark-gentle-mode #view-progress #barChart .bar-fill {border-radius:8px!important;}
+#v26WeeklyReviewDialog .v26-weekly-overview[hidden] {display:none!important;}

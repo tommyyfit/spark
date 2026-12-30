@@ -1,5 +1,15 @@
 # Release history
 
+## 0.5.2 — 2026-12-30
+
+- Unified Today’s practice chooser, retained all existing recommendations, and refined editorial typography, Guided Pause and Explore. Removed the leftover panel outline.
+- Added fixed view routes and browser back/forward navigation without private values in URLs. Retained existing timer-stop and offline behavior.
+- Redesigned Progress around genuine recorded activity: no invented zero score, neutral Gentle Mode calendar and weekly reflection, clear missing data.
+- Distinguished browser saves, recorded exports and newer-save conflicts; prioritized backup and restore, made diagnostics optional, and placed the journal privacy note before saving.
+- Replaced app-provided emoji with theme-aware SVG icons throughout static and dynamic UI. User-authored text and legacy saved identifiers are preserved.
+- Modernized the responsive footer, improved short landscape and focus behavior, and made Privacy & Sources dismissible via a genuine outside click without discarding exercise notes or dismissing crisis help.
+- Clarified regional crisis resources and non-medical intended use with provider sources. No clinical evaluation or legal compliance certification is claimed.
+
 ## 0.5.1 — 2026-12-30
 
 - Removed competing whole-page entrance animations and deferred scroll transitions. Navigation now keeps the destination and header visible.

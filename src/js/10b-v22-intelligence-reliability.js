@@ -312,7 +312,7 @@ function commitMeaningfulActionV22({ type, label, xp = 0, coins = 0, anchor = nu
   majorRewards.sort((a,b) => b.priority-a.priority);
   if (state.celebrate !== false && majorRewards[0]) setTimeout(() => majorRewards[0].run(), 260);
   const hiddenBonusCount = Math.max(0, majorRewards.length - 1) + Math.max(0, effects.achievements.length - 1);
-  if (hiddenBonusCount) setTimeout(() => toast(`+${hiddenBonusCount} more reward${hiddenBonusCount === 1 ? '' : 's'} added quietly ✓`), 650);
+  if (hiddenBonusCount) setTimeout(() => toast(`+${hiddenBonusCount} more reward${hiddenBonusCount === 1 ? '' : 's'} added quietly`), 650);
   if (typeof v25QueueFeedback === 'function' && effects.entry) v25QueueFeedback(effects.entry.id);
   haptic([8,28,8]);
   return tx;
@@ -345,7 +345,7 @@ function v22GrantPassiveRewardAtomic({ xp = 0, coins = 0, label = 'Reward', anch
   passiveMajors.sort((a,b) => b.priority-a.priority);
   if (!chestOwnsCeremony && state.celebrate !== false && passiveMajors[0]) setTimeout(() => passiveMajors[0].run(), 220);
   const quietPassiveCount = Math.max(0, passiveMajors.length - (chestOwnsCeremony ? 0 : 1)) + Math.max(0, effects.achievements.length - 1);
-  if (quietPassiveCount) setTimeout(() => toast(`+${quietPassiveCount} extra reward${quietPassiveCount === 1 ? '' : 's'} added quietly ✓`), 600);
+  if (quietPassiveCount) setTimeout(() => toast(`+${quietPassiveCount} extra reward${quietPassiveCount === 1 ? '' : 's'} added quietly`), 600);
   return tx;
 }
 
@@ -359,7 +359,7 @@ grantPassiveReward = function({ xp = 0, coins = 0, label = 'Reward', anchor = nu
 claimMission = function(id, anchor) {
   const mission = getDailyMissions().find(m => m.id === id);
   if (!mission) return;
-  if (missionProgress(mission) < mission.target) return toast('Finish the mission first ⚡');
+  if (missionProgress(mission) < mission.target) return toast('Finish the mission first');
   const claims = missionClaimsToday();
   if (claims[id]) return;
   const tx = v22GrantPassiveRewardAtomic({
@@ -381,7 +381,7 @@ function v22ClaimDailyChest(anchor = $('#dailyBonusCard')) {
 claimWeeklyMission = function(id, anchor) {
   const mission = WEEKLY_MISSIONS.find(m => m.id === id);
   if (!mission) return;
-  if (weeklyProgress(mission) < mission.target) return toast('Finish the weekly challenge first 🎯');
+  if (weeklyProgress(mission) < mission.target) return toast('Finish the weekly challenge first');
   const claims = weeklyClaimsThisWeek();
   if (claims[id]) return;
   const tx = v22GrantPassiveRewardAtomic({
@@ -409,7 +409,7 @@ purchaseOrEquipStoreItem = function(id, anchor) {
   const wasOwned = state.ownedItems.includes(id);
   const wasEquipped = isEquipped(item);
   if (!wasOwned && state.coins < item.price) {
-    toast(`Need ${item.price - state.coins} more coins 🪙`);
+    toast(`Need ${item.price - state.coins} more coins`);
     return;
   }
   const tx = v22RunTransaction(`store:${id}`, () => {
@@ -426,8 +426,8 @@ purchaseOrEquipStoreItem = function(id, anchor) {
   if (!tx.ok) return;
   applyStoreCosmetics(); renderStore(); renderCoinBalance();
   if (tx.result?.unequipped) toast(`${item.name} unequipped`);
-  else if (tx.result?.purchased) { toast(`${item.name} purchased & equipped ✨`); showRewardBurst({ label:'Unlocked', anchor }); }
-  else toast(`${item.name} equipped ✨`);
+  else if (tx.result?.purchased) { toast(`${item.name} purchased & equipped`); showRewardBurst({ label:'Unlocked', anchor }); }
+  else toast(`${item.name} equipped`);
 };
 
 // Celebration preference is independent from interface motion.
@@ -587,14 +587,14 @@ function v22RenderIntelligence() {
   const pg = $('#adaptiveProfileGrid');
   if (pg) pg.innerHTML = [
     ['⚡','Quick wins',pstats.counts.quick], ['◎','Focus',pstats.counts.focus], ['🍃','Resets',pstats.counts.reset], ['🙂','Mood',pstats.counts.mood]
-  ].map(([i,l,v]) => `<div><span>${i}</span><b>${v}</b><small>${l}</small></div>`).join('');
+  ].map(([i,l,v]) => `<div><span>${sparkUiIcon(i)}</span><b>${v}</b><small>${l}</small></div>`).join('');
 
   const ws = weeklyStats();
   const weekXp = Math.max(0, Number(ws.xp)||0);
   const reviewStats = $('#weeklyReviewStats');
   if (reviewStats) reviewStats.innerHTML = [
     ['⚡',ws.wins,'wins'],['◎',ws.focusSessions,'focus'],['🍃',`${Math.floor(ws.resetSeconds/60)}m`,'reset'],['🙂',ws.moodCheckins,'mood']
-  ].map(([i,v,l]) => `<div><span>${i}</span><b>${v}</b><small>${l}</small></div>`).join('');
+  ].map(([i,v,l]) => `<div><span>${sparkUiIcon(i)}</span><b>${v}</b><small>${l}</small></div>`).join('');
   const weekTotal = ws.wins + ws.focusSessions + ws.moodCheckins + Math.floor(ws.resetSeconds/30);
   $('#weeklyReviewTrend') && ($('#weeklyReviewTrend').textContent = weekTotal >= 12 ? 'Strong' : weekTotal >= 5 ? 'Building' : 'Starting');
   const bestType = [['Quick Wins',ws.wins],['Focus',ws.focusSessions],['Mood',ws.moodCheckins],['Reset',Math.floor(ws.resetSeconds/60)]].sort((a,b)=>b[1]-a[1])[0];
@@ -612,7 +612,7 @@ function v22RenderIntelligence() {
     const bestXp = Math.max(0, ...Object.values(state.dailyXp || {}).map(v=>Number(v)||0));
     pb.innerHTML = [
       ['🔥',v22MaxStreak(),'best streak'],['⭐',bestXp,'best XP day'],['🌟',Object.keys(state.balancedDays||{}).length,'balanced days'],['◎',state.focusSessions,'focus sprints']
-    ].map(([i,v,l])=>`<div><span>${i}</span><b>${v}</b><small>${l}</small></div>`).join('');
+    ].map(([i,v,l])=>`<div><span>${sparkUiIcon(i)}</span><b>${v}</b><small>${l}</small></div>`).join('');
   }
   v22RenderActivityHistory();
 }
@@ -628,8 +628,8 @@ function v22RenderActivityHistory() {
       const time = Number.isFinite(date.getTime()) ? v22ActivityDateFormatter.format(date) : 'Date unavailable';
       const xp = Math.max(0, Math.min(1000000000, Number(row.xp) || 0));
       const coins = Math.max(0, Math.min(1000000000, Number(row.coins) || 0));
-      return `<div class="activity-row"><span>${icons[row.type]||'✦'}</span><div><b>${v25EscapeHtml(row.label)}</b><small>${time}</small></div><em>+${xp} XP · +${coins} 🪙</em></div>`;
-    }).join('') : '<div class="empty-state"><span>✦</span><b>No activity yet</b><small>Your completed actions will appear here.</small></div>';
+      return `<div class="activity-row"><span>${sparkUiIcon(icons[row.type]||'✦')}</span><div><b>${v25EscapeHtml(row.label)}</b><small>${time}</small></div><em>+${xp} XP · +${coins} coins</em></div>`;
+    }).join('') : '<div class="empty-state"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><b>No activity yet</b><small>Your completed actions will appear here.</small></div>';
   }
   const undo = $('#undoLastAction');
   if (undo) { undo.disabled = !v22UndoAvailable(); undo.title = undo.disabled ? 'Undo is available only immediately after your latest action.' : 'Restore the state from before your latest action.'; }
@@ -641,7 +641,7 @@ function v22SaveGoals() {
     reset: Number($('#goalReset')?.value), mood: Number($('#goalMood')?.value)
   };
   const tx = v22RunTransaction('save-goals', () => { state.goals = next; v22EnsureState(state); });
-  if (tx.ok) { render(); toast('Weekly goals saved. ✓'); }
+  if (tx.ok) { render(); toast('Weekly goals saved.'); }
 }
 
 function v22UndoLastAction() {
@@ -665,7 +665,7 @@ function v22UndoLastAction() {
   if (typeof applyStoreCosmetics === 'function') applyStoreCosmetics();
   render();
   if (typeof createAutoSnapshot === 'function') createAutoSnapshot('after undo', true);
-  toast(`Undid ${undo.label}. ↶`);
+  toast(`Undid ${undo.label}.`);
 }
 
 async function v22RunDiagnostics({ announce = true } = {}) {
@@ -689,11 +689,11 @@ async function v22RunDiagnostics({ announce = true } = {}) {
   checks.push(['State integrity', repair.repairs === 0, repair.repairs ? `${repair.repairs} issue(s) repaired` : 'No inconsistencies found']);
   const score = Math.round(checks.filter(x=>x[1]).length/checks.length*100);
   const grid = $('#systemDiagnosticsGrid');
-  if (grid) grid.innerHTML = checks.map(([name,ok,detail])=>`<div class="diagnostic-row ${ok?'ok':'warn'}"><span>${ok?'✓':'!'}</span><div><b>${name}</b><small>${detail}</small></div></div>`).join('');
+  if (grid) grid.innerHTML = checks.map(([name,ok,detail])=>`<div class="diagnostic-row ${ok?'ok':'warn'}"><span role="img" aria-label="${ok?'Passed':'Needs attention'}">${sparkUiIcon(ok?'check':'alert')}</span><div><b>${name}</b><small>${detail}</small></div></div>`).join('');
   $('#systemHealthScore') && ($('#systemHealthScore').textContent = `${score}%`);
   $('#reliabilityHealthStatus') && ($('#reliabilityHealthStatus').textContent = score === 100 ? 'Healthy' : 'Recovered');
   $('#reliabilityHealthDetail') && ($('#reliabilityHealthDetail').textContent = `${v22RuntimeStats.commits} commits · ${v22RuntimeStats.rollbacks} rollbacks · ${v22RuntimeStats.conflicts} conflicts`);
-  if (announce) toast(score === 100 ? 'Full diagnostics passed. ✓' : `Diagnostics completed at ${score}%.`);
+  if (announce) toast(score === 100 ? 'Full diagnostics passed.' : `Diagnostics completed at ${score}%.`);
   render();
   return { score, checks };
 }
@@ -726,7 +726,7 @@ $$('button[data-energy]').forEach(btn => btn.addEventListener('click', () => {
 
 $('#settingCelebrations')?.addEventListener('change', event => {
   const tx = v22RunTransaction('setting-celebrations', () => { state.celebrate = event.target.checked; });
-  if (tx.ok) { render(); toast(event.target.checked ? 'Celebrations enabled ✨' : 'Celebrations disabled'); }
+  if (tx.ok) { render(); toast(event.target.checked ? 'Celebrations enabled' : 'Celebrations disabled'); }
 });
 $('#settingAdaptive')?.addEventListener('change', event => {
   const tx = v22RunTransaction('setting-adaptive', () => { state.adaptiveEnabled = event.target.checked; });
@@ -748,14 +748,14 @@ render = function() {
     const claimed = claimedMissionCount(); const done = Boolean(state.dailyBonuses[localDateKey()]);
     dailyCard.disabled = done || claimed < getDailyMissions().length;
     dailyCard.classList.toggle('claimed', done); dailyCard.classList.toggle('unlocked', !done && claimed === getDailyMissions().length);
-    $('#dailyBonusHint') && ($('#dailyBonusHint').textContent = done ? 'Claimed ✓' : claimed === getDailyMissions().length ? 'Ready — claim +50 🪙 · +25 XP' : 'Claim all 3 missions');
+    $('#dailyBonusHint') && ($('#dailyBonusHint').textContent = done ? 'Claimed' : claimed === getDailyMissions().length ? 'Ready — claim +50 coins · +25 XP' : 'Claim all 3 missions');
   }
   const weeklyCard = $('#weeklyBonusCard');
   if (weeklyCard) {
     const claimed = weeklyClaimedCount(); const done = Boolean(state.weeklyBonuses[weekKey()]);
     weeklyCard.disabled = done || claimed < WEEKLY_MISSIONS.length;
     weeklyCard.classList.toggle('claimed', done); weeklyCard.classList.toggle('unlocked', !done && claimed === WEEKLY_MISSIONS.length);
-    $('#weeklyBonusHint') && ($('#weeklyBonusHint').textContent = done ? 'Claimed ✓' : claimed === WEEKLY_MISSIONS.length ? 'Ready — claim +180 🪙 · +100 XP' : 'Claim every weekly challenge');
+    $('#weeklyBonusHint') && ($('#weeklyBonusHint').textContent = done ? 'Claimed' : claimed === WEEKLY_MISSIONS.length ? 'Ready — claim +180 coins · +100 XP' : 'Claim every weekly challenge');
   }
 };
 
@@ -788,7 +788,7 @@ function v22SyncBonusButtons() {
     dailyCard.disabled = done || count < total;
     dailyCard.classList.toggle('claimed', done);
     dailyCard.classList.toggle('unlocked', !done && count === total);
-    $('#dailyBonusHint') && ($('#dailyBonusHint').textContent = done ? 'Claimed ✓' : count === total ? 'Ready — claim +50 🪙 · +25 XP' : `Claim all ${total} missions`);
+    $('#dailyBonusHint') && ($('#dailyBonusHint').textContent = done ? 'Claimed' : count === total ? 'Ready — claim +50 coins · +25 XP' : `Claim all ${total} missions`);
   }
   const weeklyCard = $('#weeklyBonusCard');
   if (weeklyCard) {
@@ -798,7 +798,7 @@ function v22SyncBonusButtons() {
     weeklyCard.disabled = done || count < total;
     weeklyCard.classList.toggle('claimed', done);
     weeklyCard.classList.toggle('unlocked', !done && count === total);
-    $('#weeklyBonusHint') && ($('#weeklyBonusHint').textContent = done ? 'Claimed ✓' : count === total ? 'Ready — claim +180 🪙 · +100 XP' : 'Claim every weekly challenge');
+    $('#weeklyBonusHint') && ($('#weeklyBonusHint').textContent = done ? 'Claimed' : count === total ? 'Ready — claim +180 coins · +100 XP' : 'Claim every weekly challenge');
   }
 }
 renderRewardCenter = function(options = {}) {

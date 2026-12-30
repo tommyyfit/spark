@@ -4,8 +4,10 @@ SPARK offers optional self-guided exercises for everyday wellbeing in adults. It
 
 ## Getting human help
 
-- In immediate danger, use local emergency services. Call [112 in the EU](https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm) or 155 for a Czech ambulance. If possible, move away from hazards and ask a trusted person to stay.
-- In Czechia, [Linka první psychické pomoci](https://linkapsychickepomoci.cz/) offers adults support at **116 123**. [Linka bezpečí](https://www.linkabezpeci.cz/) supports children and students up to 26 at **116 111**. See the [provider-verified Czech directory](https://findahelpline.com/countries/cz) or [other countries](https://findahelpline.com/).
+- In immediate danger, use local emergency services. Call [112 in the EU](https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm), [155 for a Czech ambulance](https://portal.gov.cz/sluzby-vs/112-150-155-a-158-S2824), or [911 in the United States](https://www.911.gov/calling-911/). If possible, move away from danger and ask someone you trust to stay with you.
+- In Czechia, [Linka první psychické pomoci](https://linkapsychickepomoci.cz/) offers free, around-the-clock telephone support for adults who speak Czech or Slovak at **116 123**. Its chat counseling ended on 1 December 2026. [Linka bezpečí](https://www.linkabezpeci.cz/pomoc) provides free, 24-hour telephone support for children and students under 26 at **116 111**.
+- In the United States, the [988 Suicide & Crisis Lifeline](https://988lifeline.org/) is available around the clock by call or text; it is not the same as emergency services. Elsewhere, use the local emergency number or [find a helpline by country](https://findahelpline.com/).
+- Contact details checked 30 December 2026. External services have their own terms and privacy practices; the app does not contact them or monitor your entries.
 - If distress persists, worsens or interferes with daily life, contact a doctor or mental health professional. An exercise can feel uncomfortable. Stop if that happens. Breathe naturally, keep your eyes open if preferred and orient to something neutral. Use the app only when safe to pause.
 
 ## What shaped the exercises
@@ -27,3 +29,5 @@ SPARK offers optional self-guided exercises for everyday wellbeing in adults. It
 - The client has no account, analytics SDK, ad tags, cloud backup, or API for notes. A hosting provider processes network metadata such as IP addresses and request paths. Browser extensions, device sync, keyboards and external sites have independent privacy practices. Never put personal details in a shared URL.
 
 The operator must describe the actual hosting, legal basis, contact details, retention and rights for their deployment. Review changes in scope, audience, promotional claims, data processing and dependencies before each release.
+
+The [European Commission's MDCG 2019-11 software guidance](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf) distinguishes non-medical wellbeing apps from software with a medical intended purpose. Classification depends on actual functionality, intended use and promotional statements, not a disclaimer alone. Where applicable, [GDPR Articles 12–14](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) require transparent information about processing. The app text and sources improve clarity but do not establish clinical efficacy, regulatory classification or legal compliance for a particular operator. The operator must supply verified contact and privacy details and obtain appropriate review before making a compliance claim.

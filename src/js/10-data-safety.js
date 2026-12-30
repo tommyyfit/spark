@@ -252,10 +252,12 @@ function resetBackupUsageBaseline({ externalBackedUp = false } = {}) {
   updateBackupStatus();
 }
 
-function backupHealthLabel() {
-  const requirement = backupRequirement();
-  if (requirement === 'warning') return 'Backup recommended';
-  return 'Protected';
+function backupHealthLabel(localOk, concurrent = false) {
+  if (concurrent) return 'Another tab has a newer save · Review before saving';
+  if (!localOk) return 'Browser save needs attention';
+  if (!backupMeta.lastExternalBackupAt) return 'Saved in this browser · No backup file exported yet';
+  if (backupRequirement() === 'warning') return 'Saved in this browser · New backup recommended';
+  return 'Saved in this browser · Last backup exported';
 }
 
 async function updateBackupStatus() {
@@ -265,39 +267,40 @@ async function updateBackupStatus() {
 
   const validSnapshots = snapshots.filter(validateSnapshot);
   const latest = validSnapshots[0];
-  const localOk = primaryStorageHealth.localStorageAvailable && !primaryStorageHealth.currentKeyCorrupt;
+  const concurrent = primaryStorageHealth.concurrentChange === true;
+  const localOk = primaryStorageHealth.localStorageAvailable && !primaryStorageHealth.currentKeyCorrupt && !concurrent;
 
   const summary = $('#backupSettingsSummary');
   if (summary) {
-    summary.textContent = `${backupHealthLabel()} · ${validSnapshots.length} local snapshot${validSnapshots.length === 1 ? '' : 's'}`;
+    summary.textContent = backupHealthLabel(localOk, concurrent);
   }
 
   const shield = $('#backupSettingsShield');
   if (shield) {
-    const level = backupRequirement();
-    shield.querySelector('use').setAttribute('href', level === 'none' ? '#spark-icon-check' : '#spark-icon-alert');
+    const level = localOk ? backupRequirement() : 'warning';
+    shield.querySelector('use').setAttribute('href', level !== 'none' ? '#spark-icon-alert' : backupMeta.lastExternalBackupAt ? '#spark-icon-check' : '#spark-icon-download');
     shield.dataset.level = level;
   }
 
   if ($('#backupPrimaryStatus')) {
-    $('#backupPrimaryStatus').textContent = localOk ? 'Healthy' : primaryStorageHealth.localStorageAvailable ? 'Needs recovery' : 'Unavailable';
+    $('#backupPrimaryStatus').textContent = localOk ? 'Saved here' : concurrent ? 'Newer save in another tab' : primaryStorageHealth.localStorageAvailable ? 'Needs recovery' : 'Unavailable';
     $('#backupPrimaryDetail').textContent = localOk
-      ? `Primary save: ${STORAGE_KEY}`
-      : primaryStorageHealth.lastError || 'Primary browser storage could not be verified.';
+      ? 'Your current save is in this browser, not online.'
+      : concurrent ? 'Reload or use the existing recovery options before making further changes.' : primaryStorageHealth.lastError || 'Primary browser storage could not be verified.';
   }
 
   if ($('#backupAutoStatus')) {
     $('#backupAutoStatus').textContent = latest ? `${validSnapshots.length} snapshots` : 'No snapshot yet';
     $('#backupAutoDetail').textContent = latest
       ? `Latest: ${formatBackupTime(latest.createdAt)} · ${Math.round(latest.bytes / 1024)} KB`
-      : 'SPARK will create a local recovery snapshot automatically.';
+      : 'Local recovery copies are created automatically when available.';
   }
 
   if ($('#backupExternalStatus')) {
-    $('#backupExternalStatus').textContent = backupMeta.lastExternalBackupAt ? 'Backed up' : 'Not exported yet';
+    $('#backupExternalStatus').textContent = backupMeta.lastExternalBackupAt ? 'Export recorded' : 'Not exported yet';
     $('#backupExternalDetail').textContent = backupMeta.lastExternalBackupAt
-      ? `Last file: ${formatBackupTime(backupMeta.lastExternalBackupAt)}`
-      : `${actionsSinceExternalBackup()} actions since backup protection started`;
+      ? `Last export: ${formatBackupTime(backupMeta.lastExternalBackupAt)}. Keep the file somewhere safe.`
+      : 'Save a separate backup file to recover if browser data or this device is lost.';
   }
 
   if (typeof updateSmartIntegrityUI === 'function') updateSmartIntegrityUI();
@@ -308,7 +311,7 @@ function renderSnapshotList(snapshots) {
   const list = $('#snapshotList');
   if (!list) return;
   if (!snapshots.length) {
-    list.innerHTML = '<div class="snapshot-empty"><span>◇</span><p><b>No snapshots yet</b><small>Your first local recovery point will appear automatically.</small></p></div>';
+    list.innerHTML = '<div class="snapshot-empty"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-gem"></use></svg></span><p><b>No snapshots yet</b><small>Your first local recovery point will appear automatically.</small></p></div>';
     return;
   }
 
@@ -318,10 +321,10 @@ function renderSnapshotList(snapshots) {
     const summary = row.summary || {};
     const safeCount = value => Math.max(0, Math.min(1000000000, Number(value) || 0));
     return `<article class="snapshot-row ${valid ? '' : 'invalid'}">
-      <span class="snapshot-dot">${valid ? '✓' : '!'}</span>
+      <span class="snapshot-dot" role="img" aria-label="${valid ? 'Verified' : 'Invalid'}">${sparkUiIcon(valid ? 'check' : 'alert')}</span>
       <div class="snapshot-copy">
         <b>${formatBackupTime(row.createdAt)}</b>
-        <small>${escapeSnapshotText(row.reason || 'auto')} · ${safeCount(summary.xp)} XP · ${safeCount(summary.coins)} 🪙 · ${Math.round(safeCount(row.bytes) / 1024)} KB</small>
+        <small>${escapeSnapshotText(row.reason || 'auto')} · ${safeCount(summary.xp)} XP · ${safeCount(summary.coins)} coins · ${Math.round(safeCount(row.bytes) / 1024)} KB</small>
       </div>
       <button class="snapshot-restore" data-restore-snapshot="${escapeSnapshotText(row.id)}" ${valid ? '' : 'disabled'} aria-label="Restore snapshot from ${formatBackupTime(row.createdAt)}">Restore</button>
     </article>`;
@@ -380,7 +383,7 @@ async function restoreSnapshot(id) {
 
   const checkpointSaved = await createAutoSnapshot('before manual restore', true);
   if (!checkpointSaved) return toast('Restore stopped: a local recovery point could not be created.');
-  const restored = applyRecoveredState(row.state, 'Local snapshot restored safely. 🛡️');
+  const restored = applyRecoveredState(row.state, 'Local snapshot restored safely.');
   if (!restored) return;
   // A local snapshot is not an external recovery file. Start a fresh usage
   // baseline and correctly report that the restored state still needs export.
@@ -490,7 +493,7 @@ async function importExternalBackup(file) {
 
     const checkpointSaved = await createAutoSnapshot('before external import', true);
     if (!checkpointSaved) return toast('Restore stopped: a verified local recovery point could not be created. Your data is unchanged.');
-    const restored = applyRecoveredState(envelope.state, 'External backup restored. 💾');
+    const restored = applyRecoveredState(envelope.state, 'External backup restored.');
     if (!restored) return;
 
     // The imported file exactly matches the newly restored state, so it also
@@ -576,7 +579,7 @@ function maybeAutoRecoverFromSnapshot() {
     const shouldRecover = (primaryStorageHealth.currentKeyCorrupt || primaryMissing) && !primaryStorageHealth.usedPreviousPrimary;
 
     if (shouldRecover && latest) {
-      const restored = applyRecoveredState(latest.state, 'SPARK recovered your last valid local backup automatically. 🛡️');
+      const restored = applyRecoveredState(latest.state, 'SPARK recovered your last valid local backup automatically.');
       if (!restored) return false;
       await createAutoSnapshot('automatic recovery', true);
       return true;
@@ -615,7 +618,7 @@ $('#backupFileInput')?.addEventListener('change', async event => {
 });
 $('#createSnapshotNow')?.addEventListener('click', async () => {
   const created = await createAutoSnapshot('manual snapshot', true);
-  toast(created ? 'Local recovery snapshot created. ✓' : 'Could not create a local snapshot.');
+  toast(created ? 'Local recovery snapshot created.' : 'Could not create a local snapshot.');
 });
 $('#clearSnapshots')?.addEventListener('click', clearLocalSnapshots);
 $('#backupReminderExport')?.addEventListener('click', () => exportExternalBackup());

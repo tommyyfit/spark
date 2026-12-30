@@ -55,7 +55,7 @@ function tickQuick() {
     quickDeadline = null;
     quickPaused = false;
     if ($('#pauseQuick')) { $('#pauseQuick').disabled = true; $('#pauseQuick').textContent = 'Timer finished'; }
-    toast('Timer finished — finish when ready ⚡');
+    toast('Timer finished — finish when ready');
   }
 }
 
@@ -196,7 +196,7 @@ function updateFocus() {
 }
 
 function setFocusRunningUI(running, statusText = '') {
-  $('#startFocus').textContent = running ? 'Ⅱ' : '▶';
+  $('#startFocus').innerHTML = sparkUiIcon(running ? 'pause' : 'play');
   $('#startFocus').setAttribute('aria-label', running ? 'Pause focus sprint' : (focusSeconds < focusTotalSeconds() ? 'Resume focus sprint' : 'Start focus sprint'));
   $('#startFocus').classList.toggle('is-running', running);
   $('#view-focus').classList.toggle('focus-running', running);
@@ -246,11 +246,11 @@ function tickFocus() {
   focusSeconds = focusTotalSeconds();
   updateFocus();
   $('#startFocus').disabled = true;
-  $('#startFocus').textContent = '✓';
+  $('#startFocus').innerHTML = sparkUiIcon('check');
   $('#startFocus').setAttribute('aria-label', 'Focus sprint completed');
   $('#startFocus').classList.remove('is-running');
   $('#view-focus').classList.remove('focus-running');
-  $('#focusStatus').textContent = `${completedMinutes}-minute focus sprint complete. ✨`;
+  $('#focusStatus').textContent = `${completedMinutes}-minute focus sprint complete.`;
 
   const tx = typeof commitMeaningfulActionV22 === 'function'
     ? commitMeaningfulActionV22({
@@ -619,7 +619,7 @@ $('#saveMood').addEventListener('click', () => {
     if (tx?.ok === false) return;
     render();
     $('#moodDialog').close();
-    toast('Today’s mood check-in updated. ✓');
+    toast('Today’s mood check-in updated.');
   } else {
     const tx = typeof commitMeaningfulActionV22 === 'function'
       ? commitMeaningfulActionV22({

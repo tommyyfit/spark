@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const js=fs.readFileSync(new URL('../src/js/10-data-safety.js',import.meta.url),'utf8');
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const label=js.slice(js.indexOf('function backupHealthLabel('),js.indexOf('async function updateBackupStatus('));
+test('Browser save and separate export are distinguished without claiming file existence',()=>{
+ const ctx={backupMeta:{lastExternalBackupAt:null},backupRequirement:()=> 'none'};
+ vm.runInNewContext(label,ctx);
+ assert.match(ctx.backupHealthLabel(true),/Saved in this browser.*No backup file exported yet/);
+ assert.equal(ctx.backupHealthLabel(false),'Browser save needs attention');
+ assert.match(ctx.backupHealthLabel(false,true),/Another tab has a newer save/);
+ ctx.backupMeta.lastExternalBackupAt=1234;
+ assert.match(ctx.backupHealthLabel(true),/Last backup exported/);
+ ctx.backupRequirement=()=> 'warning';assert.match(ctx.backupHealthLabel(true),/New backup recommended/);
+});
+test('Recovery actions are primary, diagnostics optional, and all existing controls remain unique',()=>{
+ const recovery=html.slice(html.indexOf('<dialog id="recoveryCenterDialog"'),html.indexOf('<!-- Usage-based external backup reminder'));
+ for(const id of ['recoveryExport','recoveryImport','backupFileInput','createSnapshotNow','clearSnapshots','runIntegrityCheck','runFullDiagnostics','systemDiagnosticsGrid','backupPrimaryStatus','backupAutoStatus','backupExternalStatus','snapshotList'])assert.equal((recovery.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+ assert.ok(recovery.indexOf('id="recoveryExport"')<recovery.indexOf('class="backup-health-grid"'));
+ const advanced=recovery.slice(recovery.indexOf('<details class="recovery-advanced"'));
+ assert.match(advanced,/<summary>Advanced diagnostics<\/summary>/);
+ assert.match(advanced,/id="runIntegrityCheck"/);
+ assert.match(advanced,/id="runFullDiagnostics"/);
+ assert.match(advanced,/id="systemDiagnosticsGrid"/);
+ const journal=html.slice(html.indexOf('<form id="journalForm"'),html.indexOf('</form>',html.indexOf('<form id="journalForm"')));
+ assert.ok(journal.indexOf('id="journalPrivacy"')<journal.indexOf('id="journalSave"'));
+ assert.match(journal,/Notes and backups are not encrypted/);
+});

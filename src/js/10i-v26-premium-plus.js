@@ -109,11 +109,11 @@ function v26InjectUI() {
       <div id="v26EnvironmentChooser" class="v26-environment-block">
         <div class="v26-section-label">Environment</div>
         <div class="v26-environment-grid" role="group" aria-label="Environment">
-          <button type="button" class="v26-environment-chip" data-v26-environment="deep-space"><span>✦</span><b>Deep Space</b><small>Cosmic blue glow</small></button>
-          <button type="button" class="v26-environment-chip" data-v26-environment="midnight-glass"><span>◌</span><b>Midnight Glass</b><small>Deep green</small></button>
-          <button type="button" class="v26-environment-chip" data-v26-environment="arctic"><span>❄</span><b>Arctic</b><small>Cool blue</small></button>
-          <button type="button" class="v26-environment-chip" data-v26-environment="sunset"><span>☼</span><b>Sunset</b><small>Warm coral haze</small></button>
-          <button type="button" class="v26-environment-chip" data-v26-environment="pure-black"><span>■</span><b>Pure Black</b><small>Minimal contrast mode</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="deep-space"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><b>Deep Space</b><small>Cosmic blue glow</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="midnight-glass"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><b>Midnight Glass</b><small>Deep green</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="arctic"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-snow"></use></svg></span><b>Arctic</b><small>Cool blue</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="sunset"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-sun"></use></svg></span><b>Sunset</b><small>Warm coral haze</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="pure-black"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><b>Pure Black</b><small>Minimal contrast mode</small></button>
         </div>
       </div>
     `);
@@ -128,12 +128,12 @@ function v26InjectUI() {
     const host = $('.progress-lower-grid');
     host?.insertAdjacentHTML('afterend', `
       <article id="v26StoryPanel" class="panel v26-story-panel" aria-labelledby="v26StoryTitle">
-        <div class="section-title"><div><span class="eyebrow">REFLECTION</span><h3 id="v26StoryTitle">Your weekly story</h3></div><button id="v26OpenWeeklyReview" class="ghost tiny" type="button">Weekly Review</button></div>
+        <div class="section-title"><div><span class="eyebrow">REFLECTION</span><h3 id="v26StoryTitle">Your weekly story</h3></div></div>
         <div id="v26StoryCards" class="v26-story-cards"></div>
       </article>
     `);
     $('#v26OpenWeeklyReview')?.addEventListener('click', () => v26OpenWeeklyReview(false));
-    $('.progress-top-actions')?.insertAdjacentHTML('afterbegin', `<button class="progress-achievements" id="v26OpenWeeklyReviewTop" type="button">Weekly Review <span>→</span></button>`);
+    $('.progress-top-actions')?.insertAdjacentHTML('afterbegin', `<button class="progress-achievements" id="v26OpenWeeklyReviewTop" type="button">Weekly Review <span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></span></button>`);
     $('#v26OpenWeeklyReviewTop')?.addEventListener('click', () => v26OpenWeeklyReview(false));
   }
 
@@ -143,10 +143,10 @@ function v26InjectUI() {
         <div class="v26-completion-sheen"></div>
         <span id="v26CompletionKicker" class="v26-completion-kicker">SESSION COMPLETE</span>
         <h3 id="v26CompletionTitle">25 min focused</h3>
-        <p id="v26CompletionMeta">+30 XP · +65 🪙</p>
+        <p id="v26CompletionMeta">+30 XP · +65 coins</p>
         <div class="v26-completion-stats">
-          <span id="v26CompletionStreak">🔥 Streak alive</span>
-          <span id="v26CompletionMomentum">⚡ Momentum 72%</span>
+          <span id="v26CompletionStreak"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-flame"></use></svg> Streak alive</span>
+          <span id="v26CompletionMomentum"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-bolt"></use></svg> Momentum 72%</span>
         </div>
       </div>
     `);
@@ -155,7 +155,7 @@ function v26InjectUI() {
   if (!$('#v26WeeklyReviewDialog')) {
     document.body.insertAdjacentHTML('beforeend', `
       <dialog id="v26WeeklyReviewDialog" class="modal-card info-dialog v26-weekly-dialog" aria-labelledby="v26WeeklyReviewTitle">
-        <button class="modal-close" data-close="v26WeeklyReviewDialog" aria-label="Close Weekly Review">×</button>
+        <button class="modal-close" data-close="v26WeeklyReviewDialog" aria-label="Close Weekly Review"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-close"></use></svg></button>
         <div class="info-dialog-head"><span class="eyebrow">WEEKLY SPARK REVIEW</span><h2 id="v26WeeklyReviewTitle">Your week in momentum</h2><p id="v26WeeklyReviewSubtitle">A short review of what worked and what to improve next.</p></div>
         <div class="v26-weekly-overview">
           <div><small>Momentum</small><b id="v26WeeklyMomentumScore">0%</b></div>
@@ -195,7 +195,7 @@ function v26InjectUI() {
       if (tx?.ok === false) return toast('Could not save that environment.');
       v26ApplyEnvironment();
       v26RenderEnvironmentUI();
-      toast(`${btn.querySelector('b')?.textContent || 'Environment'} applied ✨`);
+      toast(`${btn.querySelector('b')?.textContent || 'Environment'} applied`);
     });
   });
 
@@ -384,16 +384,30 @@ function v26RenderStoryPanel() {
   const list = $('#v26StoryCards');
   if (!panel || !list) return;
   const story = v26ProgressStoryData();
+  panel.hidden = story.strongest === 'No activity yet' || state.gentleMode === true;
   $('#v26StoryTitle').textContent = story.headline;
   list.innerHTML = story.cards.map(card => `
     <article class="v26-story-card glass-card">
-      <span>${card.icon}</span>
+      <span>${sparkUiIcon(card.icon)}</span>
       <div><b>${v26Escape(card.title)}</b><p>${v26Escape(card.body)}</p></div>
     </article>
   `).join('');
 }
 
 function v26BuildWeeklyReview() {
+  if (state.gentleMode === true) {
+    const stats = weeklyStats();
+    const recorded = [];
+    if (stats.wins > 0) recorded.push(`${stats.wins} small action${stats.wins===1?'':'s'} recorded.`);
+    if (stats.focusSessions > 0) recorded.push(`${stats.focusSessions} focus session${stats.focusSessions===1?'':'s'} recorded.`);
+    if (stats.resetSeconds > 0) recorded.push(stats.resetSeconds < 60 ? `${stats.resetSeconds} seconds of breathing reset recorded.` : `${Math.floor(stats.resetSeconds/60)} minute${Math.floor(stats.resetSeconds/60)===1?'':'s'} of breathing reset recorded.`);
+    if (stats.moodCheckins > 0) recorded.push(`${stats.moodCheckins} mood check-in${stats.moodCheckins===1?'':'s'} recorded.`);
+    return {
+      score:null, strongest:null, weakest:null,
+      highlights: [...(recorded.length ? recorded : ['No detailed activity or check-ins recorded for this week.']), 'What would you like to make room for next week?'],
+      suggestedPlan:''
+    };
+  }
   const story = v26ProgressStoryData();
   const thisWeek = v25WeeklyMomentum?.() || { score: 0, dimensions: { wins:0, focus:0, reset:0, mood:0 }, stats:{} };
   const dims = thisWeek.dimensions || {};
@@ -433,10 +447,15 @@ function v26OpenWeeklyReview(auto = false) {
   const dialog = $('#v26WeeklyReviewDialog');
   if (!dialog) return;
   const review = v26BuildWeeklyReview();
-  $('#v26WeeklyMomentumScore').textContent = `${review.score}%`;
-  $('#v26WeeklyStrongest').textContent = review.strongest;
-  $('#v26WeeklyNextFocus').textContent = review.weakest;
-  $('#v26WeeklyReviewSubtitle').textContent = auto ? 'SPARK prepared your weekly check-in automatically.' : 'A short review of what worked and what to improve next.';
+  const gentle = state.gentleMode === true;
+  const overview = dialog.querySelector('.v26-weekly-overview');
+  if (overview) overview.hidden = gentle || review.strongest === 'No activity yet';
+  $('#v26WeeklyReviewTitle').textContent = gentle ? 'A moment to reflect' : 'Your week in momentum';
+  $('#v26WeeklyMomentumScore').textContent = review.score === null || review.strongest === 'No activity yet' ? 'Not scored' : `${review.score}%`;
+  $('#v26WeeklyStrongest').textContent = review.strongest || '';
+  $('#v26WeeklyNextFocus').textContent = review.weakest || '';
+  $('#v26WeeklyReviewSubtitle').textContent = gentle ? 'Notice what you recorded, without a score or a ranking.' : auto ? 'SPARK prepared your weekly check-in automatically.' : 'A short review of what worked and what to improve next.';
+  $('#v26WeeklyPlanInput').placeholder = gentle ? 'Optional: a moment you would like to make room for.' : 'Example: Protect 25 minutes of focus before noon.';
   $('#v26WeeklyHighlights').innerHTML = review.highlights.map(text => `<article class="v26-weekly-highlight">${text}</article>`).join('');
   const key = weekKey();
   $('#v26WeeklyPlanInput').value = state.weeklyReviewPlans?.[key] || review.suggestedPlan;
@@ -453,7 +472,7 @@ function v26SaveWeeklyReview() {
   if (tx?.ok === false) return toast('Could not save your weekly review.');
   $('#v26WeeklyReviewDialog')?.close();
   render();
-  toast('Weekly Review saved ✓');
+  toast('Weekly Review saved');
 }
 
 function v26MaybePromptWeeklyReview(viewName = currentView) {
@@ -479,9 +498,9 @@ function v26ShowCompletionCard(payload = {}) {
   };
   $('#v26CompletionKicker').textContent = labels[type] || 'ACTION COMPLETE';
   $('#v26CompletionTitle').textContent = titles[type] || payload.label || 'Action complete';
-  $('#v26CompletionMeta').textContent = `+${payload.xp || 0} XP · +${payload.coins || 0} 🪙`;
-  $('#v26CompletionStreak').textContent = `🔥 ${streak() >= 2 ? `${streak()} day streak` : 'Streak alive'}`;
-  $('#v26CompletionMomentum').textContent = `⚡ Momentum ${v25WeeklyMomentum?.().score || 0}%`;
+  $('#v26CompletionMeta').textContent = `+${payload.xp || 0} XP · +${payload.coins || 0} coins`;
+  $('#v26CompletionStreak').innerHTML = sparkUiIcon('flame'); $('#v26CompletionStreak').append(document.createTextNode(` ${streak() >= 2 ? `${streak()} day streak` : 'Streak alive'}`));
+  $('#v26CompletionMomentum').innerHTML = sparkUiIcon('bolt'); $('#v26CompletionMomentum').append(document.createTextNode(` Momentum ${v25WeeklyMomentum?.().score || 0}%`));
   const start = () => {
     node.classList.remove('show');
     node.setAttribute('aria-hidden', 'false');

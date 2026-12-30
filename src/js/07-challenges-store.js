@@ -72,7 +72,7 @@ function claimWeeklyMission(id, anchor) {
   if (!mission) return;
   const claims = weeklyClaimsThisWeek(true);
   if (claims[id]) return;
-  if (weeklyProgress(mission) < mission.target) return toast('Finish the weekly challenge first 🎯');
+  if (weeklyProgress(mission) < mission.target) return toast('Finish the weekly challenge first');
   claims[id] = true;
   grantPassiveReward({ xp:mission.xp, coins:mission.coins, label:mission.name, anchor, reason:'weekly-mission-claim' });
   successTone();
@@ -151,7 +151,7 @@ function renderWeeklyMissions() {
       : `${progress}/${mission.target}`;
     const row = document.createElement('article');
     row.className = `daily-mission weekly-mission ${complete ? 'complete' : ''} ${claimed ? 'claimed' : ''}`;
-    row.innerHTML = `<span class="mission-icon">${mission.icon}</span><div class="mission-copy"><b>${mission.name}</b><small>${mission.desc}</small><div class="mission-track"><i style="width:${pct}%"></i></div></div><div class="mission-value"><strong>${displayProgress}</strong><small>+${mission.coins} 🪙 · +${mission.xp} XP</small></div><button class="mission-claim" data-weekly-claim="${mission.id}" aria-label="${claimed ? 'Claimed' : complete ? 'Claim reward for' : 'Progress for'} ${mission.name}" ${complete && !claimed ? '' : 'disabled'}>${claimed ? 'Claimed ✓' : complete ? 'Claim' : `${pct}%`}</button>`;
+    row.innerHTML = `<span class="mission-icon">${sparkUiIcon(mission.icon)}</span><div class="mission-copy"><b>${mission.name}</b><small>${mission.desc}</small><div class="mission-track"><i style="width:${pct}%"></i></div></div><div class="mission-value"><strong>${displayProgress}</strong><small>+${mission.coins} coins · +${mission.xp} XP</small></div><button class="mission-claim" data-weekly-claim="${mission.id}" aria-label="${claimed ? 'Claimed' : complete ? 'Claim reward for' : 'Progress for'} ${mission.name}" ${complete && !claimed ? '' : 'disabled'}>${claimed ? 'Claimed' : complete ? 'Claim' : `${pct}%`}</button>`;
     list.appendChild(row);
   });
   $$('[data-weekly-claim]', list).forEach(btn => btn.addEventListener('click', () => claimWeeklyMission(btn.dataset.weeklyClaim, btn)));
@@ -217,7 +217,9 @@ function applyStoreCosmetics() {
     let badge = $('.avatar-badge', avatar);
     if (badgeItem) {
       if (!badge) { badge = document.createElement('i'); badge.className='avatar-badge'; avatar.appendChild(badge); }
-      badge.textContent = badgeItem.effect;
+      badge.innerHTML = sparkUiIcon(badgeItem.effect);
+      badge.setAttribute('role','img');
+      badge.setAttribute('aria-label',badgeItem.name);
     } else badge?.remove();
   }
 }
@@ -234,7 +236,7 @@ function purchaseOrEquipStoreItem(id, anchor) {
   if (!state.ownedItems.includes(id)) {
     if (state.coins < item.price) {
       haptic(20);
-      return toast(`Need ${item.price - state.coins} more coins 🪙`);
+      return toast(`Need ${item.price - state.coins} more coins`);
     }
     state.coins -= item.price;
     state.ownedItems.push(id);
@@ -248,7 +250,7 @@ function purchaseOrEquipStoreItem(id, anchor) {
   applyStoreCosmetics();
   renderStore();
   renderCoinBalance();
-  toast(`${item.name} equipped ✨`);
+  toast(`${item.name} equipped`);
 }
 
 function renderStore() {
@@ -259,9 +261,9 @@ function renderStore() {
     const owned = state.ownedItems.includes(item.id);
     const equipped = isEquipped(item);
     return `<article class="store-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}" data-store-type="${item.type}">
-      <div class="store-preview preview-${item.effect}"><span>${item.icon}</span><em>${item.type}</em></div>
+      <div class="store-preview preview-${item.effect}"><span>${sparkUiIcon(item.icon)}</span><em>${item.type}</em></div>
       <div class="store-copy"><b>${item.name}</b><small>${item.desc}</small></div>
-      <div class="store-price">${owned ? (equipped ? 'Equipped ✓' : 'Owned') : `${item.price} 🪙`}</div>
+      <div class="store-price">${owned ? (equipped ? 'Equipped' : 'Owned') : `${item.price} coins`}</div>
       <button class="store-action" data-store-buy="${item.id}" aria-label="${equipped ? 'Unequip' : owned ? 'Equip' : 'Unlock'} ${item.name}">${equipped ? 'Unequip' : owned ? 'Equip' : 'Unlock'}</button>
     </article>`;
   }).join('');
@@ -280,7 +282,7 @@ function renderStore() {
       const item = storeItem(state.equipped[type]);
       const meta = item ? { name:item.name, icon:item.icon, effect:item.effect } : defaults[type];
       return `<div class="loadout-slot loadout-${type}" data-loadout-effect="${meta.effect}">
-        <span class="loadout-preview preview-${meta.effect}" aria-hidden="true"><i>${meta.icon}</i></span>
+        <span class="loadout-preview preview-${meta.effect}" aria-hidden="true"><i>${sparkUiIcon(meta.icon)}</i></span>
         <p><b>${type[0].toUpperCase()+type.slice(1)}</b><small>${meta.name}</small></p>
       </div>`;
     }).join('');

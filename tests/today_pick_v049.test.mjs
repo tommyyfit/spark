@@ -85,7 +85,7 @@ test('Suggestion is optional, follows rerenders, focuses but never activates a t
 });
 
 test('All suggested actions exist as keyboard buttons in the original Today view', () => {
-  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8').split('id="view-dashboard"')[1].split('class="pause-room-more"')[0];
+  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8').split('id="view-dashboard"')[1].split('id="sparkV43More"')[0];
   const grid=html.split('class="pause-room-grid"')[1], shortcuts=html.split('class="daily-tools"')[1].split('class="pause-room-grid"')[0];
   for (const attr of ['data-pause-practice="kind"', 'data-pause-practice="body"', 'data-pause-practice="senses"', 'data-spark-tool="low"']) {
     assert.match(grid,new RegExp('<button[^>]*'+attr));

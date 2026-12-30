@@ -78,7 +78,7 @@ function claimMission(id, anchor) {
   if (!mission) return;
   const claims = missionClaimsToday(true);
   if (claims[id]) return;
-  if (missionProgress(mission) < mission.target) return toast('Finish the mission first ⚡');
+  if (missionProgress(mission) < mission.target) return toast('Finish the mission first');
   claims[id] = true;
   grantPassiveReward({ xp: mission.xp, coins: mission.coins, label: mission.name, anchor, reason: 'daily-mission-claim' });
   successTone();
@@ -116,7 +116,7 @@ function renderDailyMissions() {
     const row = document.createElement('article');
     row.className = `daily-mission ${complete ? 'complete' : ''} ${claimed ? 'claimed' : ''}`;
     const pct = Math.round((progress / mission.target) * 100);
-    row.innerHTML = `<span class="mission-icon">${mission.icon}</span><div class="mission-copy"><b>${mission.name}</b><small>${mission.desc}</small><div class="mission-track"><i style="width:${pct}%"></i></div></div><div class="mission-value"><strong>${progress}/${mission.target}</strong><small>+${mission.coins} 🪙 · +${mission.xp} XP</small></div><button class="mission-claim" data-mission-claim="${mission.id}" ${complete && !claimed ? '' : 'disabled'}>${claimed ? 'Claimed ✓' : complete ? 'Claim' : `${pct}%`}</button>`;
+    row.innerHTML = `<span class="mission-icon">${sparkUiIcon(mission.icon)}</span><div class="mission-copy"><b>${mission.name}</b><small>${mission.desc}</small><div class="mission-track"><i style="width:${pct}%"></i></div></div><div class="mission-value"><strong>${progress}/${mission.target}</strong><small>+${mission.coins} coins · +${mission.xp} XP</small></div><button class="mission-claim" data-mission-claim="${mission.id}" ${complete && !claimed ? '' : 'disabled'}>${claimed ? 'Claimed' : complete ? 'Claim' : `${pct}%`}</button>`;
     list.appendChild(row);
   });
   $$('[data-mission-claim]', list).forEach(btn => btn.addEventListener('click', () => claimMission(btn.dataset.missionClaim, btn)));
@@ -163,7 +163,7 @@ function playNextAchievementCeremony() {
   if (achievementCeremonyBusy || !achievementCeremonyQueue.length) return;
   achievementCeremonyBusy = true;
   const a = achievementCeremonyQueue.shift();
-  $('#ceremonyAchievementIcon').textContent = a.icon;
+  $('#ceremonyAchievementIcon').innerHTML = sparkUiIcon(a.icon);
   $('#ceremonyAchievementName').textContent = a.name;
   $('#ceremonyAchievementDesc').textContent = a.desc;
   $('.achievement-ceremony .ceremony-reward span').textContent = `+${a.rewardCoins}`;
@@ -256,7 +256,7 @@ function addXp(amount, prefix = 'Momentum +', options = {}) {
   if (newLevel > previousLevel) {
     const levelCoins = 50 + newLevel * 10;
     addCoins(levelCoins, `Level ${newLevel}`, { silent: true });
-    if (!options.silent) toast(`Level ${newLevel} unlocked ✨`);
+    if (!options.silent) toast(`Level ${newLevel} unlocked`);
     showLevelReward(newLevel, levelCoins);
     celebrate(70);
     successTone();

@@ -9,7 +9,7 @@ render();
 updateQuick();
 updateFocus();
 // Returning users land directly on the useful workspace. Home stays available from SPARK.
-showView('dashboard');
+sparkBootNavigation();
 
 // Optional in-app reminder only for returning users who enabled nudges.
 // Never interrupt the first session or push guilt-based streak messaging.

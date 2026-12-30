@@ -250,7 +250,7 @@ function smartRepairState(candidate = state, { silent = false } = {}) {
   smartMeta.lastIntegrityAt = smartIntegritySnapshot.checkedAt;
   saveSmartMeta();
   updateSmartIntegrityUI();
-  if (!silent && repairs) toast(`Smart Integrity repaired ${repairs} issue${repairs === 1 ? '' : 's'}. ✦`);
+  if (!silent && repairs) toast(`Smart Integrity repaired ${repairs} issue${repairs === 1 ? '' : 's'}.`);
   return smartIntegritySnapshot;
 }
 
@@ -278,7 +278,7 @@ function runIntegrityCheck() {
   }
   render();
   updateBackupStatus?.();
-  toast(result.repairs ? `Integrity check repaired ${result.repairs} issue${result.repairs === 1 ? '' : 's'}. ✦` : 'Integrity check passed. Everything looks healthy. ✓');
+  toast(result.repairs ? `Integrity check repaired ${result.repairs} issue${result.repairs === 1 ? '' : 's'}.` : 'Integrity check passed. Everything looks healthy.');
   return result;
 }
 
@@ -363,7 +363,7 @@ function renderSmartNextMove() {
   if (!card) return;
   const next = getSmartNextMove();
   card.dataset.action = next.key;
-  $('#smartNextIcon').textContent = next.icon;
+  $('#smartNextIcon').innerHTML = sparkUiIcon(next.icon);
   $('#smartNextTitle').textContent = next.title;
   $('#smartNextReason').textContent = next.reason;
   $('#smartNextScore').textContent = `${next.fit}%`;

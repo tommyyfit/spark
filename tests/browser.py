@@ -82,19 +82,21 @@ def check(browser, url, folder):
     click('#mindfulDialog [data-support]')
     wait_for('tracks === 0')
     assert page.locator('#mindfulDialog').get_attribute('data-session') == 'paused'
-    assert page.locator('#supportDialog a[href^="tel:"]').count() == 4
+    assert set(page.locator('#supportDialog a[href^="tel:"]').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')) == {'tel:112','tel:155','tel:911','tel:116123','tel:116111','tel:988'}
     click('#supportDialog button')
     click('#mindfulStart')
     wait_for('tracks === 1')
     click('#mindfulClose')
     wait_for('tracks === 0')
     print('PASS navigation, pause, help and sound lifecycle')
+    click('.pause-room-more > summary')
     click('[data-spark-tool=low]')
     page.fill('#sparkToolContent textarea', 'temporary writing')
     for _ in range(3):
         click('#sparkToolContent .spark-tool-primary')
     click('#sparkToolClose')
     wait_for("!document.querySelector('#sparkToolContent textarea')")
+    click('.pause-room-more > summary')
     assert page.evaluate("!JSON.stringify([localStorage,sessionStorage]).includes('temporary writing')")
     click('.today-journal')
     page.fill('#journalText', 'Synthetic draft')
@@ -135,6 +137,8 @@ def check(browser, url, folder):
     page.set_input_files('#backupFileInput', backup)
     wait_for("state.journalEntries?.length === 1 && !document.querySelector('#recoveryCenterDialog').open")
     page.reload()
+    if not page.locator('#view-dashboard').is_visible():
+        click('.mobile-nav [data-view=dashboard]')
     click('.today-journal')
     assert page.inner_text('#journalList p:first-of-type') == note
     click('#journalClose')
@@ -156,7 +160,7 @@ def check(browser, url, folder):
     assert page.evaluate('!breathTimerId')
     print('PASS focus, breathing and progress')
     click('.mobile-nav [data-view=dashboard]')
-    click('.pause-room-more summary')
+    click('.pause-room-more > summary')
     click('[data-pause-choice=checkin]')
     click('#sparkPauseGo')
     click('[data-mood="1"]')
@@ -170,6 +174,8 @@ def check(browser, url, folder):
     print('PASS mood check-in and support without losing draft')
     context.set_offline(True)
     page.reload()
+    if not page.locator('#view-dashboard').is_visible():
+        click('.mobile-nav [data-view=dashboard]')
     click('.today-journal')
     assert page.inner_text('#journalList p:first-of-type') == note
     click('#journalClose')
@@ -215,6 +221,50 @@ def check_navigation_visibility(browser, url):
     print('PASS stable navigation across desktop and mobile with motion enabled')
 
 
+def check_clarity_routes(browser, url):
+    context = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='no-preference')
+    page = context.new_page()
+    page.goto(url + '#/progress')
+    page.locator('#view-progress.active').wait_for()
+    assert page.locator('#view-progress .page-top>.back').is_hidden()
+    assert page.locator('#view-progress .chart-panel').is_hidden()
+    assert page.locator('#sparkWeekSummary').inner_text().startswith('No activities')
+    assert page.locator('#v24StatsCalendar [role=gridcell][aria-label*="No entry"]').count() > 0
+    assert '0 XP' not in page.locator('#v24StatsCalendar').inner_text()
+    desktop=page.locator('#topbar .app-nav')
+    desktop.locator('[data-view=explore]').click()
+    assert page.url.endswith('#/explore')
+    assert page.locator('#view-explore .spark-practice-duration').count()==6
+    page.go_back()
+    page.locator('#view-progress.active').wait_for()
+    page.go_forward()
+    page.locator('#view-explore.active').wait_for()
+    page.reload()
+    page.locator('#view-explore.active').wait_for()
+    desktop.locator('[data-view=dashboard]').click()
+    assert page.locator('#pauseRoomStart').is_visible()
+    page.locator('.pause-room-more > summary').click()
+    page.locator('#todayPickToggle').click()
+    assert page.locator('#todayPickPanel').is_visible()
+    page.locator('#todayPickFind').click()
+    assert page.evaluate('document.activeElement.classList.contains("today-pick-marked")')
+    page.locator('.pause-room-more > summary').click()
+    assert page.locator('#todayPickPanel').is_hidden()
+    page.locator('#topbar [data-view=settings]').filter(visible=True).first.click()
+    assert page.locator('#view-settings').is_visible()
+    assert page.locator('#view-settings .page-top>.back').is_hidden()
+    assert 'No backup file exported yet' in page.locator('#backupSettingsSummary').inner_text()
+    page.locator('#openRecoveryCenter').click()
+    assert page.locator('#recoveryExport').is_visible()
+    assert page.locator('#backupExternalStatus').inner_text() == 'Not exported yet'
+    assert page.locator('#runFullDiagnostics').is_hidden()
+    page.locator('.recovery-advanced summary').click()
+    assert page.locator('#runFullDiagnostics').is_visible()
+    page.keyboard.press('Escape')
+    context.close()
+    print('PASS 0.5.2 routes, chooser, truthful empty Progress and backup clarity')
+
+
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(OUT))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -222,5 +272,6 @@ if __name__ == '__main__':
             browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
             check(browser, f'http://127.0.0.1:{server.server_port}/', folder)
             check_navigation_visibility(browser, f'http://127.0.0.1:{server.server_port}/')
+            check_clarity_routes(browser, f'http://127.0.0.1:{server.server_port}/')
             browser.close()
         server.shutdown()

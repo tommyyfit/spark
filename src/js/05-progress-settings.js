@@ -15,12 +15,12 @@ function renderWeek() {
     const isFuture = d.getTime() > new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const el = document.createElement('div');
     el.className = `week-day ${done ? 'done' : ''} ${isToday ? 'today' : ''} ${isFuture ? 'future' : ''}`.trim();
-    const marker = done ? '✓' : isToday ? '•' : isFuture ? '' : '·';
+    const marker = done ? sparkUiIcon('check') : isToday ? '•' : isFuture ? '' : '·';
     el.innerHTML = `<div class="week-dot">${marker}</div><small>${labels[i]}</small>`;
     if (isToday) el.setAttribute('aria-current', 'date');
     row.appendChild(el);
   }
-  $('#streakNote').textContent = streak() >= 7 ? 'Perfect week! 🔥' : streak() ? 'Keep it alive 🔥' : 'Start today ✨';
+  $('#streakNote').textContent = streak() >= 7 ? 'Perfect week!' : streak() ? 'Keep it alive' : 'Start today';
 }
 
 function renderChart() {
@@ -57,7 +57,7 @@ function renderAchievements(filter = 'all') {
     if (filter === 'locked' && unlocked) return;
     const el = document.createElement('article');
     el.className = `achievement panel ${unlocked ? '' : 'locked'}`;
-    el.innerHTML = `<span class="achievement-icon">${a.icon}</span><div><b>${a.name}</b><small>${a.desc}</small></div><span class="achievement-meta">${unlocked ? `+${a.rewardCoins} 🪙` : a.progress(state)}</span><span class="achievement-status">${unlocked ? '✓' : '🔒'}</span>`;
+    el.innerHTML = `<span class="achievement-icon">${sparkUiIcon(a.icon)}</span><div><b>${a.name}</b><small>${a.desc}</small></div><span class="achievement-meta">${unlocked ? `+${a.rewardCoins} coins` : a.progress(state)}</span><span class="achievement-status" role="img" aria-label="${unlocked ? 'Unlocked' : 'Locked'}">${sparkUiIcon(unlocked ? 'check' : 'lock')}</span>`;
     list.appendChild(el);
   });
 }
@@ -115,7 +115,7 @@ $('#settingMotion')?.addEventListener('change', e => {
   if (!commitSettingMutation('setting-motion', () => { state.motion = next; })) return;
   render();
   resetPointerMotion();
-  toast(next ? 'Motion effects enabled ✨' : 'Motion effects disabled');
+  toast(next ? 'Motion effects enabled' : 'Motion effects disabled');
 });
 $$('.theme-swatch').forEach(btn => btn.addEventListener('click', () => {
   const next = btn.dataset.theme;
@@ -146,7 +146,7 @@ $('#resetAll').addEventListener('click', async () => {
   if (typeof v22ClearUndo === 'function') v22ClearUndo();
   applyStoreCosmetics?.();
   render();
-  toast('Fresh start. New momentum. ⚡');
+  toast('Fresh start. New momentum.');
 });
 
 $$('.achievement-filters button').forEach(btn => btn.addEventListener('click', () => {
@@ -164,7 +164,7 @@ function showLevelReward(level, coins = 0) {
   if (!node || state.celebrate === false) return;
   const start = () => {
     $('#levelRewardNumber').textContent = level;
-    if ($('#levelRewardCoins')) $('#levelRewardCoins').textContent = `+${coins} 🪙`;
+    if ($('#levelRewardCoins')) $('#levelRewardCoins').textContent = `+${coins} coins`;
     node.classList.remove('show');
     node.setAttribute('aria-hidden', 'false');
     void node.offsetWidth;

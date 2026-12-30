@@ -70,14 +70,28 @@
   function heading(title,text) { const h=el('h2',title); h.id='sparkToolTitle'; h.tabIndex=-1; content.append(h); if(text) content.append(el('p',text,'spark-tool-intro')); }
   function link(label,url) { const a=el('a',label); a.href=url; if(!url.startsWith('tel:')) { a.target='_blank'; a.rel='noopener noreferrer'; } return a; }
   function focusHeading() { content.querySelector('h2')?.focus({preventScroll:true}); }
-  function stepTo(n) { step=n; render(); }
+  function stepHeading(name, ordinal) {
+    const h=el('h3',name); h.tabIndex=-1;
+    // The accessible heading includes the ordinal exactly once, without a second live-region announcement.
+    h.prepend(el('span',ordinal + ': ','sr-only'));
+    return h;
+  }
+  function focusStep() {
+    const h=content.querySelector('.spark-tool-step h3');
+    if(!h) return;
+    h.focus({preventScroll:true});
+    // A previous step may have been scrolled to its controls. Reveal the new heading inside the modal.
+    h.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+  }
+  function stepTo(n) { step=n; render(); focusStep(); }
   function render() {
     content.replaceChildren(); const item=exercises[active]; if(!item) return;
     eyebrow.textContent=item.label; heading(item.title,item.intro);
     if(step < item.steps.length) {
       const [name,explanation,inputLabel]=item.steps[step];
-      const count=el('div',`STEP ${step+1} OF ${item.steps.length}`,'spark-tool-count'); count.setAttribute('aria-live','off'); content.append(count);
-      const panel=el('section','','spark-tool-step'); panel.append(el('h3',name),el('p',explanation));
+      const ordinal=`Step ${step+1} of ${item.steps.length}`;
+      const count=el('div',ordinal.toUpperCase(),'spark-tool-count'); count.setAttribute('aria-hidden','true'); content.append(count);
+      const panel=el('section','','spark-tool-step'); panel.append(stepHeading(name,ordinal),el('p',explanation));
       if(inputLabel) {
         const label=el('label',inputLabel); const field=el('textarea'); field.spellcheck=false; field.autocomplete='off'; field.rows=3; field.maxLength=400;
         field.placeholder='Optional · only while this dialog is open'; field.value=notes[step] || '';
@@ -90,7 +104,7 @@
       actions.append(button(step===item.steps.length-1?'Finish practice':'Next step',()=>stepTo(step+1),'spark-tool-primary'));
       content.append(actions);
     } else {
-      const panel=el('section','','spark-tool-step'); panel.append(el('h3','Take what is useful'),el('p',item.finish)); content.append(panel);
+      const panel=el('section','','spark-tool-step'); panel.append(stepHeading('Take what is useful','Practice complete'),el('p',item.finish)); content.append(panel);
       const actions=el('div','','spark-tool-actions');
       actions.append(button('Go back',()=>stepTo(item.steps.length-1),'spark-tool-secondary'),button('Done',()=>dialog.close(),'spark-tool-primary'));
       content.append(actions);
@@ -109,7 +123,7 @@
     if(item.steps.some(s=>s[2])) content.append(el('p','Optional writing remains in this dialog as you move between steps. It is never saved or uploaded and is cleared when you close the dialog.','spark-tool-note'));
     const bottom=el('div','','spark-tool-quiet-exit');
     bottom.append(button('End this practice',()=>dialog.close(),'spark-tool-secondary'));
-    content.append(bottom); focusHeading();
+    content.append(bottom);
   }
   function showSources() {
     eyebrow.textContent='SOURCES & PRIVACY'; heading('What these practices are based on','These are general wellbeing exercises, not clinical treatment or a diagnostic test. Their presence in SPARK does not mean this specific app has been clinically evaluated.');
@@ -137,11 +151,47 @@
     panel.append(list); content.append(panel);
     focusHeading();
   }
+  // Light-dismiss only this informational mode of the shared dialog. Native
+  // dialog backdrop events target the dialog itself; its padding does too.
+  let backdropPress=null, backdropReady=false;
+  function resetBackdropPress() { backdropPress=null; backdropReady=false; }
+  function isSourcesBackdrop(event) {
+    if(!dialog.open || active!=='sources' || event.target!==dialog) return false;
+    const rect=dialog.getBoundingClientRect();
+    return event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom;
+  }
+  function movedTooFar(press,event) {
+    return Math.hypot(event.clientX-press.x,event.clientY-press.y)>12;
+  }
+  dialog.addEventListener('pointerdown',event=>{
+    resetBackdropPress();
+    if(event.isPrimary && event.button===0 && isSourcesBackdrop(event)) {
+      backdropPress={id:event.pointerId,x:event.clientX,y:event.clientY};
+    }
+  });
+  dialog.addEventListener('pointermove',event=>{
+    if(backdropPress?.id===event.pointerId && movedTooFar(backdropPress,event)) resetBackdropPress();
+  });
+  dialog.addEventListener('pointercancel',resetBackdropPress);
+  dialog.addEventListener('pointerup',event=>{
+    const press=backdropPress; resetBackdropPress();
+    backdropReady=Boolean(press && press.id===event.pointerId && event.isPrimary && event.button===0 &&
+      !movedTooFar(press,event) && isSourcesBackdrop(event));
+  });
+  dialog.addEventListener('click',event=>{
+    const dismiss=backdropReady && event.detail>0 && isSourcesBackdrop(event);
+    resetBackdropPress();
+    if(!dismiss) return;
+    // Wait for the actual click rather than closing during pointerup: the
+    // click must not leak through to a control underneath the dialog.
+    event.preventDefault(); event.stopPropagation(); dialog.close();
+  });
   document.querySelectorAll('[data-spark-tool]').forEach(trigger=>trigger.addEventListener('click',()=>{
+    resetBackdropPress();
     opener=trigger; active=trigger.dataset.sparkTool; step=0; notes=[]; content.replaceChildren();
     if(exercises[active]) render(); else showSources();
     dialog.showModal(); dialog.scrollTop=0; focusHeading();
   }));
   document.getElementById('sparkToolClose')?.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{ if (dialog.open) return; notes=[]; content.replaceChildren(); opener?.focus({preventScroll:true}); opener=null; });
+  dialog.addEventListener('close',()=>{ if (dialog.open) return; resetBackdropPress(); notes=[]; content.replaceChildren(); opener?.focus({preventScroll:true}); opener=null; });
 })();

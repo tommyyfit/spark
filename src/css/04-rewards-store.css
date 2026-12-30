@@ -82,7 +82,7 @@ body.motion-pass .store-item:hover{transform:translateY(-3px);border-color:rgba(
 .preview-nebula,.preview-aurora-haze,.preview-cosmic{background:linear-gradient(135deg,#061a42,#4c267b 52%,#bf4aa7)}
 .preview-solar,.preview-golden-mist,.preview-gold{background:linear-gradient(135deg,#3c1835,#d65b64 48%,#ffc06a)}
 .preview-frost,.preview-starfall,.preview-neon{background:linear-gradient(135deg,#082444,#1d5f91 46%,#7b62d8)}
-.preview-⚡,.preview-🪷,.preview-👑{background:linear-gradient(135deg,#172858,#392668,#6f397e)}
+.preview-\26a1,.preview-\1fabb,.preview-\1f451{background:linear-gradient(135deg,#172858,#392668,#6f397e)}
 .store-copy b,.store-copy small{display:block}.store-copy b{font-size:12px}.store-copy small{font-size:8px;color:#99a7c2;line-height:1.45;margin-top:3px}
 .store-price{font-size:9px;color:#ffd57a;font-weight:800}
 .store-action{height:34px;border-radius:11px;background:linear-gradient(90deg,#43aaff,#8a61ff,#e85cdc);font-size:9px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(103,89,255,.16)}
