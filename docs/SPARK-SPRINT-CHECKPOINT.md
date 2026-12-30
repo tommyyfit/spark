@@ -21,3 +21,5 @@
 - User requested an individual visual PDF per actual cycle and a combined PDF at the deadline; verified Drive folder https://drive.google.com/drive/folders/1BThuu0_D4VitxK2OrAQZboPKO7dVwW_n. Use synthetic/test screenshots, actual commits and tests, clear before/after, no invented progress. Preserve original PDFs and merge at end.
 
 - Cycle 1 PDF complete: https://drive.google.com/file/d/1IDVYjuo_e3pBMDDST1xRKuLdQtnfgsWN/view (3 pages, 505840 bytes, SHA256 73a8b030ae531de00779c527d65793083b4f0486aa3235faadcd9ed6ea114f85 verified Drive metadata). Next cycle use same PDF style and deduplicate by cycle number. Existing automation was updated in place, schedule unchanged, next 13:09 CET.
+
+- 12:51 CET: Cycle 1 PDF revised in place on user request. Same Drive ID, 3 pages; new annotated page 2 has zoomed before/after, specific explanation, distinct compatibility screenshot. Pages 1/3 visually identical and links preserved. Current verified PDF SHA256 d7e6fbede49cbdf39f56eb81d988ffcdd1d7879073ae65a3a87f48555f53e285. Future cycle reports follow this revised visual standard; unchanged hourly schedule.
