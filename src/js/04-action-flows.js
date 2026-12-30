@@ -165,6 +165,8 @@ $('#quickWinDialog').addEventListener('close', () => {
 });
 
 // ---------------- Focus Sprint ----------------
+let focusCompletionResetId = null;
+
 function focusTotalSeconds() {
   return Math.max(1, Number(state.focusDuration) || 5) * 60;
 }
@@ -212,17 +214,24 @@ function setFocusRunningUI(running, statusText = '') {
 
 function pauseFocus({ announce = false, reason = 'Paused. Resume when ready.' } = {}) {
   if (!focusTimerId) return false;
-  tickFocus();
+  // Pausing (manually, on navigation, or on hiding) must never finish a
+  // sprint when the deadline passed before its last scheduled tick.
+  if (focusDeadline !== null) {
+    focusSeconds = Math.max(1, Math.min(focusSeconds, Math.ceil((focusDeadline - Date.now()) / 1000)));
+  }
   clearInterval(focusTimerId);
   focusTimerId = null;
   focusDeadline = null;
   stopFocusAudio();
+  renderFocusClock();
   setFocusRunningUI(false, reason);
   if (announce) toast('Focus paused while you switched screens.');
   return true;
 }
 
 function resetFocusRuntime({ announce = false } = {}) {
+  clearTimeout(focusCompletionResetId);
+  focusCompletionResetId = null;
   focusCompleting = false;
   $('#startFocus').disabled = false;
   clearInterval(focusTimerId);
@@ -237,6 +246,10 @@ function resetFocusRuntime({ announce = false } = {}) {
 
 function tickFocus() {
   if (!focusDeadline || focusCompleting) return;
+  if (document.hidden) {
+    pauseFocus({ reason: 'Paused while this tab was in the background. Continue when ready.' });
+    return;
+  }
   const nextSeconds = Math.max(0, Math.ceil((focusDeadline - Date.now()) / 1000));
   if (nextSeconds !== focusSeconds) { focusSeconds = nextSeconds; renderFocusClock(); }
   if (focusSeconds > 0) return;
@@ -283,7 +296,8 @@ function tickFocus() {
   celebrate(24);
   successTone();
 
-  setTimeout(() => {
+  focusCompletionResetId = setTimeout(() => {
+    focusCompletionResetId = null;
     focusCompleting = false;
     $('#startFocus').disabled = false;
     focusSeconds = focusTotalSeconds();
