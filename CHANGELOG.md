@@ -1,5 +1,13 @@
 # Release history
 
+## 0.6.0 — 2026-12-30
+
+- Reworked Progress layout for both Gentle and full display, with a more coherent weekly overview and calendar on wide screens and reachable actions on phones.
+- Made weekly reflection precise to the second; retained dated check-ins without saved mood labels and made quiet-week summaries explicitly date-scoped.
+- Improved calendar accessibility with one keyboard tab stop, arrow-key navigation, usable week rows and accurate empty/future labels. Existing saved data is unchanged.
+- Clarified Personalisation preferences, including Gentle Mode and optional reminders, confetti and guidance; larger labelled switches preserve existing choices.
+- Simplified Suggestions, mode selection and activity history, with clear local-rule language and a distinct local save status rather than a health badge. No new tracking or changes to recommendation rules.
+
 ## 0.5.10 — 2026-12-30
 
 - Reorganized Focus Sprint with clear Start/Pause and Reset controls, visible progress near the clock, and sound settings kept below the main session actions.

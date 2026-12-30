@@ -471,16 +471,15 @@
       <section class="view shell-screen intelligence-shell" id="view-insights" aria-label="Recommendation guidance" aria-hidden="true">
         <div class="page-top intelligence-page-top">
           <button class="back nav-link" data-view="progress" aria-label="Back to progress"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button>
-          <div><span class="eyebrow">GUIDED + FEEDBACK LEARNING</span><h2>Suggestions</h2></div>
-          <div class="intelligence-health-pill"><span id="engineHealthDot"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-status"></use></svg></span><b id="engineHealthLabel">Healthy</b></div>
+          <div><h2>Suggestions</h2></div>
         </div>
 
         <div class="intelligence-hero-grid">
           <article class="panel intelligence-mode-card">
-            <div class="section-title"><div><span class="eyebrow">RIGHT NOW</span><h3 id="insightModeTitle">Auto → Momentum</h3></div><span class="adaptive-confidence" id="adaptiveConfidence">Rule-based</span></div>
-            <p id="insightModeText">Auto uses explicit rules from time, energy and goals. Your “Did this help?” ratings add a small evidence-weighted adjustment after enough feedback.</p>
+            <div class="section-title"><div><span class="eyebrow">Suggestion mode</span><h3 id="insightModeTitle">Your mode</h3></div><span class="adaptive-confidence" id="adaptiveConfidence">Rule-based</span></div>
+            <p id="insightModeText">Choose a mode or let SPARK choose using the time of day and your selected energy.</p>
             <div class="adaptive-mode-switcher" role="group" aria-label="Adaptive mode">
-              <span>Mode</span>
+              <span>Choose a mode</span>
               <button type="button" data-adaptive-mode="auto" aria-pressed="false">Auto</button>
               <button type="button" data-adaptive-mode="momentum" aria-pressed="false">Momentum</button>
               <button type="button" data-adaptive-mode="focus" aria-pressed="false">Deep Focus</button>
@@ -493,11 +492,12 @@
               <button type="button" data-energy="normal" aria-pressed="false">Normal</button>
               <button type="button" data-energy="high" aria-pressed="false">High</button>
             </div>
-            <p class="adaptive-decision" id="adaptiveDecisionReason">Auto explains exactly why the current profile is active.</p><p class="adaptive-lock-note"><span aria-hidden="true"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-lock"></use></svg></span> Modes change recommendations only. Daily missions and weekly targets never move when you switch mode or energy.</p>
+            <p class="adaptive-lock-note"><span aria-hidden="true"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-lock"></use></svg></span> These choices change suggestions, not your weekly targets.</p>
+            <button type="button" class="nav-link guidance-settings-link" data-view="settings">Open settings</button>
           </article>
 
           <article class="panel adaptive-profile-card">
-            <div class="section-title"><div><span class="eyebrow">YOUR PATTERN</span><h3>Recent activity profile</h3></div><span id="adaptiveDifficultyBadge" class="difficulty-badge">Balanced</span></div>
+            <div class="section-title"><div><span class="eyebrow">Last 28 days</span><h3>Your recent activity</h3></div><span id="adaptiveDifficultyBadge" class="difficulty-badge">Balanced</span></div>
             <div class="adaptive-profile-grid" id="adaptiveProfileGrid"></div>
             <p id="adaptiveProfileNote">Activity counts from the last 28 days. Rated actions can gently tune recommendations.</p>
           </article>
@@ -505,17 +505,18 @@
 
         <section class="panel v30-memory-card" aria-labelledby="v30MemoryTitle">
           <div class="v30-memory-heading">
-            <div><span class="eyebrow">YOUR PRIVATE LEARNING MEMORY</span><h3 id="v30MemoryTitle">SPARK remembers your patterns</h3></div>
+            <div><span class="eyebrow">Saved on this device</span><h3 id="v30MemoryTitle">Your activity history</h3></div>
             <span class="v30-memory-lock" aria-label="Stored on this device and included in optional backups"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-lock"></use></svg> <small>Local + backups</small></span>
           </div>
-          <p class="v30-memory-intro">Weekly summaries keep up to a year of activity and optional ratings, even when older entries leave the recent journal. They stay in this browser unless you choose to export a backup.</p>
+          <p class="v30-memory-intro">This browser keeps weekly activity totals and any ratings you choose to give. They are included when you export a backup.</p>
           <div id="v30MemoryStats" class="v30-memory-stats" aria-live="polite"></div>
-          <p id="v30MemoryInsight" class="v30-memory-insight">With a little more activity, useful patterns will appear here.</p>
+          <p id="v30MemoryInsight" class="v30-memory-insight">You can skip every rating.</p>
+          <p class="guidance-save-status"><span>Local data</span><b id="engineHealthLabel">No save attempted</b><span id="engineHealthDot" aria-hidden="true"></span></p>
         </section>
 
         <div class="intelligence-grid">
           <article class="panel weekly-review-card">
-            <div class="section-title"><div><span class="eyebrow">WEEKLY MOMENTUM</span><h3>Normalized to your goals</h3></div><span id="weeklyReviewTrend" class="trend-chip">0%</span></div>
+            <div class="section-title"><div><span class="eyebrow">This week</span><h3>Your week against your targets</h3></div><span id="weeklyReviewTrend" class="trend-chip">0%</span></div>
             <div class="weekly-review-stats" id="weeklyReviewStats"></div>
             <p class="weekly-review-insight" id="weeklyReviewInsight">Complete a few actions and SPARK will surface a useful pattern.</p>
           </article>
@@ -649,12 +650,31 @@
           <div class="settings-column">
           <section class="settings-group settings-daily" aria-labelledby="setting-title-daily">
             <h3 id="setting-title-daily" tabindex="-1"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg>Personalisation</h3>
-          <div class="setting-row"><div><b>Motivational Quotes</b><small>Show positive prompts around the app</small></div><label class="switch"><input id="settingQuotes" type="checkbox" checked aria-label="Motivational quotes"><span></span></label></div>
-          <div class="setting-row"><div><b>In-app nudges</b><small>Gentle reminders while SPARK is open</small></div><label class="switch"><input id="settingNotifications" type="checkbox" checked aria-label="In-app nudges"><span></span></label></div>
-
-          <div class="setting-row"><div><b>Gentle Mode</b><small>Hide score pressure and reward prompts across the app. Your progress is preserved.</small></div><label class="switch"><input id="settingGentleMode" type="checkbox" aria-label="Gentle mode: hide scores and streaks"><span></span></label></div>
-          <div class="setting-row"><div><b>Celebrations</b><small>Confetti and reward celebration effects</small></div><label class="switch"><input id="settingCelebrations" type="checkbox" checked aria-label="Celebrations"><span></span></label></div>
-          <div class="setting-row"><div><b>Guided Recommendations</b><small>Rules use time, energy and goals; your ratings gently tune suggestions after enough feedback</small></div><label class="switch"><input id="settingAdaptive" type="checkbox" checked aria-label="Guided recommendations"><span></span></label></div>
+            <div class="spark-prefs">
+              <div class="setting-row spark-pref-main">
+                <label class="spark-pref-copy" for="settingGentleMode"><b>Gentle mode</b><small id="prefGentleHint">Hide scores and streaks. Your activity is still saved.</small></label>
+                <label class="switch"><input id="settingGentleMode" type="checkbox" checked aria-label="Gentle mode" aria-describedby="prefGentleHint"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+              </div>
+              <p class="spark-pref-note"><span class="spark-if-gentle">In gentle mode, reminders and confetti stay quiet even if you turn them on below.</span><span class="spark-if-full">Scores and streaks are visible. Choose which extras to use below.</span></p>
+              <div class="spark-pref-extras">
+                <div class="setting-row">
+                  <label class="spark-pref-copy" for="settingQuotes"><b>Motivational quotes</b><small id="prefQuotesHint">Show a short quote in the dashboard summary.</small></label>
+                  <label class="switch"><input id="settingQuotes" type="checkbox" checked aria-label="Motivational quotes" aria-describedby="prefQuotesHint"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+                </div>
+                <div class="setting-row">
+                  <label class="spark-pref-copy" for="settingNotifications"><b>In-app nudges</b><small id="prefNudgesHint">Show occasional reminders while SPARK is open.</small></label>
+                  <label class="switch"><input id="settingNotifications" type="checkbox" aria-label="In-app nudges" aria-describedby="prefNudgesHint"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+                </div>
+                <div class="setting-row">
+                  <label class="spark-pref-copy" for="settingCelebrations"><b>Celebrations</b><small id="prefCelebrationsHint">Allow confetti when motion is on.</small></label>
+                  <label class="switch"><input id="settingCelebrations" type="checkbox" aria-label="Celebrations" aria-describedby="prefCelebrationsHint"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+                </div>
+                <div class="setting-row">
+                  <label class="spark-pref-copy" for="settingAdaptive"><b>Guided recommendations</b><small id="prefAdaptiveHint">Use your energy and past ratings to tailor suggestions on this device.</small></label>
+                  <label class="switch"><input id="settingAdaptive" type="checkbox" checked aria-label="Guided recommendations" aria-describedby="prefAdaptiveHint"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+                </div>
+              </div>
+            </div>
             <details class="settings-more" data-settings-disclosure="setup" open><summary>Dashboard and guided setup</summary>
           <button class="settings-action nav-link" data-view="explore"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-grid"></use></svg></span><div><b>Explore tools</b><small>Mindfulness, grounding, focus and reflection in one place</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action nav-link" data-view="insights"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><div><b>Suggestions</b><small>Goals and how suggestions work</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>

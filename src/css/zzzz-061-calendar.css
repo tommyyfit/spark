@@ -1,0 +1,17 @@
+/* Each date belongs to a real week/ARIA row; keep all seven columns aligned. */
+#view-progress #v24StatsCalendar > .calendar-week-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: inherit;
+  align-items: stretch;
+}
+body.v25-premium-liquid.v30-clean #view-progress #v24StatsCalendar .v24-calendar-day[aria-disabled=true] {
+  border: 1px dashed var(--space-line) !important;
+  background: transparent !important;
+  color: var(--space-muted);
+  cursor: default;
+}
+@media (pointer:coarse) {
+  #view-progress #v28CalendarHint > span { display:none; }
+}

@@ -1,0 +1,52 @@
+/* One display choice first, then optional feedback. Keep the native inputs
+   and their original transactions: viewing settings never changes a choice. */
+#view-settings .spark-prefs { margin:2px 0 16px; }
+body.v25-premium-liquid.v30-clean #view-settings .settings-daily .spark-prefs .setting-row {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; min-width:0; border:0!important; padding:0!important;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-daily .spark-prefs .spark-pref-main {
+  background:var(--space-elevated)!important; border:1px solid var(--space-line)!important;
+  border-radius:12px!important; padding:3px 10px!important;
+}
+#view-settings .spark-pref-copy {
+  flex:1; min-width:0; min-height:44px; margin:0; display:flex;
+  flex-direction:column; justify-content:center; text-align:start;
+  padding-block:8px; cursor:pointer;
+}
+body.v25-premium-liquid.v30-clean #view-settings .spark-prefs .spark-pref-copy b {
+  color:var(--space-text)!important; line-height:1.28!important;
+}
+#view-settings .spark-prefs .spark-pref-copy small {
+  display:block; margin:4px 0 0!important; color:var(--space-muted)!important;
+  font:400 .84rem/1.4 var(--spark050-sans,system-ui)!important;
+}
+#view-settings .spark-pref-note { color:var(--space-muted); font:400 .8rem/1.5 var(--spark050-sans,system-ui);
+  margin:8px 2px 10px; max-width:65ch; }
+#view-settings .spark-if-full, body:not(.spark-gentle-mode) #view-settings .spark-if-gentle {display:none;}
+body:not(.spark-gentle-mode) #view-settings .spark-if-full {display:inline;}
+#view-settings .spark-pref-extras { display:grid; grid-template-columns:minmax(0,1fr); }
+body.v25-premium-liquid.v30-clean #view-settings .settings-daily .spark-prefs .spark-pref-extras>.setting-row { border-top:1px solid var(--space-line)!important; }
+body.v25-premium-liquid #view-settings .spark-prefs .switch {
+  position:relative; flex:none; display:block; width:48px!important; height:48px!important;
+  min-height:48px!important; padding:0!important; margin:0!important; cursor:pointer;
+}
+#view-settings .spark-prefs .switch>input { position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+#view-settings .spark-prefs .switch>span {
+  pointer-events:none; position:absolute; inset:4px auto auto 3px!important;
+  height:24px!important; width:42px!important; box-sizing:border-box;
+}
+#view-settings .spark-prefs .switch>.spark-pref-state {
+  pointer-events:none; position:absolute; inset:31px 0 auto; color:var(--space-muted);
+  font:600 10px/1.1 var(--spark050-sans,system-ui); letter-spacing:.02em; text-align:center;
+}
+#view-settings .spark-prefs .switch .spark-pref-state::before {content:"Off";}
+#view-settings .spark-prefs .switch input:checked~.spark-pref-state::before {content:"On";}
+@media(min-width:1050px) {
+  #view-settings .spark-pref-extras {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;}
+
+}
+@media(forced-colors:active) {
+  #view-settings .spark-prefs .switch>span {border:1px solid ButtonText;}
+  #view-settings .spark-prefs .switch input:checked+span {border:2px solid Highlight;}
+}

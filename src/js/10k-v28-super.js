@@ -104,7 +104,9 @@ function v28OpenDay(key) {
           <div class="v28-entry-side">${state.gentleMode?'':`+${Math.max(0, Number(row.xp) || 0)} XP`}${feedback ? `<em>${v28Escape(feedback)}</em>` : ''}</div>
         </li>`;
       }).join('')
-    : `<li class="v28-empty"><b>${isToday ? 'Nothing logged yet today' : 'No detailed entries for this day'}</b>${isToday ? 'One tiny action is enough to start.' : 'Days can still show activity from older versions that did not keep a per-action log.'}</li>`;
+    : sparkDayDisplayStatus(state,key).recorded
+      ? '<li class="v28-empty"><b>Activity was recorded</b>No individual activity entries are available for this date.</li>'
+      : '<li class="v28-empty"><b>No activity recorded</b>Only saved activity appears here.</li>';
 
   const dayXp = Math.max(0, Number(state.dailyStats?.[key]?.xp) || Number(state.dailyXp?.[key]) || 0);
   $('#v28SheetNote').textContent = !state.gentleMode && rows.length && dayXp > totals.xp
@@ -119,20 +121,10 @@ function v28OpenDay(key) {
 // Calendar cells are re-created on every render, so use ONE delegated listener
 // (V27 fixed a bug caused by re-binding listeners on every render; don't reintroduce it).
 function v28MakeCalendarInteractive() {
-  $$('#v24StatsCalendar .v24-calendar-day:not(.empty)').forEach(cell => {
-    if (cell.classList.contains('v28-tappable')) return;
-    const label = cell.getAttribute('aria-label') || '';
-    // Recover the ISO date key from the rendered day-of-month + the visible month.
-    const dayNum = Number(cell.querySelector('b')?.textContent);
-    if (!dayNum) return;
-    cell.classList.add('v28-tappable');
-    cell.dataset.v28Day = String(dayNum);
-    cell.setAttribute('role', 'gridcell');
-    cell.setAttribute('tabindex', '0');
-    cell.setAttribute('aria-label', `${label}. Open day journal.`);
-  });
-  if (!$('#v28CalendarHint') && $('#v24StatsCalendar')) {
-    $('#v24StatsCalendar').insertAdjacentHTML('afterend', '<p id="v28CalendarHint" class="v28-calendar-hint">Open any day to view its recorded history.</p>');
+  const grid = $('#v24StatsCalendar');
+  if (grid && !$('#v28CalendarHint')) {
+    grid.insertAdjacentHTML('afterend', '<p id="v28CalendarHint" class="v28-calendar-hint">Choose a date to see its history. <span>Use arrow keys to move and Enter to open.</span></p>');
+    grid.setAttribute('aria-describedby', 'v28CalendarHint');
   }
 }
 
@@ -159,14 +151,29 @@ function v28BindCalendarOnce() {
   };
   grid.addEventListener('click', e => {
     const cell = e.target.closest('.v28-tappable');
-    if (cell) activate(cell);
+    if (cell) { cell.focus({preventScroll:true}); activate(cell); }
+  });
+  grid.addEventListener('focusin', e => {
+    const cell = e.target.closest('[data-v28-day]');
+    if (!cell) return;
+    const previous = grid.querySelector('[tabindex="0"]');
+    if (previous && previous !== cell) previous.tabIndex = -1;
+    v24CalendarTabKey = cell.dataset.date;
+    cell.tabIndex = 0;
   });
   grid.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const cell = e.target.closest('.v28-tappable');
-    if (!cell) return;
+    const cell = e.target.closest('[data-v28-day]');
+    if (!cell || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); activate(cell); return;
+    }
+    const dates = Array.from(grid.querySelectorAll('[data-v28-day]'));
+    const i = dates.indexOf(cell);
+    const weekday = Number(cell.getAttribute('aria-colindex'))-1;
+    const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-weekday,End:6-weekday}[e.key];
+    if (delta === undefined) return;
     e.preventDefault();
-    activate(cell);
+    dates[Math.min(dates.length-1,Math.max(0,i+delta))]?.focus();
   });
 }
 
