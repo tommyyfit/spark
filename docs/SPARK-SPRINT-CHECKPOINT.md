@@ -2,9 +2,9 @@
 
 ## Current state
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
-- Stable production: 0.5.7, main `1a22e1ad271a34e4ec31019c483ef052b971a9da`.
+- Stable production: 0.5.8, main `18060eea01dbf8f5dfb2ca3b9b00456f726f3def`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
-- Cycle 1: COMPLETE. Cycle 2: IN_PROGRESS (13:09 scheduled trigger; work started 13:12 CET). Completed cycles: 1.
+- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Completed cycles: 2.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
 - Confirmed baseline: 84/84 tests passed and actual 0.5.4→0.5.5 live upgrade preserved synthetic journal and theme; desktop/mobile interactivity and offline tested.
 - Next priority: inspect shared UI, accessibility/focus, navigation and everyday tooling for systemic polish, then implement and integrate independent nonconflicting fixes.
@@ -35,3 +35,5 @@
 - 13:12 CET: Cycle 2 opened from verified main 0.5.7 (1a22e1a); six native Astra Ultra agents resumed independently: footer premium design (user feedback); Settings navigation; Today/Explore visual hierarchy; performance/motion; privacy recovery accessibility; integration QA. Each receives isolated patch scope. Root integrates and tests. No release yet. Shared base 0.5.7 rebuilt exact revision c289f44688cb5b89. Next target 0.5.8 only once stable.
 
 - 13:17 CET: Five patches integrated candidate 0.5.8 revision 89a9daeb86469025, 18 files. Footer no box, 44px and 30 theme/width combinations; persistent Settings index eight sizes; Today/Explore palette and 35% shorter tablet grid; 40 global style writes→0 and no stranded ripple; backup dialog 12–15px with 44px actions and visible error. Integrated Node 89/89, JS syntax passed; root targeted tests for footer/tools/motion/settings passed before final privacy change. Final full integrated browser safety + independent actual migration tests in progress. Do not deploy until complete.
+
+- 13:20 CET: Cycle 2 COMPLETE. Main 0.5.8 18060eea01dbf8f5dfb2ca3b9b00456f726f3def; Pages CI 52748528003 SUCCESS; all five public assets index, JS, CSS, SW, manifest HTTP 200 and byte-identical to candidate 89a9daeb86469025. 18 files branch readback exact; integrated 89/89 plus all focal browser and cross-app tests. Independent actual 0.5.7→0.5.8 PWA upgrade, two-tab gate, preserved journal & Ocean theme, offline release history, restored protected old backup in fresh profile. Footer 30 combinations no box, 44px target and keyboard focus; Settings eight dimensions; Today/Explore four widths; backup dialogs verified. PDF Cycle 02 six pages with zoomed before/after annotations, Drive file https://drive.google.com/file/d/1Nc4qeFh2OgNVOnIsLbiotfvAYg4HKGdR/view SHA256 e38b208125d33d20879df44568b5fda00944e8d87629d20dc0c6ae4ba4183e86 verified. Next cycle 14:09 CET: proceed from 0.5.8 and focus remaining Today/Explore user experience and tools; avoid repeating verified work. 0.5.7 outside cycle remains separately historically recorded. No further changes before next authorized cycle unless user requests.
