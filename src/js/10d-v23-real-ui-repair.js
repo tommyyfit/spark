@@ -1,8 +1,4 @@
 // V23 real-UI repair — closes gaps that logic-only QA could miss.
-const V23_THEME_META = {
-  aurora:'#08101f', sunset:'#2a1020', forest:'#071c18', ocean:'#071a2c',
-  nebula:'#120b2e', solar:'#32150d', frost:'#08233a'
-};
 
 function activePremiumThemeItem() {
   const item = typeof storeItem === 'function' ? storeItem(state.equipped?.theme) : null;
@@ -14,9 +10,6 @@ function syncThemeUiRepair() {
   const effective = premium?.effect || state.theme || 'aurora';
   document.body.dataset.effectiveTheme = effective;
   document.body.dataset.themeSource = premium ? 'premium' : 'built-in';
-
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = V23_THEME_META[effective] || V23_THEME_META.aurora;
 
   const row = $('.theme-row');
   if (row) {
@@ -74,7 +67,7 @@ function v23UiSelfCheck() {
     view: currentView
   };
   const result = {
-    themeState: ['aurora','sunset','forest','ocean'].includes(state.theme),
+    themeState: isSparkTheme(state.theme),
     themeApplied: document.body.dataset.theme === state.theme,
     functionalControlsVisible: true,
     bonusButtons: Boolean($('#dailyBonusCard') && $('#weeklyBonusCard')),

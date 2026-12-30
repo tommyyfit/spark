@@ -1,5 +1,23 @@
 # Release history
 
+## 0.5.4 — 2026-12-30
+
+- Refined six photographic color themes and responsive theme chooser.
+- Improved desktop, tablet and phone layout, footer accessibility and typography.
+- New creator dialog with original Blender-rendered sun; source scene supplied separately.
+
+- Refined Today, Explore, navigation, typography and responsive Settings. Reworked local interaction motion without full-page flashes or pressure-based engagement.
+- Added a refined footer and a creator card with public Threads and X profiles.
+- Repaired visual theme switching across the app; added Iris and Graphite. Themes and environments remain independent.
+- Added optional password-protected full backup and restore, using browser-native AES-256-GCM and PBKDF2-SHA256. Existing local data and legacy unencrypted backups remain compatible. Local storage and CSV/JSON exports are not encrypted.
+- Verify local recovery points before replacing saved state. Keep the 0.5.3 safe update prompt and offline shell protection.
+
+## 0.5.3 — 2026-12-30
+
+- Show a non-blocking notice when a fully downloaded offline update is ready, with Update now and Later. Check for updates from Settings.
+- On explicit approval, activate a waiting worker only when no other SPARK window is open. Reload once; no journal, activity or browser data is erased.
+- If offline or an update fails, keep the current valid shell and allow retry.
+
 ## 0.5.2 — 2026-12-30
 
 - Unified Today’s practice chooser, retained all existing recommendations, and refined editorial typography, Guided Pause and Explore. Removed the leftover panel outline.

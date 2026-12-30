@@ -1,0 +1,85 @@
+/*
+ * Palette ownership: theme sets hue; environment sets canvas lightness/tint.
+ * The current UI consumes --space-*; older --theme-* props alone do not reach it.
+ * Store skins remain compatible via their existing --theme-* tokens.
+ */
+:where(body.v25-premium-liquid[data-effective-theme]) {
+  --tone-bg:var(--theme-bg-2,#161d29);
+  --tone-surface:var(--theme-bg-3,#26313c);
+  --tone-accent:color-mix(in srgb,var(--theme-accent-1,#95cfd2) 55%,#fff);
+  --tone-edge:color-mix(in srgb,var(--tone-accent) 46%,var(--tone-bg));
+  --tone-ink:#f4f3ee; --tone-muted:#cbd2d3;
+  --canvas-tint:transparent; --canvas-part:0%;
+}
+body[data-effective-theme="aurora"], .theme-swatch[data-theme="aurora"] {
+  --tone-bg:#101d20; --tone-surface:#22373a; --tone-accent:#a8e4de;
+  --tone-edge:#5b7c7d; --tone-ink:#edf8f7; --tone-muted:#c0d5d4;
+}
+body[data-effective-theme="sunset"], .theme-swatch[data-theme="sunset"] {
+  --tone-bg:#2b1a1e; --tone-surface:#45272d; --tone-accent:#ffbd9e;
+  --tone-edge:#8f645f; --tone-ink:#fff1e9; --tone-muted:#e4c4bf;
+}
+body[data-effective-theme="forest"], .theme-swatch[data-theme="forest"] {
+  --tone-bg:#10251c; --tone-surface:#203e2d; --tone-accent:#b2e59b;
+  --tone-edge:#598368; --tone-ink:#f0f8e9; --tone-muted:#c3d9bd;
+}
+body[data-effective-theme="ocean"], .theme-swatch[data-theme="ocean"] {
+  --tone-bg:#10243a; --tone-surface:#1a3b54; --tone-accent:#95d8ff;
+  --tone-edge:#57809e; --tone-ink:#ecf7ff; --tone-muted:#bed4e5;
+}
+body[data-effective-theme="iris"], .theme-swatch[data-theme="iris"] {
+  --tone-bg:#22192f; --tone-surface:#3b2b4d; --tone-accent:#d8baff;
+  --tone-edge:#877298; --tone-ink:#fbf1ff; --tone-muted:#d8c8e3;
+}
+body[data-effective-theme="graphite"], .theme-swatch[data-theme="graphite"] {
+  --tone-bg:#191b1d; --tone-surface:#303336; --tone-accent:#e0e1dc;
+  --tone-edge:#777c7d; --tone-ink:#f5f5f2; --tone-muted:#cacdca;
+}
+body.v25-premium-liquid[data-environment="deep-space"] {--canvas-tint:#030713;--canvas-part:48%}
+body.v25-premium-liquid[data-environment="arctic"] {--canvas-tint:#5f8994;--canvas-part:24%}
+body.v25-premium-liquid[data-environment="sunset"] {--canvas-tint:#775142;--canvas-part:26%}
+body.v25-premium-liquid[data-environment="pure-black"] {--canvas-tint:#000;--canvas-part:100%}
+body.v25-premium-liquid.v30-clean[data-effective-theme] {
+  /* fallback colors first, for browsers without color-mix */
+  --space-bg:var(--tone-bg); --space-surface:var(--tone-surface);
+  --space-elevated:var(--tone-surface); --space-line:var(--tone-edge);
+  --space-text:var(--tone-ink); --space-muted:var(--tone-muted); --space-accent:var(--tone-accent);
+  --v43-mint:var(--space-accent); --v43-line:var(--space-line); --v43-ring:var(--space-accent);
+  --spark050-ember:var(--space-accent);
+}
+@supports (color: color-mix(in srgb, black, white)) {
+  body.v25-premium-liquid.v30-clean[data-effective-theme] {
+    --space-bg:color-mix(in srgb,var(--canvas-tint) var(--canvas-part),var(--tone-bg));
+    --space-surface:color-mix(in srgb,var(--space-bg) 35%,var(--tone-surface));
+    --space-elevated:color-mix(in srgb,var(--space-surface) 86%,var(--tone-accent));
+  }
+}
+body.v25-premium-liquid.v30-clean #sparkThemeHint {margin:.3rem 0 1rem;color:var(--space-muted);max-width:56ch;line-height:1.55}
+body.v25-premium-liquid #view-settings .theme-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+@media(min-width:1200px) {
+  body.v25-premium-liquid #view-settings .theme-row {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(max-width:355px) {
+  body.v25-premium-liquid #view-settings .theme-row {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+body.v25-premium-liquid #view-settings button.theme-swatch {
+  position:relative;display:grid;grid-template-rows:34px auto;align-content:center;
+  gap:7px; padding:8px!important; min-width:0;min-height:70px!important;
+  border:1px solid var(--space-line)!important;border-radius:12px!important;
+  background:var(--space-bg)!important;box-shadow:none!important;
+}
+body.v25-premium-liquid #view-settings .theme-swatch .swatch {
+  display:block;margin:0;width:100%!important;height:34px!important;opacity:1;
+  background:linear-gradient(112deg,var(--tone-bg) 0%,var(--tone-surface) 57%,var(--tone-accent) 100%)!important;
+  border:1px solid var(--tone-edge)!important;border-radius:6px!important;
+  box-shadow:none!important;outline:none!important;filter:none!important;
+}
+body.v25-premium-liquid #view-settings .theme-swatch .swatch::before,
+body.v25-premium-liquid #view-settings .theme-swatch .swatch::after {display:none!important;content:none!important}
+body.v25-premium-liquid #view-settings .theme-swatch small {color:var(--space-text)!important;font-size:.81rem!important;text-align:start}
+body.v25-premium-liquid #view-settings .theme-swatch[aria-pressed="true"] {outline:2px solid var(--space-accent)!important;outline-offset:-2px}
+body.v25-premium-liquid #view-settings .theme-swatch:focus-visible {outline:3px solid var(--space-text)!important;outline-offset:3px}
+@media (forced-colors:active) {
+  body.v25-premium-liquid #view-settings .theme-swatch[aria-pressed="true"] {outline-color:Highlight!important}
+  body.v25-premium-liquid #view-settings .theme-swatch:focus-visible {outline-color:ButtonText!important}
+}

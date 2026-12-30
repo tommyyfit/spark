@@ -6,6 +6,11 @@ const PREVIOUS_STORAGE_KEY = 'spark-v25-previous-primary';
 const LEGACY_KEYS = ['spark-v24-apple-glass','spark-v23-final','spark-v22-full-audit','spark-v21-adaptive-modes','spark-v20-maximum-polish','spark-v19-intelligence-reliability','spark-v18-full-canvas','spark-v17-quality-rework','spark-v16-stability-smart','spark-v15-data-safety','spark-v14-architecture-a11y','spark-v13-clean-live','spark-v12-store-challenges','spark-v11-rewards','spark-v10-motion','spark-v9','spark-v8','spark-v7','spark-v6','spark-v2'];
 const CIRC = 2 * Math.PI * 58;
 
+// One registry for Settings, recovery/repair, diagnostics and the current loadout.
+const SPARK_THEMES = Object.freeze({aurora:'Aurora', sunset:'Sunset', forest:'Forest',
+  ocean:'Ocean', iris:'Iris', graphite:'Graphite'});
+const isSparkTheme = value => typeof value === 'string' && Object.hasOwn(SPARK_THEMES, value);
+
 const PRIMARY_FORMAT = 'SPARK_PRIMARY';
 const PRIMARY_FORMAT_VERSION = 1;
 
@@ -267,7 +272,7 @@ function normalizeState(s) {
   s.focusSessions = Math.max(0, Number(s.focusSessions) || 0);
   s.moodCheckins = Math.max(0, Number(s.moodCheckins) || 0);
   s.resetSeconds = Math.max(0, Number(s.resetSeconds) || 0);
-  if (!['aurora', 'sunset', 'forest', 'ocean'].includes(s.theme)) s.theme = 'aurora';
+  if (!isSparkTheme(s.theme)) s.theme = 'aurora';
   if (!['Music', 'Ambient', 'Forest'].includes(s.focusSoundscape)) s.focusSoundscape = 'Music';
   s.focusDuration = [5, 15, 25, 45].includes(Number(s.focusDuration)) ? Number(s.focusDuration) : 5;
   s.breathDuration = [30, 60, 120, 300].includes(Number(s.breathDuration)) ? Number(s.breathDuration) : 30;

@@ -119,7 +119,7 @@ $('#settingMotion')?.addEventListener('change', e => {
 });
 $$('.theme-swatch').forEach(btn => btn.addEventListener('click', () => {
   const next = btn.dataset.theme;
-  if (!['aurora','sunset','forest','ocean'].includes(next)) return;
+  if (!isSparkTheme(next)) return;
   const ok = commitSettingMutation('setting-theme', () => {
     state.theme = next;
     // Built-in themes and Store themes share one visual slot.

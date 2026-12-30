@@ -271,7 +271,7 @@ function renderStore() {
   if ($('#collectionCount')) $('#collectionCount').textContent = `${state.ownedItems.length}/${STORE_ITEMS.length}`;
   const loadout = $('#equippedLoadout');
   if (loadout) {
-    const builtinThemeName = ({ aurora:'Aurora', sunset:'Sunset', forest:'Forest', ocean:'Ocean' })[state.theme] || 'Aurora';
+    const builtinThemeName = SPARK_THEMES[state.theme] || 'Aurora';
     const defaults = {
       theme:   { name: builtinThemeName, icon:'🎨', effect:`builtin-${state.theme || 'aurora'}` },
       scenery: { name:'Default scenery', icon:'🏔️', effect:`scene-${state.theme || 'aurora'}` },

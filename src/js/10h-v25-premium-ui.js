@@ -25,14 +25,19 @@
   let lensTarget = null;
   let lensEvent = null;
   document.addEventListener('pointermove', event => {
-    if (!finePointer?.matches || !canAnimate()) return;
-    const target = event.target.closest?.(lensSelector);
-    if (!target) return;
+    if (document.hidden || !finePointer?.matches || !canAnimate()) return;
+    // Keep glass tracking for eligible controls, not large reading surfaces.
+    // In particular Explore's practice panel explicitly hides its lens.
+    const target = event.target.closest?.('button,a[href],[role="button"]');
+    if (!target?.classList.contains('premium-lens') || target.matches(':disabled,[aria-disabled="true"]')) {
+      lensTarget = null; lensEvent = null;
+      return;
+    }
     lensTarget = target; lensEvent = event;
     if (lensFrame) return;
     lensFrame = requestAnimationFrame(() => {
       lensFrame = 0;
-      if (!lensTarget || !lensEvent) return;
+      if (!lensTarget?.isConnected || !lensEvent || document.hidden || !canAnimate()) return;
       const rect = lensTarget.getBoundingClientRect();
       const x = Math.max(0, Math.min(rect.width, lensEvent.clientX - rect.left));
       const y = Math.max(0, Math.min(rect.height, lensEvent.clientY - rect.top));
@@ -45,6 +50,9 @@
   document.addEventListener('pointerdown', event => {
     const button = event.target.closest?.('button');
     if (!button || button.disabled) return;
+    // These controls provide precise CSS-only icon feedback; a generic
+    // ripple/scale here would move text and create an unnecessary DOM node.
+    if (button.matches('#view-explore .spark-v43-path,#view-explore .spark-toolkit-grid button,#mindfulOpen,#view-dashboard .pause-room-grid button,#view-dashboard .daily-tools button,#pauseRoomStart')) return;
     if (canAnimate()) {
       button.classList.add('premium-press');
       setTimeout(() => button.classList.remove('premium-press'), 130);
@@ -79,15 +87,19 @@
     observer.observe(main, {subtree:true, childList:true});
   }
 
-  // Theme-aware browser chrome on supported mobile browsers.
+  // Keep the installed app frame in the same color as the actual workspace.
+  // Read only after a real palette change; regular renders may reassign identical attributes.
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  let lastPalette = '';
   const syncThemeColor = () => {
-    if (!themeMeta) return;
-    const map = { aurora:'#080f22', sunset:'#160d20', forest:'#071b18', ocean:'#07192b' };
-    themeMeta.content = map[body.dataset.theme] || '#080f22';
+    const key = [body.dataset.effectiveTheme, body.dataset.environment].join(':');
+    if (!themeMeta || lastPalette === key) return;
+    lastPalette = key;
+    const frame = document.querySelector('.app-frame');
+    if (frame) themeMeta.content = getComputedStyle(frame).backgroundColor;
   };
   syncThemeColor();
   if ('MutationObserver' in window) {
-    new MutationObserver(syncThemeColor).observe(body,{attributes:true,attributeFilter:['data-theme']});
+    new MutationObserver(syncThemeColor).observe(body,{attributes:true,attributeFilter:['data-effective-theme','data-environment']});
   }
 })();

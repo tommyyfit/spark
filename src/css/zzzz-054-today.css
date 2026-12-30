@@ -1,0 +1,91 @@
+/* Today: one spacious invitation, a scannable tool rail and a shared disclosure rhythm.
+   Only the header brand is shared across views. Decorative marks are not focus targets. */
+body.v25-premium-liquid.v30-clean #topbar .brand {
+  gap:6px!important; padding-inline:0 6px!important; border-radius:9px!important;
+  min-height:44px; font-size:clamp(19px,1.9vw,24px)!important;
+  font-weight:740!important; letter-spacing:-.04em!important; color:var(--space-text)!important;
+}
+body.v25-premium-liquid.v30-clean #topbar .brand-mark {
+  display:block; width:42px!important; height:42px!important; flex:0 0 42px!important;
+}
+#topbar .brand:focus-visible {outline:2px solid var(--space-accent)!important;outline-offset:3px;}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-hero::after {content:none!important;}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-kicker {
+  display:inline-flex!important; align-items:center; gap:7px; color:#f3DFC1!important;
+  font:620 .82rem/1.35 var(--spark050-sans,system-ui)!important; letter-spacing:.012em!important;
+  text-transform:none!important;
+}
+#view-dashboard .pause-room-kicker svg {width:17px;height:17px;flex:none;}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-intro p {max-width:34ch!important;}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-start {box-shadow:0 2px 6px #0f201d25!important;}
+body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools {
+  display:grid; grid-template-columns:1fr;grid-template-rows:auto repeat(3,minmax(0,1fr));
+  padding:clamp(18px,1.7vw,26px) clamp(18px,1.8vw,28px) 8px;gap:0;
+  background:var(--space-surface);border:1px solid var(--space-line);
+}
+#view-dashboard #todayToolsTitle {
+  margin:0 0 3px;padding:0 0 14px;border-bottom:1px solid var(--space-line);
+  color:var(--space-text);font:500 clamp(20px,1.7vw,25px)/1.16 var(--spark050-serif,Georgia,serif);
+  letter-spacing:-.017em;text-align:start;
+}
+body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools button {
+  display:grid;grid-template-columns:42px minmax(0,1fr) 16px;grid-template-rows:auto;
+  align-items:center;justify-items:start;gap:clamp(10px,1.2vw,17px);
+  padding:8px 0; min-height:52px;color:var(--space-text); text-align:start;
+}
+#view-dashboard .daily-tools button:focus-visible {outline:2px solid var(--space-accent)!important;outline-offset:1px;border-radius:7px;}
+#view-dashboard .daily-tools .today-tool-mark {
+  display:grid;place-items:center;flex:none;width:40px;height:40px;
+  color:var(--space-accent);background:color-mix(in srgb,var(--space-accent) 9%,var(--space-surface));
+  border:1px solid color-mix(in srgb,var(--space-accent) 19%,var(--space-surface));
+}
+#view-dashboard .today-tool-mark.tool-breathe {border-radius:50%;}
+#view-dashboard .today-tool-mark.tool-focus {border-radius:11px;}
+#view-dashboard .today-tool-mark.tool-journal {border-radius:5px 13px 13px 5px;}
+#view-dashboard .today-tool-mark > svg {display:block;width:21px;height:21px;max-width:none;}
+#view-dashboard .daily-tools button > svg:last-child {width:15px;height:15px;justify-self:end;}
+body.v25-premium-liquid.v30-clean #view-dashboard :is(.pause-room-more,#sparkV43More) > summary {
+  display:flex; align-items:center;justify-content:space-between;gap:12px;min-height:64px;
+  padding:12px clamp(15px,1.8vw,26px)!important;cursor:pointer;text-align:start;
+}
+body.v25-premium-liquid.v30-clean #view-dashboard :is(.pause-room-more,#sparkV43More) > summary b {
+  display:block;margin:0;color:var(--space-text);font:620 1rem/1.35 var(--spark050-sans,system-ui)!important;letter-spacing:-.012em;
+}
+body.v25-premium-liquid.v30-clean #view-dashboard :is(.pause-room-more,#sparkV43More) > summary small {
+  display:block;margin:3px 0 0;color:var(--space-muted);font:400 .82rem/1.42 var(--spark050-sans,system-ui)!important;
+}
+#view-dashboard :is(.pause-room-more,#sparkV43More) > summary > :is(.spark-v43-expand-icon,svg) {
+  display:grid;place-items:center;max-width:none;flex:none;width:24px!important;height:24px!important;
+  border:0!important; border-radius:0!important;color:var(--space-accent);background:transparent!important;
+}
+#view-dashboard :is(.pause-room-more,#sparkV43More) > summary .spark-icon {width:19px!important;height:19px!important;}
+body.v25-premium-liquid.v30-clean #view-dashboard #sparkV43More {margin-block-start:9px!important;}
+@media (max-width:940px) {
+  body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools {
+    grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;
+    padding:13px 12px 12px;
+  }
+  #view-dashboard #todayToolsTitle {grid-column:1/-1;margin:0 2px 8px;padding:0 1px 9px;font-size:18px;}
+  body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools button {
+    grid-template-columns:37px minmax(0,1fr);justify-items:start; gap:8px;min-height:50px;padding:4px 10px;
+  }
+  #view-dashboard .daily-tools .today-tool-mark {width:35px;height:35px;}
+  #view-dashboard .daily-tools button > svg:last-child {display:none;}
+}
+@media (max-width:620px) {
+  body.v25-premium-liquid.v30-clean #topbar .brand {font-size:19px!important;gap:4px!important;}
+  body.v25-premium-liquid.v30-clean #topbar .brand-mark {width:34px!important;height:34px!important;flex-basis:34px!important;}
+  body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools {padding:10px 6px;}
+  #view-dashboard #todayToolsTitle {font-size:16px;margin:0 8px 6px;padding-bottom:7px;}
+  body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools button {
+    grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;align-content:center;
+    text-align:center;gap:4px;padding:3px;min-height:65px;
+  }
+  #view-dashboard .daily-tools .today-tool-mark {width:29px;height:29px;}
+  #view-dashboard .today-tool-mark > svg {width:17px;height:17px;}
+  body.v25-premium-liquid.v30-clean #view-dashboard :is(.pause-room-more,#sparkV43More)>summary {min-height:61px;}
+}
+@media (forced-colors:active) {
+  #view-dashboard .daily-tools .today-tool-mark {border-color:ButtonText;color:ButtonText;}
+  #topbar .brand-mark path {fill:ButtonText;}
+}

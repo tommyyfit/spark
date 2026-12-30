@@ -1,8 +1,106 @@
-// Optional PWA shell caching on secure origins. Personal state and cloud API are never cached.
+// Cache only the versioned public shell. An installed update waits for the user's choice.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))) {
-  addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // Browsers or site hosts may disallow offline caching; SPARK still runs normally.
+  (() => {
+    const sw = navigator.serviceWorker;
+    const notice = document.getElementById('sparkUpdateNotice');
+    const status = document.getElementById('sparkUpdateStatus');
+    const now = document.getElementById('sparkUpdateNow');
+    const later = document.getElementById('sparkUpdateLater');
+    const check = document.getElementById('sparkCheckUpdate');
+    const checkStatus = document.getElementById('sparkCheckUpdateStatus');
+    let registration, prompted, dismissed, applying = false, didReload = false, reloadReady = false, timeout;
+    const initialController = sw.controller;
+    const readyText = 'A new version is ready. Save unfinished notes and finish your current practice before updating.';
+    function show(force = false) {
+      const waiting = registration?.waiting;
+      if (!waiting || !sw.controller || applying || reloadReady) return false;
+      if (force || (waiting !== prompted && waiting !== dismissed)) {
+        prompted = waiting;
+        status.textContent = readyText;
+        notice.hidden = false;
+      }
+      return true;
+    }
+    function feedback(message) { checkStatus.hidden = false; checkStatus.textContent = message; }
+    function reset(message) {
+      clearTimeout(timeout);
+      applying = false;
+      now.disabled = later.disabled = false;
+      status.textContent = message;
+    }
+    function watch(worker) {
+      if (!worker) return;
+      const inspect = () => {
+        if (worker.state === 'installed') {
+          if (show()) feedback('An update is ready above.');
+        } else if (worker.state === 'redundant' && !registration?.waiting) {
+          feedback('The update could not be prepared. Your current version still works. Try again later.');
+        }
+      };
+      worker.addEventListener('statechange', inspect);
+      inspect();
+    }
+    async function checkForUpdate(manual = false) {
+      if (!registration || applying) return;
+      if (show(manual)) { if (manual) feedback('An update is ready above.'); return; }
+      if (!navigator.onLine) { if (manual) feedback('You are offline. Try again when connected.'); return; }
+      if (manual) {check.disabled = true; feedback('Checking for updates…');}
+      try {
+        await registration.update();
+        if (show(manual)) { if (manual) feedback('An update is ready above.'); }
+        else if (registration.installing) { if (manual) feedback('Preparing the update…'); watch(registration.installing); }
+        else if (manual) feedback('No new update found.');
+      } catch {
+        if (manual) feedback('Could not check for updates. Your current version still works. Try again later.');
+      } finally { if (manual) check.disabled = false; }
+    }
+    later.addEventListener('click', () => { dismissed = registration?.waiting; notice.hidden = true; feedback('Update postponed. You can reopen it from Settings.'); });
+    function reloadOnce() { if (didReload) return; didReload = true; clearTimeout(timeout); location.reload(); }
+    now.addEventListener('click', () => {
+      if (reloadReady) { reloadOnce(); return; }
+      const waiting = registration?.waiting;
+      if (!waiting || applying) { status.textContent = 'No ready update right now. Check again in Settings.'; return; }
+      applying = true;
+      now.disabled = later.disabled = true;
+      status.textContent = 'Installing the update. Please keep this tab open.';
+      const channel = new MessageChannel();
+      channel.port1.onmessage = event => {
+        if (event.data?.type === 'SPARK_UPDATE_BLOCKED') reset('Close other SPARK tabs or windows, then select Update now again. Your current session is unchanged.');
+        else if (event.data?.type === 'SPARK_UPDATE_FAILED') reset('Could not activate this update. Try again later.');
+        channel.port1.close();
+      };
+      timeout = setTimeout(() => {
+        channel.port1.close();
+        if (sw.controller === waiting) { reloadOnce(); return; }
+        reset('The update has not activated yet. Try again or close all SPARK windows and reopen.');
+      }, 30000);
+      try { waiting.postMessage({type:'SPARK_ACTIVATE_UPDATE'}, [channel.port2]); }
+      catch {channel.port1.close(); reset('Could not activate this update. Try again later.');}
     });
-  }, { once:true });
+    sw.addEventListener('controllerchange', () => {
+      // The first installation must not reload the app. Other tabs do not consent to reload.
+      if (applying) { reloadOnce(); }
+      else if (initialController && sw.controller !== initialController) {
+        reloadReady = true;
+        notice.hidden = false;
+        status.textContent = 'A newer version is active. Save unfinished work, then reload this tab to use it.';
+        now.disabled = false;
+        now.textContent = 'Reload';
+
+      }
+    });
+    check.addEventListener('click', () => checkForUpdate(true));
+    addEventListener('load', async () => {
+      try {
+        registration = await sw.register('./sw.js', {updateViaCache:'none'});
+        check.hidden = false;
+        registration.addEventListener('updatefound', () => watch(registration.installing));
+        watch(registration.installing);
+        show();
+        await checkForUpdate();
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+        addEventListener('online', () => checkForUpdate());
+      } catch { /* Offline support is optional; the ordinary app still runs. */ }
+    }, {once:true});
+  })();
 }

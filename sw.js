@@ -11,7 +11,8 @@ const FILES = [
   'assets/sunset-mountains-live.webp', 'assets/calm-forest-live.webp',
   'assets/focus-lake-live.webp', 'assets/spark-favicon-64.png',
   'assets/spark-mark-64.png', 'assets/spark-app-icon-192.png',
-  'assets/spark-app-icon-512.png', 'assets/quiet-lake.webp', 'assets/quiet-lake.gif'
+  'assets/spark-app-icon-512.png', 'assets/quiet-lake.webp', 'assets/quiet-lake.gif',
+  'assets/spark-creator-sun.webp'
 ].map(file => new URL(file, ROOT).href);
 const allowed = new Set(FILES);
 const pages = new Set(['', 'index.html', 'spark', 'spark.html'].map(path => ROOT.pathname + path));
@@ -31,6 +32,25 @@ self.addEventListener('install', event => {
       await caches.delete(CACHE);
       throw error;
     }
+  })());
+});
+// Only an explicit request from this installation may activate a ready worker.
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'SPARK_ACTIVATE_UPDATE' || !event.ports?.[0] || !event.source?.url) return;
+  const source = new URL(event.source.url);
+  if (source.origin !== ROOT.origin || !pages.has(source.pathname)) return;
+  const port = event.ports[0];
+  event.waitUntil((async () => {
+    try {
+      const windows = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+      const other = windows.some(client => {
+        const url = new URL(client.url);
+        return client.id !== event.source.id && url.origin === ROOT.origin && pages.has(url.pathname);
+      });
+      if (other) { port.postMessage({type:'SPARK_UPDATE_BLOCKED'}); return; }
+      await self.skipWaiting();
+      port.postMessage({type:'SPARK_UPDATE_ACCEPTED'});
+    } catch { port.postMessage({type:'SPARK_UPDATE_FAILED'}); }
   })());
 });
 self.addEventListener('activate', event => {

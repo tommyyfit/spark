@@ -15,10 +15,11 @@ function harness(scope = 'https://example.test/app/', stores = new Map(), shellV
  const cacheApi={open:async name=>{if(!stores.has(name))stores.set(name,mkCache());cachesOpened.set(name,stores.get(name));return stores.get(name)},
    keys:async()=>Array.from(stores.keys()),
    delete:async name=>{deletes.push(name);return stores.delete(name)},match:async()=>undefined};
- const self={registration:{scope}, skipWaiting:async()=>{},clients:{claim:async()=>{}},addEventListener:(type,cb)=>{handlers[type]=cb}};
+ const activation=[];const windows=[];
+ const self={registration:{scope}, skipWaiting:async()=>{activation.push('skip')},clients:{claim:async()=>{},matchAll:async()=>windows},addEventListener:(type,cb)=>{handlers[type]=cb}};
  const context={URL,Request,self,caches:cacheApi,addEventListener:(type,cb)=>{handlers[type]=cb},fetch:async req=>{network.push(req.url);return {source:'network'}}};
  vm.runInNewContext(source,context,{timeout:500});
- return {handlers,urls,deletes,stores,network,cachesOpened,modes};
+ return {handlers,urls,deletes,stores,network,cachesOpened,modes,activation,windows};
 }
 test('V42 service worker pre-caches only static, public assets',async()=>{
  const h=harness();let task;
@@ -77,4 +78,23 @@ test('mismatched cached HTML cannot replace an existing valid offline release',a
  assert.equal(h.deletes.length,1);
  assert.ok(stores.has('spark-shell:%2Fapp%2F:v-old'));
  assert.ok(stores.has('unrelated-cache'));
+});
+
+test('update activation is explicit, scoped and blocks other windows',async()=>{
+ const h=harness();const replies=[];
+ const thisClient={id:'a',url:'https://example.test/app/'};
+ const otherClient={id:'b',url:'https://example.test/app/index.html'};
+ let task;
+ const request=(source,type='SPARK_ACTIVATE_UPDATE')=>{task=undefined;h.handlers.message({source,data:{type},ports:[{postMessage:message=>replies.push(message.type)}],waitUntil:promise=>task=promise});return task};
+ assert.equal(request({id:'outside',url:'https://example.test/other/'}),undefined);
+ assert.equal(request(thisClient,'unknown'),undefined);
+ h.windows.push(thisClient,otherClient);
+ await request(thisClient);
+ assert.deepEqual(replies,['SPARK_UPDATE_BLOCKED']);
+ assert.deepEqual(h.activation,[]);
+ h.windows.pop();
+ h.windows.push({id:'outside',url:'https://example.test/app/demo/'});
+ await request(thisClient);
+ assert.deepEqual(h.activation,['skip']);
+ assert.deepEqual(replies,['SPARK_UPDATE_BLOCKED','SPARK_UPDATE_ACCEPTED']);
 });

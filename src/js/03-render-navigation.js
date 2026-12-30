@@ -37,8 +37,6 @@ function render() {
   if ($('#settingGentleMode')) $('#settingGentleMode').checked = state.gentleMode === true;
   $('#dashQuote').style.visibility = state.quotes ? 'visible' : 'hidden';
   document.body.dataset.theme = state.theme;
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.content = state.theme === 'forest' ? '#071916' : state.theme === 'ocean' ? '#07172a' : state.theme === 'sunset' ? '#160d20' : '#08101f';
 
   $$('.theme-swatch').forEach(btn => {
     const active = btn.dataset.theme === state.theme;

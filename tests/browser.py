@@ -66,9 +66,13 @@ def check(browser, url, folder):
         assert page.locator(control).is_visible()
         click('.mobile-nav [data-view=dashboard]')
     click('.mobile-nav [data-view=settings]')
-    for section in page.locator('#view-settings details.preferences').all():
+    assert page.locator('#view-settings .theme-row').is_visible()
+    assert page.locator('#view-settings .setting-row').first.is_visible()
+    disclosures = page.locator('#view-settings details.settings-more')
+    assert disclosures.count() == 3
+    for section in disclosures.all():
         section.locator('summary').click()
-        assert section.locator('h3, .setting-row').first.is_visible()
+        assert section.locator('button:visible').count() >= 1
         section.locator('summary').click()
     assert page.locator('#openRecoveryCenter').is_visible()
     click('.mobile-nav [data-view=dashboard]')
@@ -119,8 +123,10 @@ def check(browser, url, folder):
     assert json.loads(exported.value.path().read_text())['entries'][0]['text'] == note
     click('#journalClose')
     click('.mobile-nav [data-view=settings]')
+    click('#backupNow')
+    page.uncheck('#backupProtect')
     with page.expect_download() as exported:
-        click('#backupNow')
+        click('#backupChoiceSubmit')
     backup = Path(folder) / 'test.sparkbackup'
     exported.value.save_as(backup)
     assert json.loads(backup.read_text())['state']['journalEntries'][0]['text'] == note

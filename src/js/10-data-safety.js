@@ -184,13 +184,17 @@ function captureSnapshotRecord(reason) {
   };
 }
 
-function createAutoSnapshot(reason = 'auto', force = false) {
+function createAutoSnapshot(reason = 'auto', force = false, verify = false) {
   const record = captureSnapshotRecord(reason);
   snapshotQueue = snapshotQueue.then(async () => {
     const now = Date.now();
     if (!force && backupMeta.lastSnapshotAt && now - backupMeta.lastSnapshotAt < AUTO_SNAPSHOT_MIN_MS) return false;
     try {
-      await idbRequest('readwrite', store => store.add(record));
+      const key = await idbRequest('readwrite', store => store.add(record));
+      if (verify) {
+        const saved = await getSnapshot(key);
+        if (!validateSnapshot(saved) || saved.checksum !== record.checksum) return false;
+      }
       backupMeta.lastSnapshotAt = record.createdAt;
       saveBackupMeta();
       await trimSnapshots();
@@ -381,7 +385,7 @@ async function restoreSnapshot(id) {
   if (!validateSnapshot(row)) return toast('That snapshot failed its integrity check.');
   if (!confirm(`Restore SPARK to ${formatBackupTime(row.createdAt)}? Your current state will be snapshotted first.`)) return;
 
-  const checkpointSaved = await createAutoSnapshot('before manual restore', true);
+  const checkpointSaved = await createAutoSnapshot('before manual restore', true, true);
   if (!checkpointSaved) return toast('Restore stopped: a local recovery point could not be created.');
   const restored = applyRecoveredState(row.state, 'Local snapshot restored safely.');
   if (!restored) return;
@@ -399,7 +403,7 @@ function buildBackupEnvelope() {
     format: BACKUP_FORMAT,
     formatVersion: BACKUP_FORMAT_VERSION,
     app: 'SPARK',
-    appVersion: 'V39 Mindful Edition',
+    appVersion: '__SPARK_VERSION__',
     exportedAt: new Date().toISOString(),
     checksum: checksumText(serialized),
     summary: stateSummary(exportedState),
@@ -415,11 +419,11 @@ function backupFileName() {
 
 async function saveBackupEnvelopeToFile(envelope) {
   const text = JSON.stringify(envelope);
-  if (new Blob([text]).size > MAX_EXTERNAL_BACKUP_BYTES) {
-    toast('This backup exceeds the import limit. Export your journal separately first.');
+  if (new Blob([text]).size > (envelope.format === sparkFileLock.format ? sparkFileLock.maxFile : MAX_EXTERNAL_BACKUP_BYTES)) {
+    toast('This backup exceeds the file size limit. Your data has not been changed.');
     return false;
   }
-  const filename = backupFileName();
+  const filename = envelope.format === sparkFileLock.format ? backupFileName().replace('.sparkbackup', '-locked.sparkbackup') : backupFileName();
 
   if ('showSaveFilePicker' in window) {
     try {
@@ -433,6 +437,12 @@ async function saveBackupEnvelopeToFile(envelope) {
       return true;
     } catch (error) {
       if (error?.name === 'AbortError') return false;
+      // A slow password operation can outlast the picker's user activation.
+      // Only fall back for an unavailable picker; never hide an actual write failure.
+      if (error?.name !== 'SecurityError') {
+        toast('The file could not be saved. Check your storage or choose another folder.');
+        return false;
+      }
     }
   }
 
@@ -450,14 +460,25 @@ async function saveBackupEnvelopeToFile(envelope) {
 }
 
 async function exportExternalBackup({ closeReminder = true } = {}) {
-  if (!confirm('Download an unencrypted backup including your journal and mood notes? Keep it private.')) return false;
+  const choice = await sparkBackupChoice();
+  if (!choice) return false;
   const envelope = buildBackupEnvelope();
-  const saved = await saveBackupEnvelopeToFile(envelope);
-  if (!saved) return false;
+  const baselineActions = backupMeta.actionCount;
+  try {
+    if (!validateExternalBackup(envelope).ok || new Blob([JSON.stringify(envelope)]).size > MAX_EXTERNAL_BACKUP_BYTES) {
+      toast('This save could not be verified within the backup size limit. Your browser data is unchanged.');
+      return false;
+    }
+    const output = choice.password === null ? envelope : await sparkFileLock.seal(envelope, choice.password);
+    if (!await saveBackupEnvelopeToFile(output)) return false;
+  } catch {
+    toast('The backup could not be created. No unprotected copy was substituted.');
+    return false;
+  } finally { choice.password = null; }
 
-  backupMeta.lastExternalBackupAt = Date.now();
-  backupMeta.actionsAtExternalBackup = backupMeta.actionCount;
-  backupMeta.activeDaysAtExternalBackup = [...new Set(state.activeDays || [])];
+  backupMeta.lastExternalBackupAt = Date.parse(envelope.exportedAt);
+  backupMeta.actionsAtExternalBackup = baselineActions;
+  backupMeta.activeDaysAtExternalBackup = [...new Set(envelope.state.activeDays || [])];
   backupMeta.lastReminderAt = null;
   backupMeta.lastReminderLevel = '';
   backupMeta.externalBackupCount += 1;
@@ -479,20 +500,44 @@ function validateExternalBackup(envelope) {
   return { ok: true };
 }
 
+// Keep an older open tab or a long-running file/password prompt from restoring
+// across a newer save. save() also rechecks storage immediately before commit.
+function restoreStillCurrent(baseline) {
+  try {
+    return !primaryStorageHealth.currentKeyCorrupt && !primaryStorageHealth.concurrentChange &&
+      expectedPrimaryRaw === baseline && localStorage.getItem(STORAGE_KEY) === baseline;
+  } catch { return false; }
+}
+
 async function importExternalBackup(file) {
   if (!file) return;
-  if (Number(file.size) > MAX_EXTERNAL_BACKUP_BYTES) return toast('Backup file is too large to be a valid SPARK backup.');
+  const baseline = expectedPrimaryRaw;
+  const changed = () => toast('Restore stopped: your browser save changed or is unavailable. Reopen SPARK and try again. No data was replaced.');
+  if (!restoreStillCurrent(baseline)) return changed();
+  if (!Number.isSafeInteger(file.size) || file.size < 1 || file.size > sparkFileLock.maxFile) return toast('Backup file is empty or too large to be a valid SPARK backup.');
   try {
     const text = await file.text();
-    const envelope = JSON.parse(text);
+    let envelope = JSON.parse(text);
+    if (envelope?.format === sparkFileLock.format) {
+      let parsed;
+      try { parsed = sparkFileLock.fields(envelope); }
+      catch { return toast('This password-protected backup is damaged or uses an unsupported format. Your data is unchanged.'); }
+      const result = await sparkBackupChoice(password => sparkFileLock.unseal(parsed, password));
+      if (!result) return;
+      envelope = result.envelope;
+    } else if (file.size > MAX_EXTERNAL_BACKUP_BYTES) {
+      return toast('Backup file is too large to be a valid SPARK backup.');
+    }
     const validation = validateExternalBackup(envelope);
     if (!validation.ok) return toast(validation.reason);
 
+    if (!restoreStillCurrent(baseline)) return changed();
     const when = envelope.exportedAt ? formatBackupTime(Date.parse(envelope.exportedAt)) : 'unknown time';
     if (!confirm(`Restore this SPARK backup from ${when}? Only restore your own trusted files. This replaces your journal and all progress. Your current state will be snapshotted first.`)) return;
 
-    const checkpointSaved = await createAutoSnapshot('before external import', true);
+    const checkpointSaved = await createAutoSnapshot('before external import', true, true);
     if (!checkpointSaved) return toast('Restore stopped: a verified local recovery point could not be created. Your data is unchanged.');
+    if (!restoreStillCurrent(baseline)) return changed();
     const restored = applyRecoveredState(envelope.state, 'External backup restored.');
     if (!restored) return;
 

@@ -131,7 +131,7 @@
     privacy.append(el('h3','What stays here'),
       el('p','Practice writing and reflections are temporary. Closing the exercise clears them. Journal drafts and focus intentions use tab storage and can survive a reload.'),
       el('p','Saved entries, mood notes, activity and preferences stay unencrypted in this browser profile, including local recovery copies. Anyone with access to the profile may read them. Avoid shared devices.'),
-      el('p','To erase local copies, close other SPARK tabs and clear all site data for this address in your browser, including local storage and IndexedDB. This also removes offline access until you visit again. Delete any unencrypted downloads and their copies separately.'),
+      el('p','To erase local copies, close other SPARK tabs and clear all site data for this address in your browser, including local storage and IndexedDB. This also removes offline access until you visit again. Delete downloads and copies separately. Full backup files can be password-protected; ordinary journal and history exports are readable without a password.'),
       el('p','SPARK includes no advertising or analytics. The host processes technical requests including IP addresses. Following a link opens a separate service with its own privacy policy.'));
     const notice = document.querySelector('meta[name="operator-privacy"]')?.content;
     if (notice) privacy.append(link('Site operator, privacy notice and contact', notice));

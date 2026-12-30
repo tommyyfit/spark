@@ -101,8 +101,7 @@ function smartRepairState(candidate = state, { silent = false } = {}) {
     if (candidate[key] !== next) fix(`normalized ${key}`, () => { candidate[key] = next; });
   });
 
-  const themes = ['aurora','sunset','forest','ocean'];
-  if (!themes.includes(candidate.theme)) fix('restored valid theme', () => { candidate.theme = 'aurora'; });
+  if (!isSparkTheme(candidate.theme)) fix('restored valid theme', () => { candidate.theme = 'aurora'; });
   if (!['Music','Ambient','Forest'].includes(candidate.focusSoundscape)) fix('restored focus soundscape', () => { candidate.focusSoundscape = 'Music'; });
   if (![30,60,120,300].includes(Number(candidate.breathDuration))) fix('restored breathing duration', () => { candidate.breathDuration = 30; });
   else candidate.breathDuration = Number(candidate.breathDuration);

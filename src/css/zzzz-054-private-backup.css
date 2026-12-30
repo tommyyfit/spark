@@ -1,0 +1,12 @@
+#backupPasswordDialog { width:min(92vw,30rem); text-align:start; }
+#backupPasswordDialog form { display:grid; gap:0.9rem; }
+#backupPasswordDialog h2, #backupPasswordDialog p { margin:0; }
+#backupPasswordFields, #backupPasswordFields label { display:grid; gap:0.4rem; }
+#backupPasswordFields { gap:0.85rem; }
+#backupPasswordDialog [hidden] { display:none !important; }
+#backupPasswordDialog input[type=password] { width:100%; min-height:44px; padding:.6rem .8rem; color:inherit; font:inherit; background:var(--surface, transparent); border:1px solid currentColor; border-radius:.6rem; }
+#backupProtectOption { display:flex; align-items:center; gap:.65rem; min-height:44px; cursor:pointer; font-weight:650; }
+#backupProtectOption input { width:1.15rem; height:1.15rem; }
+#backupPasswordDialog #backupChoiceHelp { font-size:.9rem; line-height:1.5; }
+#backupChoiceStatus:empty { display:none; }
+#backupPasswordDialog .recovery-actions { margin:0; flex-wrap:wrap; }

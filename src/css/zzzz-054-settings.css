@@ -1,0 +1,100 @@
+/* Settings is a workspace, not a hierarchy of hidden preferences. */
+body.v25-premium-liquid.v30-clean #view-settings > :is(.page-top,.settings-workspace,.settings-jumps) {
+  box-sizing:border-box; width:min(100%,72rem)!important; max-width:72rem!important; margin-inline:auto!important;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-workspace {
+  display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  align-items:start;gap:clamp(14px,2vw,24px); padding:0!important;
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#view-settings .settings-workspace::before,#view-settings .settings-workspace::after {display:none!important;}
+#view-settings .settings-jumps {
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 6px; margin-block:0 clamp(16px,2.4vw,27px);
+  border-block-end:1px solid var(--space-line);
+}
+#view-settings .settings-jumps button {
+  min-height:44px; padding:6px 12px; color:var(--space-muted); border:0; border-radius:6px; background:none;
+  font:600 .85rem/1.35 var(--spark050-sans,system-ui); cursor:pointer;
+}
+#view-settings .settings-jumps button:first-child {margin-inline-start:-6px;}
+#view-settings .settings-jumps button:hover {color:var(--space-text);background:var(--space-elevated);}
+#view-settings :is(.settings-jumps button,.settings-more>summary):focus-visible {
+  outline:2px solid var(--space-accent); outline-offset:-2px;
+}
+#view-settings .settings-group {
+  min-width:0; padding:clamp(16px,2.1vw,28px); border:1px solid var(--space-line); border-radius:16px;
+  background:var(--p50-paper,var(--space-surface)); color:var(--space-text); text-align:start;
+}
+body.v25-premium-liquid #view-settings .settings-group>h3 {
+  display:flex;align-items:center;gap:10px; text-wrap:balance; margin:0 0 14px!important;
+  padding:0!important; font:600 clamp(1.23rem,1.1rem + .35vw,1.52rem)/1.22 var(--spark050-sans,system-ui)!important;
+  letter-spacing:-.03em!important; color:var(--space-text)!important; scroll-margin-block-start:5.7rem;
+}
+#view-settings .settings-group>h3:focus {outline:none;}
+#view-settings .settings-group>h3:focus-visible {text-decoration:underline;text-decoration-color:var(--space-accent);text-underline-offset:.2em;}
+#view-settings .settings-group>h3 svg {width:20px;height:20px;flex:none;color:var(--space-accent);}
+#view-settings .settings-help {margin:0 0 18px;font-size:.90rem;line-height:1.55;color:var(--space-muted);}
+#view-settings .settings-group h4,#view-settings .v26-section-label {
+  margin:12px 0 8px; font:650 .83rem/1.45 var(--spark050-sans,system-ui)!important;
+  letter-spacing:.01em!important; text-transform:none;
+}
+#view-settings .settings-group :is(.setting-row,.settings-action):last-child {border-block-end:0!important;}
+#view-settings .settings-group .v26-environment-grid {grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))!important;}
+#view-settings .settings-workspace .settings-app {grid-column:1/-1;}
+#view-settings .settings-more {margin-top:5px;border-top:1px solid var(--space-line);padding:0;}
+#view-settings .settings-more summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;
+  color:var(--space-text);font:600 .90rem/1.4 var(--spark050-sans,system-ui);list-style:none;cursor:pointer;
+}
+#view-settings .settings-more summary::-webkit-details-marker {display:none;}
+#view-settings .settings-more summary::after {
+  content:'';width:8px;height:8px;border-block-end:1.6px solid currentColor;border-inline-end:1.6px solid currentColor;
+  transform:rotate(45deg);margin-inline-end:4px;
+}
+#view-settings .settings-more[open]>summary::after {transform:rotate(225deg);}
+#view-settings :is(.settings-jumps,.settings-group) :is(button,input,summary) {scroll-margin-block:6rem;}
+#view-settings .settings-workspace [hidden] {display:none!important;}
+/* The top bar previously assigned aria-current but the avatar looked unchanged.
+   Outline + solid shape express state independently of hover or colour alone. */
+body.v25-premium-liquid.v30-clean #topbar.topbar .app-actions .avatar[data-view="settings"][aria-current="page"],
+body.v25-premium-liquid.v30-clean .mobile-nav button[data-view="settings"][aria-current="page"]>span {
+  background:var(--space-accent)!important;color:var(--space-bg)!important;
+  outline:2px solid var(--space-text)!important;outline-offset:2px;box-shadow:none!important;
+}
+body.v25-premium-liquid.v30-clean #topbar.topbar .avatar[data-view="settings"][aria-current="page"] svg,
+body.v25-premium-liquid.v30-clean .mobile-nav button[data-view="settings"][aria-current="page"] svg {color:inherit!important;}
+body.v25-premium-liquid.v30-clean .mobile-nav button[data-view="settings"][aria-current="page"]>span {
+  border-radius:8px;display:inline-grid;place-items:center;min-width:28px;min-height:23px;
+}
+body.v25-premium-liquid.v30-clean #topbar.topbar .avatar[data-view="settings"]:focus-visible,
+body.v25-premium-liquid.v30-clean .mobile-nav button[data-view="settings"]:focus-visible {
+  outline:3px dashed var(--space-text)!important;outline-offset:4px;
+}
+@media(max-width:820px) {
+  body.v25-premium-liquid.v30-clean #view-settings .settings-workspace {grid-template-columns:minmax(0,1fr);gap:14px;}
+  #view-settings .settings-jumps {gap:0 4px;}
+  #view-settings .settings-jumps button {padding:6px;}
+}
+@media(forced-colors:active) {
+  #topbar .avatar[aria-current="page"],.mobile-nav [data-view="settings"][aria-current="page"] {border:2px solid Highlight!important;}
+}
+body.v25-premium-liquid.v30-clean #appMain #view-settings>.page-top {
+  margin:0 auto 6px!important;padding:0!important;min-height:0!important;height:auto!important;
+}
+#view-settings .settings-column {
+  display:flex; flex-direction:column; gap:clamp(14px,2vw,24px);min-width:0;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-workspace :is(.settings-action,.setting-row) b {
+  font-size:.96rem!important;line-height:1.35!important;letter-spacing:-.012em;
+}
+#view-settings .settings-jump-picker {display:none;}
+@media(max-width:820px) {
+  #view-settings .settings-jumps {border:0;}
+  #view-settings .settings-jumps button {display:none;}
+  #view-settings .settings-jump-picker {display:flex;align-items:center;gap:12px;min-height:44px;
+    font:600 .85rem/1.35 var(--spark050-sans,system-ui);color:var(--space-muted);}
+  #view-settings .settings-jump-picker select {min-height:44px;max-width:100%;
+    border:1px solid var(--space-line);border-radius:8px;background:var(--space-surface);color:var(--space-text);
+    padding:3px 8px;font:inherit;}
+  #view-settings .settings-jump-picker select:focus-visible {outline:2px solid var(--space-accent);outline-offset:2px;}
+}

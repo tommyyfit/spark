@@ -26,5 +26,5 @@ test('Recovery actions are primary, diagnostics optional, and all existing contr
  assert.match(advanced,/id="systemDiagnosticsGrid"/);
  const journal=html.slice(html.indexOf('<form id="journalForm"'),html.indexOf('</form>',html.indexOf('<form id="journalForm"')));
  assert.ok(journal.indexOf('id="journalPrivacy"')<journal.indexOf('id="journalSave"'));
- assert.match(journal,/Notes and backups are not encrypted/);
+ assert.match(journal,/Notes stay unencrypted in this browser/);
 });

@@ -1,6 +1,6 @@
 # SPARK
 
-**Version 0.5.2** · [Release history](CHANGELOG.md).
+**Version 0.5.4** · [Release history](CHANGELOG.md).
 
 ![SPARK — Take a moment for yourself](assets/share.jpg)
 
@@ -12,7 +12,7 @@ SPARK is for everyday wellbeing in adults. It does not diagnose or treat illness
 
 ## Your data
 
-Notes and check-ins stay in your browser profile. Local copies and exported backups are unencrypted. Use a device you trust. [Storage, recovery and deletion](docs/SAFETY.md#data-and-deletion)
+Notes and check-ins stay in your browser profile. Local copies are unencrypted. A full backup can be protected with a password; plain backups and journal/history exports are readable by anyone who has the file. Use a device you trust. [Storage, recovery and deletion](docs/SAFETY.md#data-and-deletion)
 
 Before changing devices, browsers or domains, download a full backup from **Settings**. Restore it under **Data & Backup → Restore & manage** and check your entries before removing the original. A journal export alone cannot restore the app.
 
@@ -25,7 +25,7 @@ python3 build.py
 python3 -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
 
-Edit the sources in `src/js` and `src/css`. The build joins files in filename order and generates a revision for the offline cache. Close all tabs and reopen after rebuilding to activate a waiting update.
+Edit the sources in `src/js` and `src/css`. The build joins files in filename order and generates a revision for the offline cache. From 0.5.3, a ready update is offered in the app. Finish any session, save unfinished work, and close other SPARK tabs before selecting Update now. Settings also includes Check for updates. Older installed shells must first activate 0.5.3 the original way (close all SPARK windows and reopen).
 
 ## Verify
 
@@ -37,6 +37,13 @@ node --check out/sw.js
 node --test tests/*.test.mjs
 python3 tests/browser.py
 python3 tests/mobile_accessibility_v052.py
+python3 tests/update_flow_v053.py
+python3 tests/private_backup_v054.py
+python3 tests/appearance_v054.py
+python3 tests/settings_054.py
+python3 tests/creator_footer_v054.py
+python3 tests/today_surface_v054.py
+python3 tests/motion_v054.py
 ```
 
 The browser tests use an isolated profile, synthetic notes and the response headers from `_headers`. Keep personal notes and backup files out of public issues.

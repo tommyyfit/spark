@@ -10,14 +10,6 @@ function v27EnvironmentPalette() {
   }[state.environment] || { meta:'#060a12', label:'Midnight Glass' };
 }
 
-const v27BaseApplyEnvironment = v26ApplyEnvironment;
-v26ApplyEnvironment = function() {
-  v27BaseApplyEnvironment();
-  const palette = v27EnvironmentPalette();
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.content = palette.meta;
-};
-
 function v27SyncAmbientPriority() {
   const ownsAudio = ['rain','brown'].includes(state.focusAmbient);
   $$('.soundscape').forEach(btn => {
