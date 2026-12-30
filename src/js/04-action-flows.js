@@ -347,6 +347,9 @@ function stopQuietLake() {
 
 function updateQuietLakeMotion() {
   const motionAllowed = state.motion && !quietLakeMotion.matches;
+  $('#view-reset .breath-guide').textContent = motionAllowed
+    ? 'Breathe in as the ring grows, then out as it gets smaller. Your own pace is fine.'
+    : 'Follow the words to breathe in and out, or go at your own pace.';
   if (!motionAllowed) stopQuietLake();
   quietLakeToggle.hidden = !motionAllowed;
 }
@@ -381,13 +384,32 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopQuietLake();
 });
 
+// Paused time is held only in memory. An unfinished reset never writes a session.
+let breathPausedMs = null;
+let breathCuesEnabled = false;
+function breathInProgress() { return breathTimerId !== null || breathPausedMs !== null; }
+function syncBreathCues() {
+  const button = $('#breathCues');
+  if (!state.sound) breathCuesEnabled = false;
+  button.disabled = !state.sound;
+  button.setAttribute('aria-pressed', String(breathCuesEnabled));
+  button.textContent = breathCuesEnabled ? 'Sound cues: on' : 'Sound cues: off';
+  $('#breathCueHelp').textContent = state.sound ? 'Optional soft taps mark each change.' : 'For optional taps, turn on app sound in Settings.';
+}
+$('#breathCues').addEventListener('click', () => {
+  breathCuesEnabled = state.sound && !breathCuesEnabled;
+  syncBreathCues();
+  if (breathCuesEnabled) try { tone(420, .012, .12); } catch { /* Silent fallback. */ }
+});
+
 function updateBreathDurationUI() {
   $$('.duration').forEach(btn => {
     const active = Number(btn.dataset.seconds) === breathSeconds;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
+    btn.disabled = breathInProgress();
   });
-  if (!breathTimerId) {
+  if (!breathInProgress()) {
     $('#breathCount').textContent = breathSeconds < 60
       ? `${breathSeconds} seconds`
       : `${breathSeconds / 60} minute${breathSeconds > 60 ? 's' : ''}`;
@@ -395,7 +417,7 @@ function updateBreathDurationUI() {
 }
 
 $$('.duration').forEach(btn => btn.addEventListener('click', () => {
-  if (breathTimerId) return toast('Stop the current reset before changing duration.');
+  if (breathInProgress()) return;
   const next = Number(btn.dataset.seconds);
   if (![30,60,120,300].includes(next)) return;
   const tx = commitStateMutation('breath-duration', () => { state.breathDuration = next; });
@@ -409,44 +431,75 @@ function setBreathPhase(inhale) {
   const orb = $('#breathOrb');
   if (orb.dataset.phase === String(inhale)) return;
   orb.dataset.phase = String(inhale);
-  orb.classList.toggle('inhale', inhale);
-  $('#breathPhase').textContent = inhale ? 'Inhale' : 'Exhale';
-  $('#breathHint').textContent = inhale ? 'Breathe in slowly for 5 seconds…' : 'Breathe out slowly for 5 seconds…';
+  $('#breathPhase').textContent = inhale ? 'Breathe in' : 'Breathe out';
+  $('#breathHint').textContent = inhale ? 'Let the air come in gently.' : 'Let the air out without pushing.';
+  if (state.sound && breathCuesEnabled && !document.hidden) {
+    try { tone(inhale ? 460 : 330, .012, .14); } catch { /* A missing audio device never stops a reset. */ }
+  }
 }
 
 function stopBreath(completed = false, { resetCounter = false } = {}) {
   clearInterval(breathTimerId);
   breathTimerId = null;
   breathDeadline = null;
-  $('#breathOrb').classList.remove('inhale', 'breathing');
+  breathPausedMs = null;
+  const orb = $('#breathOrb');
+  orb.classList.remove('breathing');
+  orb.dataset.state = completed ? 'complete' : 'ready';
+  orb.style.removeProperty('--breath-offset');
+  $('#endBreathing').hidden = true;
   delete $('#breathOrb').dataset.phase;
   $('#breathPhase').textContent = completed ? 'Complete' : 'Ready';
-  $('#breathHint').textContent = completed ? 'Notice how you feel.' : 'Slow down for a moment.';
+  $('#breathHint').textContent = completed ? 'Return to your own pace.' : 'No need to hold your breath.';
   $('#startBreathing').textContent = 'Start reset';
-  if (resetCounter) {
-    breathRemaining = breathSeconds;
-    updateBreathDurationUI();
-  }
+  if (resetCounter) breathRemaining = breathSeconds;
+  updateBreathDurationUI();
+  if (typeof v24UpdateMobileContext === 'function') v24UpdateMobileContext();
 }
 
 function cancelBreathForNavigation({ announce = false } = {}) {
-  if (!breathTimerId) return false;
+  if (!breathInProgress()) return false;
   stopBreath(false, { resetCounter: true });
   if (announce) toast('Breathing reset stopped when you switched screens.');
   return true;
 }
 
+function pauseBreath() {
+  if (breathTimerId === null || breathDeadline === null) return;
+  breathPausedMs = Math.max(0, breathDeadline - Date.now());
+  clearInterval(breathTimerId);
+  breathTimerId = null;
+  breathDeadline = null;
+  breathRemaining = Math.ceil(breathPausedMs / 1000);
+  $('#breathCount').textContent = `${breathRemaining}s`;
+  $('#breathOrb').dataset.state = 'paused';
+  $('#breathPhase').textContent = 'Paused';
+  $('#breathHint').textContent = 'Breathe at your own pace.';
+  $('#startBreathing').textContent = 'Resume reset';
+  if (typeof v24UpdateMobileContext === 'function') v24UpdateMobileContext();
+}
+$('#endBreathing').addEventListener('click', () => {
+  stopBreath(false, { resetCounter: true });
+  $('#breathPhase').textContent = 'Stopped';
+  $('#breathHint').textContent = 'No session was saved.';
+  $('#startBreathing').focus();
+});
 $('#startBreathing').addEventListener('click', () => {
-  if (breathTimerId) {
-    stopBreath(false, { resetCounter: true });
-    return;
-  }
-  breathRemaining = breathSeconds;
-  breathDeadline = Date.now() + breathSeconds * 1000;
-  $('#startBreathing').textContent = 'Stop';
-  $('#breathOrb').classList.add('breathing');
+  if (breathTimerId !== null) { pauseBreath(); return; }
+  const timeLeft = breathPausedMs ?? breathSeconds * 1000;
+  breathPausedMs = null;
+  breathRemaining = Math.ceil(timeLeft / 1000);
+  breathDeadline = Date.now() + timeLeft;
+  $('#startBreathing').textContent = 'Pause reset';
+  $('#endBreathing').hidden = false;
+  const orb = $('#breathOrb');
+  delete orb.dataset.phase;
+  orb.style.setProperty('--breath-offset', `${timeLeft - breathSeconds * 1000}ms`);
+  orb.dataset.state = 'running';
+  orb.classList.add('breathing');
   const tickBreath = () => {
     if (!breathDeadline) return;
+    if (document.hidden) { pauseBreath(); return; }
     const millisecondsLeft = Math.max(0, breathDeadline - Date.now());
     const nextRemaining = Math.ceil(millisecondsLeft / 1000);
     if (nextRemaining !== breathRemaining) { breathRemaining = nextRemaining; $('#breathCount').textContent = `${breathRemaining}s`; }
@@ -482,14 +535,10 @@ $('#startBreathing').addEventListener('click', () => {
   };
   $('#breathCount').textContent = `${breathRemaining}s`;
   breathTimerId = setInterval(tickBreath, 250);
+  updateBreathDurationUI();
+  if (typeof v24UpdateMobileContext === 'function') v24UpdateMobileContext();
   tickBreath();
 });
-
-$('#breathOrb').addEventListener('click', () => $('#startBreathing').click());
-$('#breathOrb').setAttribute('role','button');
-$('#breathOrb').setAttribute('tabindex','0');
-$('#breathOrb').setAttribute('aria-label','Start or stop breathing reset');
-$('#breathOrb').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#startBreathing').click(); } });
 
 // ---------------- Mood Check-in ----------------
 function moodEntryToday() {

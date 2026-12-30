@@ -79,6 +79,6 @@ validateSnapshot = function(snapshot) {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
   if (typeof pauseFocus === 'function' && focusTimerId) pauseFocus({reason:'Paused while this tab was in the background. Continue when ready.'});
-  if (typeof cancelBreathForNavigation === 'function' && breathTimerId) cancelBreathForNavigation({announce:false});
+  if (typeof pauseBreath === 'function' && breathTimerId) pauseBreath();
   if (typeof tickQuick === 'function' && quickTimerId && typeof document.getElementById('pauseQuick')?.click === 'function') document.getElementById('pauseQuick').click();
 });

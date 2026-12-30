@@ -200,7 +200,14 @@
           </div>
           </div>
           <div class="pause-room-choices">
-            <h4>What do you need right now?</h4>
+            <div class="today-pick-head">
+              <h4>What do you need right now?</h4>
+              <button type="button" class="today-pick-toggle" id="todayPickToggle" title="Use today’s check-in and energy if adaptive guidance is on. Notes are not used." aria-expanded="false" aria-controls="todayPickPanel" hidden>Suggest one</button>
+            </div>
+            <div class="today-pick-panel" id="todayPickPanel" hidden>
+              <div><small>A PLACE TO START</small><p id="todayPickText" role="status" aria-live="polite" aria-atomic="true"></p></div>
+              <button type="button" class="today-pick-find" id="todayPickFind">Find this tool</button>
+            </div>
             <div class="pause-room-grid">
               <button type="button" data-pause-practice="breath"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-wind"></use></svg></span><span><b>Slow down</b><small>Notice your natural breath</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></button>
               <button type="button" data-pause-practice="senses"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-ground"></use></svg></span><span><b>Feel grounded</b><small>Ground yourself through your senses</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></button>
@@ -336,15 +343,24 @@
           <div class="scene-card-inner">
             <button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button>
             <h2 class="page-label">Breathing Reset</h2>
-            <div class="breath-orb" id="breathOrb" aria-describedby="breathCount"><div><b id="breathPhase" role="status" aria-live="polite">Ready</b><small id="breathHint">Slow down for a moment.</small></div></div>
+            <p class="breath-guide">Breathe in as the ring grows, then out as it gets smaller. Your own pace is fine.</p>
+            <div class="breath-orb" id="breathOrb" data-state="ready">
+              <div><b id="breathPhase" role="status" aria-live="polite" aria-atomic="true">Ready</b><small id="breathHint">No need to hold your breath.</small></div>
+            </div>
             <div class="duration-row" role="group" aria-label="Breathing duration">
               <button class="duration active" data-seconds="30" aria-pressed="true">30s</button>
               <button class="duration" data-seconds="60" aria-pressed="false">1 min</button>
               <button class="duration" data-seconds="120" aria-pressed="false">2 min</button>
               <button class="duration" data-seconds="300" aria-pressed="false">5 min</button>
             </div>
-            <button class="primary breath-start" id="startBreathing" type="button">Start reset</button>
-            <p class="breath-count" id="breathCount" role="timer" aria-live="off">30 seconds</p><p class="spark-breath-safety">Practise in a safe place, never while driving. Breathe gently, without forcing the pace. If you feel dizzy or uncomfortable, stop and return to your natural breathing.</p>
+            <div class="breath-controls">
+              <button class="primary breath-start" id="startBreathing" type="button">Start reset</button>
+              <button id="endBreathing" type="button" hidden>Stop reset</button>
+            </div>
+            <p class="breath-count" id="breathCount" role="timer" aria-live="off">30 seconds</p>
+            <button type="button" id="breathCues" aria-pressed="false" aria-describedby="breathCueHelp">Sound cues</button>
+            <small id="breathCueHelp">Optional soft taps mark each change.</small>
+            <p class="spark-breath-safety">Choose a safe place, never while driving. If you feel dizzy or uncomfortable, stop and breathe normally.</p>
             <figure class="quiet-lake" aria-labelledby="quietLakeTitle">
               <div class="quiet-lake-media">
                 <img src="assets/quiet-lake.webp" width="768" height="432" loading="lazy" decoding="async" alt="">
@@ -363,13 +379,17 @@
       <section class="view shell-screen progress-shell" id="view-progress" aria-label="Progress" aria-hidden="true">
         <div class="page-top"><button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button><div><h2>Progress</h2></div><div class="progress-top-actions"><button class="progress-achievements nav-link" data-view="insights">Guidance <span>→</span></button><button class="progress-achievements nav-link" data-view="achievements">Achievements <span>→</span></button></div></div>
         <section class="spark-week panel" aria-labelledby="sparkWeekTitle">
-          <div class="spark-week-header"><div><h3 id="sparkWeekTitle">Your last 7 days</h3><p>Notice what you made time for. Rest days are part of life, too.</p></div></div>
+          <div class="spark-week-header"><div><p class="journal-eyebrow" id="sparkWeekDates"></p><h3 id="sparkWeekTitle">Your last 7 days</h3></div></div>
+          <p id="sparkWeekSummary" class="week-summary"></p>
           <div class="spark-week-metrics" id="sparkWeekMetrics"></div>
-          <div class="week-checkin"><h4>Mood check-ins</h4><button type="button" class="checkin" data-checkin>Check in</button></div><div class="spark-week-moods" id="sparkWeekMoods"></div>
-          <p class="spark-week-note">Only check-ins you chose to save are shown. This is a personal record, not an assessment.</p>
+          <div class="week-checkin"><h4>Saved mood check-ins</h4><button type="button" class="checkin" data-checkin>Check in</button></div><div class="spark-week-moods" id="sparkWeekMoods"></div>
+          <p class="spark-week-note" id="sparkWeekMoodNote"></p>
+          <div class="week-reflection">
+            <div><p class="journal-eyebrow">A moment to reflect</p><p id="sparkWeekPrompt">What would you like to make room for next week?</p></div>
+            <button type="button" class="checkin" data-journal-open data-week-reflection>Reflect in your journal</button>
+          </div>
         </section>
 
-        <button type="button" class="spark-help-open" data-journal-open>Open your journal</button>
         <details class="spark-all-time"><summary><span><b>All-time activity</b><small>Streak, level and activity totals</small></span><span aria-hidden="true">＋</span></summary>
         <div class="progress-stats">
           <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-spark"></use></svg></span><div><b id="progressStreak">1</b><small>day streak</small></div></article>
@@ -620,17 +640,24 @@
   </dialog>
 
   <dialog id="sparkJournal" class="spark-tool-dialog" aria-labelledby="sparkJournalTitle">
-    <div class="spark-dialog-top"><span class="spark-toolkit-kicker">LOCAL JOURNAL</span><button type="button" id="journalClose" aria-label="Close journal">×</button></div>
-    <button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button>
-    <h2 id="sparkJournalTitle" tabindex="-1">Your journal</h2>
-    <p>Notes and backups are unencrypted. Anyone using this browser profile can read them.</p>
-    <form id="journalForm"><label for="journalText">What’s on your mind?</label><textarea autocomplete="off" spellcheck="false" id="journalText" maxlength="2000" rows="5" required placeholder="Your thoughts, in your own words…"></textarea>
-      <label for="journalMood">How are you feeling? <small>Optional</small></label><select id="journalMood"><option value="">Prefer not to say</option><option value="calm">Calm</option><option value="okay">Okay</option><option value="tired">Tired</option><option value="stressed">Stressed</option><option value="other">Something else</option></select>
-      <p class="journal-privacy">Drafts can survive a reload in this tab. Clear the draft before leaving a shared device.</p>
-      <div class="journal-actions"><button type="submit" id="journalSave">Save entry</button><button type="button" id="journalCancel" hidden>Cancel editing</button><button type="button" id="journalDiscard">Clear draft</button><button type="button" id="journalExport">Export notes</button></div>
+    <div class="spark-dialog-top"><span class="spark-toolkit-kicker">PRIVATE NOTEBOOK</span><button type="button" id="journalClose" aria-label="Close journal">×</button></div>
+    <div class="journal-heading"><div><h2 id="sparkJournalTitle" tabindex="-1">Your journal</h2><p>Write for yourself. A sentence is enough.</p></div><button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button></div>
+    <form id="journalForm">
+      <div id="journalReflection" hidden><span class="journal-eyebrow">Weekly reflection · optional</span><p id="journalReflectionPrompt"></p></div>
+      <label for="journalText">What’s on your mind?</label><textarea autocomplete="off" spellcheck="false" id="journalText" maxlength="2000" rows="4" required placeholder="Start here…" aria-describedby="journalPrivacy"></textarea>
+      <div class="journal-feeling"><label for="journalMood">Feeling <small>(optional)</small></label><select id="journalMood"><option value="">Not specified</option><option value="calm">Calm</option><option value="okay">Okay</option><option value="tired">Tired</option><option value="stressed">Stressed</option><option value="other">Something else</option></select></div>
+      <div class="journal-actions"><button type="submit" id="journalSave">Save entry</button><button type="button" id="journalCancel" hidden>Cancel editing</button><button type="button" id="journalDiscard">Clear draft</button></div>
+      <p class="journal-privacy" id="journalPrivacy">Saved here, not online. Notes and backups are not encrypted. Anyone using this browser profile can read them. Clear your draft on a shared device.</p>
     </form>
-    <p id="journalStatus" role="status" aria-live="polite"></p>
-    <h3>Previous entries</h3><p id="journalEmpty">No entries yet. Your first note can be as short as one sentence.</p><ul id="journalList" class="journal-list"></ul>
+    <p id="journalStatus" role="status"></p>
+    <section class="journal-archive" aria-labelledby="journalArchiveTitle">
+      <div class="journal-archive-head"><div><h3 id="journalArchiveTitle">Saved notes</h3><span id="journalCount" role="status"></span></div>
+        <label class="journal-range">Show notes<select id="journalRange"><option value="all">All dates</option><option value="week">Last 7 days</option></select></label>
+      </div>
+      <p id="journalEmpty">No saved notes yet.</p><ul id="journalList" class="journal-list"></ul>
+      <button type="button" id="journalMore" class="journal-secondary" hidden>Show more notes</button>
+      <div class="journal-export"><button type="button" id="journalExport" class="journal-secondary">Export saved notes</button></div>
+    </section>
   </dialog>
 
   <dialog id="mindfulDialog" class="spark-tool-dialog mindful-dialog" aria-labelledby="mindfulTitle">

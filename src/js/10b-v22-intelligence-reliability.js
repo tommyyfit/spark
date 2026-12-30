@@ -828,7 +828,7 @@ acceptIncomingPrimary = function(raw) {
     selectedSoundscape = ['Music','Ambient','Forest'].includes(state.focusSoundscape) ? state.focusSoundscape : 'Music';
     syncSoundscapeButtons();
   }
-  if (!breathTimerId) {
+  if (!breathInProgress()) {
     breathSeconds = [30,60,120,300].includes(Number(state.breathDuration)) ? Number(state.breathDuration) : 30;
     breathRemaining = breathSeconds;
     updateBreathDurationUI();

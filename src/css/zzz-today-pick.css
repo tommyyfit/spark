@@ -1,0 +1,21 @@
+/* One optional tip, borrowing the active environment's own palette. */
+#view-dashboard .today-pick-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; margin-bottom:12px; }
+#view-dashboard .today-pick-head h4 { margin:0; }
+#view-dashboard :is(.today-pick-toggle,.today-pick-find) {
+  min-height:44px; padding:6px 10px; background:none; color:var(--space-accent); border:0;
+  border-radius:8px; font:inherit; font-size:14px; font-weight:650; text-decoration:underline;
+  text-underline-offset:.2em; cursor:pointer;
+}
+#view-dashboard :is(.today-pick-toggle,.today-pick-find):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+#view-dashboard .today-pick-panel { display:flex; flex-wrap:wrap; align-items:center; padding:12px 14px; gap:4px 15px; margin:0 0 12px;
+  background:var(--space-surface); border:1px solid var(--space-line); border-inline-start:3px solid var(--space-accent); border-radius:12px; }
+#view-dashboard .today-pick-panel > div { flex:1 1 270px; min-width:0; }
+#view-dashboard .today-pick-panel small { font-size:10px; letter-spacing:.11em; font-weight:750; color:var(--space-muted); }
+#view-dashboard .today-pick-panel p { margin:3px 0; font-size:14px; line-height:1.55; color:var(--space-text); }
+#view-dashboard :is(.today-pick-panel,.today-pick-toggle,.today-pick-find)[hidden] { display:none !important; }
+#view-dashboard .today-pick-marked { outline:1px dashed var(--space-accent); outline-offset:-4px; }
+#view-dashboard .today-pick-marked:focus-visible { outline:3px solid var(--space-accent); outline-offset:2px; }
+@media (forced-colors:active) {
+  #view-dashboard .today-pick-marked { outline-color:Highlight; }
+  #view-dashboard .today-pick-panel { border-color:CanvasText; }
+}

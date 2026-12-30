@@ -1,0 +1,47 @@
+/* Notebook and week share the user's active environment, without decorating the writing surface. */
+body.v25-premium-liquid #sparkJournal {
+  width:min(660px,calc(100% - 24px)); padding:clamp(16px,4vw,32px);
+  text-align:start; overflow-y:auto; overscroll-behavior:contain;
+}
+#sparkJournal [hidden], #view-progress .spark-week [hidden] { display:none!important; }
+#sparkJournal .journal-heading, #sparkJournal .journal-archive-head, #sparkJournal .journal-feeling,
+#view-progress .week-reflection {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+#sparkJournal .journal-heading { margin-top:12px; }
+#sparkJournal .journal-heading h2 { margin:0; font-size:clamp(29px,5vw,39px); letter-spacing:-.04em; }
+#sparkJournal .journal-heading p { margin:5px 0 0; }
+#sparkJournal #journalForm { gap:12px; }
+#sparkJournal .journal-feeling { justify-content:flex-start; }
+#sparkJournal .journal-feeling select { width:auto; min-width:10em; }
+#sparkJournal #journalForm label small, #sparkJournal .journal-range, #sparkJournal #journalCount { color:var(--space-muted); font-weight:normal; }
+#sparkJournal #journalPrivacy { max-width:64ch; margin:4px 0 0; }
+#sparkJournal #journalReflection, #view-progress .week-reflection {
+  padding:15px 17px; background:var(--space-elevated); border-inline-start:3px solid var(--space-accent); border-radius:3px 14px 14px 3px;
+}
+#view-progress .week-reflection { margin-top:20px; }
+#sparkJournal #journalReflection p, #view-progress #sparkWeekPrompt { margin:5px 0 0; color:var(--space-text); font-size:16px; }
+#sparkJournal .journal-eyebrow, #view-progress .journal-eyebrow {
+  margin:0; color:var(--space-accent); font:650 12px/1.5 system-ui,sans-serif; letter-spacing:.06em;
+}
+#sparkJournal .journal-archive { border-top:1px solid var(--space-line); padding-top:20px; }
+#sparkJournal .journal-archive h3 { margin:0; font-size:21px; }
+#sparkJournal .journal-range { display:flex; gap:8px; align-items:center; font-size:14px; }
+#sparkJournal .journal-range select { max-width:100%; min-height:44px; padding:6px; background:var(--space-bg); border:1px solid var(--space-line); border-radius:8px; color:var(--space-text); }
+#sparkJournal .journal-list { margin:14px 0; }
+#sparkJournal .journal-list li { border-radius:12px; background:var(--space-bg); }
+#sparkJournal .journal-list li p { margin:8px 0 12px; line-height:1.55; }
+#sparkJournal .journal-list .journal-actions { margin-top:10px; }
+#sparkJournal .journal-mood-label { display:inline-block; padding:3px 9px; color:var(--space-accent); background:var(--space-elevated); border-radius:16px; font-size:13px; }
+#sparkJournal .journal-export { margin-top:12px; }
+#sparkJournal .journal-secondary { min-height:44px; padding:8px 12px; border:1px solid var(--space-line); border-radius:10px; background:transparent; color:var(--space-accent); font:inherit; }
+#sparkJournal #journalStatus:empty { margin:0; }
+#view-progress .week-summary { margin:5px 0 17px; max-width:58ch; }
+#view-progress .spark-week-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr)); }
+#view-progress .spark-week-moods { display:flex; flex-wrap:wrap; gap:7px; }
+#view-progress .spark-week-moods > div { min-width:min(100%,85px); gap:3px; background:var(--space-elevated); }
+#view-progress .week-checkin h4 { margin:0; }
+@media(max-width:420px) {
+  #sparkJournal .journal-archive-head { align-items:flex-start; }
+  #sparkJournal .journal-range { flex-wrap:wrap; }
+}

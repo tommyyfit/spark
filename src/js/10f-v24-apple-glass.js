@@ -290,7 +290,7 @@ function v24MobileContextConfig(view=currentView){
     home:{icon:'⚡',label:'Start Today',hint:'Open your smart Dashboard',action:'dashboard'},
     dashboard:{icon:'✦',label:'Guided Next Move',hint:'Do the current recommended action',action:'smart'},
     focus:{icon:'◎',label:focusTimerId?'Pause Focus':'Start Focus',hint:focusTimerId?'Keep your sprint safe':`${state.focusDuration || 5} focused minutes`,action:'focus-toggle'},
-    reset:{icon:'🍃',label:breathTimerId?'Stop Reset':'Start Reset',hint:breathTimerId?'Pause the breathing reset':'Calm your state',action:'reset-toggle'},
+    reset:{icon:'🍃',label:breathTimerId?'Pause reset':breathPausedMs!==null?'Resume reset':'Start reset',hint:'Breathing guide',action:'reset-toggle'},
     progress:{icon:'✦',label:'Open Guidance',hint:'See rules, recent activity and feedback',action:'insights'},
     insights:{icon:'✦',label:'Do Guided Move',hint:'Turn guidance into action',action:'smart'},
     achievements:{icon:'↗',label:'Back to Progress',hint:'See the bigger picture',action:'progress'},

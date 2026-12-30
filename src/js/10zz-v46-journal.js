@@ -19,7 +19,15 @@ const sparkJournalModel = (() => {
     entries.push({id:operation.id, at:operation.at, text, mood});
     return entries;
   }
-  return {read, change};
+  // Seven local calendar dates including today, even across daylight-saving changes.
+  function visibleNotes(entries, range, now = new Date()) {
+    const start = new Date(now), end = new Date(now);
+    start.setHours(0,0,0,0); start.setDate(start.getDate() - 6);
+    end.setHours(0,0,0,0); end.setDate(end.getDate() + 1);
+    return entries.filter(entry => range !== 'week' || (entry.at >= +start && entry.at < +end))
+      .sort((a,b) => b.at - a.at);
+  }
+  return {read, change, visibleNotes};
 })();
 
 (() => {
@@ -29,7 +37,10 @@ const sparkJournalModel = (() => {
   const status = document.getElementById('journalStatus'), list = document.getElementById('journalList');
   const empty = document.getElementById('journalEmpty'), cancel = document.getElementById('journalCancel');
   const draftKey = 'spark-journal-tab-draft-v1';
-  let editing = null;
+  const range = document.getElementById('journalRange'), more = document.getElementById('journalMore');
+  const count = document.getElementById('journalCount'), reflection = document.getElementById('journalReflection');
+  const pageSize = 6;
+  let editing = null, shown = pageSize;
   function saveDraft() {
     try { sessionStorage.setItem(draftKey,JSON.stringify({text:field.value,mood:mood.value,editing})); }
     catch { status.textContent = 'Draft could not be stored in this tab. Save your entry before leaving.'; }
@@ -40,20 +51,38 @@ const sparkJournalModel = (() => {
     list.replaceChildren();
     let entries;
     try { entries=sparkJournalModel.read(state.journalEntries); }
-    catch(error) { empty.hidden=true; status.textContent=error.message; return; }
-    empty.hidden=entries.length>0;
-    [...entries].sort((a,b)=>b.at-a.at).forEach(entry=>{
+    catch(error) { empty.hidden=true; more.hidden=true; count.textContent=''; status.textContent=error.message; return; }
+    const matching = sparkJournalModel.visibleNotes(entries, range.value);
+    const visible = matching.slice(0, shown);
+    empty.hidden = matching.length > 0;
+    empty.textContent = entries.length ? 'No saved notes in the last seven days. Choose All dates to see earlier entries.' : 'No saved notes yet. When you save a note, it will appear here.';
+    count.textContent = matching.length ? (visible.length === matching.length
+      ? `${matching.length} ${matching.length === 1 ? 'note' : 'notes'}`
+      : `Showing ${visible.length} of ${matching.length} notes`) : '';
+    more.hidden = visible.length >= matching.length;
+    const dateFormat = new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
+    visible.forEach(entry=>{
       const li=document.createElement('li'), date=document.createElement('time'), content=document.createElement('p'), controls=document.createElement('div');
-      date.dateTime=new Date(entry.at).toISOString(); date.textContent=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(entry.at));
+      date.dateTime=new Date(entry.at).toISOString(); date.textContent=dateFormat.format(new Date(entry.at));
       content.textContent=entry.text; li.append(date,content);
-      if(entry.mood) { const label=document.createElement('p'); label.textContent=`Feeling: ${entry.mood}`; li.append(label); }
-      const edit=document.createElement('button'); edit.type='button'; edit.textContent='Edit'; edit.addEventListener('click',()=>{ if(field.value.trim() && (editing !== entry.id || field.value !== entry.text || mood.value !== entry.mood) && !confirm('Replace the current draft with this entry? The draft will be lost.')) return; editing=entry.id; field.value=entry.text; mood.value=entry.mood; cancel.hidden=false; document.getElementById('journalSave').textContent='Save changes'; status.textContent='Editing entry. Save to keep your changes.'; saveDraft(); field.focus(); });
+      if(entry.mood) { const label=document.createElement('span'); label.className='journal-mood-label'; label.textContent=`Feeling: ${entry.mood === 'other' ? 'something else' : entry.mood}`; li.append(label); }
+      const edit=document.createElement('button'); edit.type='button'; edit.textContent='Edit'; edit.setAttribute('aria-label',`Edit entry from ${date.textContent}`); edit.addEventListener('click',()=>{ if(field.value.trim() && (editing !== entry.id || field.value !== entry.text || mood.value !== entry.mood) && !confirm('Replace the current draft with this entry? The draft will be lost.')) return; editing=entry.id; field.value=entry.text; mood.value=entry.mood; cancel.hidden=false; document.getElementById('journalSave').textContent='Save changes'; status.textContent='Editing entry. Save to keep your changes.'; saveDraft(); field.focus(); });
       const del=document.createElement('button'); del.type='button'; del.textContent='Delete'; del.setAttribute('aria-label',`Delete entry from ${date.textContent}`); del.addEventListener('click',()=>{ if(!confirm('Remove this entry from the journal? Local recovery copies and exports may still contain it.')) return; try { const next=sparkJournalModel.change(state.journalEntries,{type:'delete',id:entry.id}); const result=commitStateMutation('journal-delete',()=>{state.journalEntries=next;}); if(!result.ok) throw new Error('Could not save deletion. Your entry was kept.'); if(editing===entry.id) resetForm(); status.textContent='Entry removed. Recovery copies and exports may still contain it.'; render(); } catch(error) {status.textContent=error.message;} });
       controls.className='journal-actions'; controls.append(edit,del); li.append(controls); list.append(li);
     });
   }
+  range.addEventListener('change', () => { shown = pageSize; render(); });
+  more.addEventListener('click', () => {
+    const old = shown; shown += pageSize; render();
+    const firstNew = list.children[old];
+    if (firstNew) { firstNew.tabIndex = -1; firstNew.focus(); }
+  });
   document.querySelectorAll('[data-journal-open]').forEach(button=>button.addEventListener('click',()=>{
     try { const saved=JSON.parse(sessionStorage.getItem(draftKey) || 'null'); if(saved && typeof saved.text==='string' && saved.text.length<=2000) {field.value=saved.text; mood.value=saved.mood || ''; editing=typeof saved.editing==='string'?saved.editing:null; cancel.hidden=!editing; document.getElementById('journalSave').textContent=editing?'Save changes':'Save entry';} } catch {}
+    range.value='all'; shown=pageSize;
+    const isWeekly = button.hasAttribute('data-week-reflection');
+    reflection.hidden = !isWeekly;
+    document.getElementById('journalReflectionPrompt').textContent = isWeekly ? document.getElementById('sparkWeekPrompt').textContent : '';
     render(); dialog.showModal(); document.getElementById('sparkJournalTitle').focus();
   }));
   document.getElementById('journalClose').addEventListener('click',()=>dialog.close());

@@ -61,7 +61,8 @@ if __name__ == "__main__":
         stage = Path(temp)
         build(stage)
         if OUT.exists():
-            if not (OUT / "sw.js").is_file() or "spark-static-" not in (OUT / "sw.js").read_text():
+            worker = OUT / "sw.js"
+            if not worker.is_file() or not (OUT / "index.html").is_file() or not any(marker in worker.read_text() for marker in ("const CACHE_PREFIX = 'spark-static-';", "const CACHE_PREFIX = 'spark-shell:'")):
                 raise RuntimeError("out/ is not a SPARK build directory")
             shutil.rmtree(OUT)
         stage.rename(OUT)

@@ -5,7 +5,7 @@
       // Keep other dialogs and unsaved writing in place underneath support.
       document.getElementById('mindfulDialog').dispatchEvent(new Event('support'));
       if (focusTimerId) pauseFocus();
-      if (breathTimerId) stopBreath(false);
+      if (breathInProgress()) stopBreath(false, { resetCounter: true });
       support.showModal();
       support.scrollTop = 0;
     });

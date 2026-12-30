@@ -1,7 +1,11 @@
 // One complete shell per release. A new worker waits until old tabs have closed.
-const CACHE_PREFIX = 'spark-static-';
-const CACHE = CACHE_PREFIX + 'v__SPARK_VERSION__-__REVISION__';
 const ROOT = new URL(self.registration.scope);
+// CacheStorage is shared by every service worker on the origin. Include the
+// complete path plus a delimiter so /spark/, /spark-lab/ and /spark/demo/ are
+// independent. A legacy worker removing 'spark-static-*' cannot touch this cache.
+// Keep old, unscoped caches: their names cannot prove which installation owns them.
+const CACHE_PREFIX = 'spark-shell:' + encodeURIComponent(ROOT.pathname) + ':';
+const CACHE = CACHE_PREFIX + 'v__SPARK_VERSION__-__REVISION__';
 const FILES = [
   './', 'manifest.webmanifest', 'dist/app.v__SPARK_VERSION__.js', 'dist/styles.v__SPARK_VERSION__.css',
   'assets/sunset-mountains-live.webp', 'assets/calm-forest-live.webp',

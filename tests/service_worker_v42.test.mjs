@@ -5,16 +5,20 @@ import vm from 'node:vm';
 
 const version=fs.readFileSync(new URL('../VERSION',import.meta.url),'utf8').trim();
 const source=fs.readFileSync(new URL('../out/sw.js',import.meta.url),'utf8');
-function harness(){
+function harness(scope = 'https://example.test/app/', stores = new Map()){
  const handlers={};const cachesOpened=new Map();const urls=[];const deletes=[];
- const cache={addAll: async paths=>urls.push(...paths), match:async()=>undefined};
- const cacheApi={open:async name=>{cachesOpened.set(name,cache);return cache},
-   keys:async()=>['spark-static-v41-old','not-ours'],
-   delete:async name=>{deletes.push(name);return true},match:async()=>undefined};
- const self={registration:{scope:'https://example.test/app/'}, skipWaiting:async()=>{},clients:{claim:async()=>{}},addEventListener:(type,cb)=>{handlers[type]=cb}};
- const context={URL,self,caches:cacheApi,addEventListener:(type,cb)=>{handlers[type]=cb},fetch:async()=>({ok:true})};
+ const network=[];
+ const mkCache=()=>{const entries=new Map();return {
+   addAll:async paths=>{urls.push(...paths);for(const path of paths) entries.set(path,{source:'cache',path})},
+   match:async path=>entries.get(path)
+ }};
+ const cacheApi={open:async name=>{if(!stores.has(name))stores.set(name,mkCache());cachesOpened.set(name,stores.get(name));return stores.get(name)},
+   keys:async()=>Array.from(stores.keys()),
+   delete:async name=>{deletes.push(name);return stores.delete(name)},match:async()=>undefined};
+ const self={registration:{scope}, skipWaiting:async()=>{},clients:{claim:async()=>{}},addEventListener:(type,cb)=>{handlers[type]=cb}};
+ const context={URL,self,caches:cacheApi,addEventListener:(type,cb)=>{handlers[type]=cb},fetch:async req=>{network.push(req.url);return {source:'network'}}};
  vm.runInNewContext(source,context,{timeout:500});
- return {handlers,urls,deletes};
+ return {handlers,urls,deletes,stores,network,cachesOpened};
 }
 test('V42 service worker pre-caches only static, public assets',async()=>{
  const h=harness();let task;
@@ -31,9 +35,35 @@ test('V42 worker never handles private /api/cloud or cross-origin requests',()=>
  assert.equal(respondWith.length,0);
 });
 test('V42 worker handles navigation fallback only for shell and cleans stale SPARK cache',async()=>{
- const h=harness();let task;h.handlers.activate({waitUntil:prom=>task=prom});await task;
- assert.deepEqual(h.deletes,['spark-static-v41-old']);
+ const h=harness();let task;h.handlers.install({waitUntil:prom=>task=prom});await task;
+ const current=[...h.cachesOpened.keys()][0];
+ const stale=current.replace(/:[^:]+$/,':obsolete');
+ for(const key of [stale,'spark-static-v41-old','not-ours'])h.stores.set(key,{});
+ h.handlers.activate({waitUntil:prom=>task=prom});await task;
+ assert.deepEqual(h.deletes,[stale]);
  let responses=0;h.handlers.fetch({request:{url:'https://example.test/app/spark.html',method:'GET',mode:'navigate'},respondWith:()=>responses++});
  h.handlers.fetch({request:{url:'https://example.test/app/spark',method:'GET',mode:'navigate'},respondWith:()=>responses++});
  assert.equal(responses,2);
+});
+
+test('same-version installations keep independent, offline shells and never delete sibling, nested or legacy caches',async()=>{
+ const stores=new Map([['spark-static-v41-old',{}],['unrelated-cache',{}]]);
+ const scopes=['/app/','/app-preview/','/app/demo/','/'];
+ const apps=scopes.map(path=>harness('https://example.test'+path,stores));
+ for(const app of apps){
+   let task;app.handlers.install({waitUntil:value=>task=value});await task;
+ }
+ const keys=apps.map(app=>[...app.cachesOpened.keys()][0]);
+ assert.equal(new Set(keys).size,apps.length);
+ for(const app of apps){
+   let task;app.handlers.activate({waitUntil:value=>task=value});await task;
+   assert.deepEqual(app.deletes,[]);assert.ok(stores.has('spark-static-v41-old'));
+ }
+ for(let i=0;i<apps.length;i++){
+   for(const suffix of ['', 'index.html?from=shortcut','spark','spark.html']){
+     const scope='https://example.test'+scopes[i];let result;
+     apps[i].handlers.fetch({request:{url:scope+suffix,method:'GET',mode:'navigate'},respondWith:x=>result=x});
+     assert.equal((await result).path,scope);assert.equal(apps[i].network.length,0);
+   }
+ }
 });

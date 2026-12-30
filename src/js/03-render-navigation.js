@@ -32,6 +32,7 @@ function render() {
   if ($('#settingMotion')) $('#settingMotion').checked = state.motion;
   document.body.classList.toggle('motion-pass', state.motion);
   updateQuietLakeMotion();
+  syncBreathCues();
   document.body.classList.toggle('spark-gentle-mode', state.gentleMode === true);
   if ($('#settingGentleMode')) $('#settingGentleMode').checked = state.gentleMode === true;
   $('#dashQuote').style.visibility = state.quotes ? 'visible' : 'hidden';
