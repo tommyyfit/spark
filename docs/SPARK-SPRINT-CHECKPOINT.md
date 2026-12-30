@@ -2,9 +2,9 @@
 
 ## Current state
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
-- Stable production: 0.5.5, main `1fed3a7895a837170b1843407fb7f9da47a2a6e7`.
+- Stable production: 0.5.6, main `98c1634b2cffb563728384921f66bf189a1996ce`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
-- Cycle 1: RELEASE_PENDING, stable candidate verified and pushed to main; actual Pages deployment pending. Completed cycles: 0.
+- Cycle 1: COMPLETE. Completed cycles: 1.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
 - Confirmed baseline: 84/84 tests passed and actual 0.5.4→0.5.5 live upgrade preserved synthetic journal and theme; desktop/mobile interactivity and offline tested.
 - Next priority: inspect shared UI, accessibility/focus, navigation and everyday tooling for systemic polish, then implement and integrate independent nonconflicting fixes.
@@ -16,3 +16,6 @@
 - 12:37 CET: Five specialist patches integrated. Typography/theme contrast; navigation continuity; direct Today tools; atomic verified snapshot replacement; efficient/recoverable update checks. Integrated build and 87/87 Node tests passed. Candidate is not yet a production release; pending independent browser migration and regression QA.
 
 - 12:39 CET: independently passed browser 0.5.5→0.5.6 upgrade at /spark/ (2 tabs, Later/manual re-open, journal/theme preserved, offline reopen), cross-app regression desktop/390/320, navigation continuity, Today/Explore tools, atomic snapshot failure/cancellation, visual contrast and protected/plain backup round-trip. Integrated 87/87 Node; 21 changed source/test/docs files read back exactly on branch. Main 98c1634b2cffb563728384921f66bf189a1996ce pushed without force from verified baseline; Pages run 52742222713 currently in progress. Do not start cycle 2 until live deployment checked. Next priority Premium Design, focus on genuine incremental visual differentiation without breaking existing accessibility/data safety.
+
+- 12:40 CET: Pages run 52742222713 SUCCESS. Public HTTPS returned 200; index.html, app.v0.5.6.js, sw.js and manifest all byte-identical to independently tested build. Direct external Chromium smoke was blocked by ERR_EMPTY_RESPONSE in this runtime; real local Chromium tests against exact same bytes passed. Next cycle 13:09 CET.
+- User requested an individual visual PDF per actual cycle and a combined PDF at the deadline; verified Drive folder https://drive.google.com/drive/folders/1BThuu0_D4VitxK2OrAQZboPKO7dVwW_n. Use synthetic/test screenshots, actual commits and tests, clear before/after, no invented progress. Preserve original PDFs and merge at end.
