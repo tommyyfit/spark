@@ -10,6 +10,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
     const checkStatus = document.getElementById('sparkCheckUpdateStatus');
     let registration, prompted, dismissed, applying = false, didReload = false, reloadReady = false, timeout;
     const initialController = sw.controller;
+    const autoCheckInterval = 5 * 60 * 1000;
+    let inFlight, lastCheck = -Infinity;
+    const watched = new WeakSet();
     const readyText = 'A new version is ready. Save unfinished notes and finish your current practice before updating.';
     function show(force = false) {
       const waiting = registration?.waiting;
@@ -29,7 +32,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
       status.textContent = message;
     }
     function watch(worker) {
-      if (!worker) return;
+      if (!worker || watched.has(worker)) return;
+      watched.add(worker);
       const inspect = () => {
         if (worker.state === 'installed') {
           if (show()) feedback('An update is ready above.');
@@ -40,13 +44,28 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
       worker.addEventListener('statechange', inspect);
       inspect();
     }
-    async function checkForUpdate(manual = false) {
+    async function checkForUpdate(manual = false, reconnected = false) {
       if (!registration || applying) return;
+      if (reloadReady) {
+        if (manual) {
+          notice.hidden = false;
+          feedback('A newer version is active. Reload when you are ready.');
+        }
+        return;
+      }
       if (show(manual)) { if (manual) feedback('An update is ready above.'); return; }
       if (!navigator.onLine) { if (manual) feedback('You are offline. Try again when connected.'); return; }
+      // Returning to the tab should discover a waiting worker immediately (above),
+      // without sending a fresh network check every time focus changes.
+      const clock = Date.now();
+      if (!manual && (inFlight || (!reconnected && clock >= lastCheck && clock - lastCheck < autoCheckInterval))) return;
       if (manual) {check.disabled = true; feedback('Checking for updates…');}
       try {
-        await registration.update();
+        if (!inFlight) {
+          lastCheck = clock;
+          inFlight = registration.update().finally(() => { inFlight = undefined; });
+        }
+        await inFlight;
         if (show(manual)) { if (manual) feedback('An update is ready above.'); }
         else if (registration.installing) { if (manual) feedback('Preparing the update…'); watch(registration.installing); }
         else if (manual) feedback('No new update found.');
@@ -99,7 +118,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
         show();
         await checkForUpdate();
         document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
-        addEventListener('online', () => checkForUpdate());
+        addEventListener('online', () => checkForUpdate(false, true));
       } catch { /* Offline support is optional; the ordinary app still runs. */ }
     }, {once:true});
   })();

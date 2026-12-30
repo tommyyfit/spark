@@ -34,8 +34,9 @@ body.v25-premium-liquid #view-store .store-hero h3 {
   font:500 clamp(31px,4vw,51px)/1.07 Georgia,'Times New Roman',serif!important; letter-spacing:-.045em!important;
 }
 #view-progress :is(#sparkWeekDates,.week-reflection .journal-eyebrow) {
-  color:var(--p50-copper)!important; font-size:12px!important; font-weight:630; letter-spacing:.045em;
+  color:var(--space-accent)!important; font-size:12px!important; font-weight:630; letter-spacing:.045em;
 }
+#view-progress .progress-top-actions button > span {color:var(--space-accent);}
 #view-progress #sparkWeekSummary {
   margin:8px 0 25px; max-width:48ch; font-size:clamp(15px,1.5vw,17px)!important; line-height:1.6; color:var(--space-muted);
 }

@@ -179,12 +179,13 @@
     feedbackResponse.textContent = reflectionMessages[control.dataset.mindfulFeedback];
   }));
 
-  function openPractice(trigger, mode) {
+  function openPractice(trigger, mode, seconds = 60) {
     if (dialog.open) return;
     returnFocus = trigger;
     if (mode) {
       modes.querySelector(`input[value="${mode}"]`).checked = true;
-      duration.querySelector('input[value="60"]').checked = true;
+      const allowed = [60, 180, 300, 600, 900].includes(seconds) ? seconds : 60;
+      duration.querySelector(`input[value="${allowed}"]`).checked = true;
     }
     resetPractice();
     dialog.showModal();
@@ -192,10 +193,9 @@
     if (trigger.hasAttribute('data-start-now')) start.click();
   }
 
-  open.addEventListener('click', () => {
-    const trigger = document.activeElement;
-    openPractice(trigger instanceof HTMLElement && trigger !== document.body ? trigger : open);
-  });
+  open.addEventListener('click', () => openPractice(open));
+  const suggestion = document.getElementById('sparkPauseGo');
+  suggestion?.addEventListener('spark-mindful-request', event => openPractice(suggestion, 'senses', event.detail));
   document.querySelectorAll('[data-pause-practice]').forEach(trigger => {
     trigger.addEventListener('click', () => openPractice(trigger, trigger.dataset.pausePractice));
   });

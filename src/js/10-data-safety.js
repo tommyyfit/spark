@@ -566,18 +566,54 @@ function openRecoveryCenter() {
   if (dialog && !dialog.open) dialog.showModal();
 }
 
+// If either the new write or its readback fails, aborting this transaction
+// also rolls back the clear. Never trade a usable recovery history for none.
+async function replaceSnapshotHistory(record, baseline) {
+  const db = await openDataSafetyDb();
+  if (!validateSnapshot(record) || !restoreStillCurrent(baseline)) throw new Error('Current save cannot be verified.');
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(SNAPSHOT_STORE, 'readwrite');
+    const store = tx.objectStore(SNAPSHOT_STORE);
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error || new Error('Recovery history was not replaced.'));
+    const abort = () => { try { tx.abort(); } catch { /* Already aborted. */ } };
+    try {
+      // IndexedDB executes requests in creation order, within the same transaction.
+      store.clear();
+      const write = store.add(record);
+      write.onsuccess = () => {
+        try {
+          const read = store.get(write.result);
+          read.onsuccess = () => {
+            try {
+              if (!validateSnapshot(read.result) || read.result.checksum !== record.checksum ||
+                  !restoreStillCurrent(baseline)) abort();
+            } catch { abort(); }
+          };
+        } catch { abort(); }
+      };
+    } catch { abort(); }
+  });
+}
+
 async function clearLocalSnapshots() {
-  if (!confirm('Delete all automatic local snapshots? Your primary save and external backup files will not be deleted.')) return;
-  try {
-    await idbRequest('readwrite', store => store.clear());
-    backupMeta.lastSnapshotAt = null;
+  if (!confirm('Replace all automatic local snapshots with one fresh recovery point? Your primary save and external backup files will not be deleted.')) return;
+  const baseline = expectedPrimaryRaw;
+  const operation = snapshotQueue.then(async () => {
+    const record = captureSnapshotRecord('fresh recovery point');
+    await replaceSnapshotHistory(record, baseline);
+    backupMeta.lastSnapshotAt = record.createdAt;
     saveBackupMeta();
-    await createAutoSnapshot('fresh recovery point', true);
-    toast('Local snapshot history cleared and a fresh recovery point was created.');
-    updateBackupStatus();
+  });
+  // Keep the queue usable if this particular replacement cannot commit.
+  snapshotQueue = operation.catch(() => false);
+  try {
+    await operation;
+    toast('Local snapshot history cleared. A fresh recovery point was saved and verified.');
   } catch {
-    toast('Could not clear local snapshots.');
+    toast('Could not verify a fresh recovery point. Your snapshot history is unchanged.');
   }
+  updateBackupStatus();
 }
 
 function reminderCopy(level) {

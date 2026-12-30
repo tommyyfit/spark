@@ -12,23 +12,12 @@
   let selected = '';
   const durations = new Set([60, 180, 300, 600]);
   const needs = {
-    calm: { name: 'A moment of grounding', description: 'Notice a few sights or sounds. You can keep your eyes open and stop whenever you like.', action: 'Start a mindful pause', mode: 'senses' },
+    calm: { name: 'A moment of grounding', description: 'Notice a few sights or sounds. You can keep your eyes open and stop whenever you like.', action: 'Set up a mindful pause', mode: 'senses' },
     focus: { name: 'Start small', description: 'Choose just one thing to begin. A short start is useful even if you don\'t finish the task.', action: 'Open Focus', mode: 'focus' },
     unload: { name: 'Make room for one worry', description: 'Notice one looping thought and what, if anything, is in your control. Writing is optional.', action: 'Try worry parking', mode: 'worry' },
     energy: { name: 'One kind next step', description: 'Stand up or stretch if comfortable, have water if thirsty, or notice the light by a window.', action: 'Choose a little step', mode: 'step' },
     checkin: { name: 'A check-in without judgement', description: 'Your mood does not need to change. You can write a note or leave it blank.', action: 'Open optional check-in', mode: 'mood' }
   };
-  function selectTool(name) {
-    const trigger = document.querySelector(`[data-spark-tool="${name}"]`);
-    if (trigger) trigger.click();
-  }
-  function beginMindfulness(seconds) {
-    document.getElementById('mindfulOpen')?.click();
-    const duration = document.querySelector(`#mindfulDurations input[value="${seconds}"]`);
-    if (duration) { duration.checked = true; duration.dispatchEvent(new Event('change', { bubbles:true })); }
-    const mode = document.querySelector('#mindfulModes input[value="senses"]');
-    if (mode) { mode.checked = true; mode.dispatchEvent(new Event('change', { bubbles:true })); }
-  }
   function recommendation() {
     if (!selected) { result.hidden = true; return; }
     const item = needs[selected];
@@ -42,6 +31,11 @@
     if (selected === 'focus' && short) {
       next = { ...item, name:'A one-step start', action:'Choose the first step', mode:'step', description:'A short preparation step may fit better than a timed Focus block. Pick a manageable action.' };
       explanation += 'The Focus timer starts at 5 minutes, so a tiny next step is a closer fit.';
+    } else if (selected === 'focus') {
+      // The chooser is session-only: never change the user's saved timer preset.
+      // Both the 5- and 10-minute budgets fit the 5-minute Focus preset.
+      next = { ...item, description:'Choose one task. On the Focus screen, select 5 min to fit your time, then start when you’re ready.' };
+      explanation += 'Five minutes is the shortest Focus timer. Opening it does not change your saved duration or start the timer.';
     } else if (selected === 'calm') {
       explanation += 'An eyes-open senses practice can be used without forcing a breathing rhythm.';
     } else if (selected === 'energy') {
@@ -58,10 +52,10 @@
     reason.textContent = explanation + ' Your selection is not saved.';
     go.textContent = next.action;
     go.onclick = () => {
-      if (next.mode === 'senses') beginMindfulness(seconds);
+      if (next.mode === 'senses') go.dispatchEvent(new CustomEvent('spark-mindful-request', { detail: seconds }));
       else if (next.mode === 'focus') showView('focus');
       else if (next.mode === 'mood') openMoodDialog();
-      else selectTool(next.mode);
+      else go.dispatchEvent(new CustomEvent('spark-tool-request', { detail: next.mode }));
     };
     result.hidden = false;
   }

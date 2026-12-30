@@ -1,5 +1,13 @@
 # Release history
 
+## 0.5.6 — 2026-12-30
+
+- Unified tool labels, headings and theme accents across Today, Explore and Progress, including compact screens and forced colors.
+- Protect unfinished practices during browser navigation; preserve nested journal dialogs and restore keyboard focus.
+- Open Today tools directly and clarify the suggested focus duration without changing saved preferences.
+- Preserve recovery history if replacing a local snapshot fails; verify the replacement before success.
+- Reopen a deferred update from Settings and avoid redundant automatic network checks. Build consistently in UTF-8.
+
 ## 0.5.5 — 2026-12-30
 
 - Unified hover and keyboard-focus feedback for interactive cards and rows across Today, Explore, Progress and Settings; no layout shift, with reduced-motion and Motion Effects controls respected.

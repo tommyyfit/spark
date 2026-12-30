@@ -1,9 +1,16 @@
 // One safe light-dismiss policy for informational/read-only dialogs. Editable,
 // password, recovery and active-practice dialogs must opt out, not lose drafts.
-const sparkDismissEnabled = new WeakSet();
+const sparkDismissEnabled = new WeakMap();
+
+// Navigation may close the same read-only surface as a backdrop click. Help
+// and recovery must stay available until the user deliberately exits them.
+function sparkKeepDialogOnHistory(dialog) {
+  if (['supportDialog', 'backupReminderDialog', 'recoveryCenterDialog'].includes(dialog.id)) return true;
+  return !sparkDismissEnabled.get(dialog)?.();
+}
 function sparkEnableLightDismiss(dialog, eligible = () => true) {
   if (!dialog || sparkDismissEnabled.has(dialog)) return;
-  sparkDismissEnabled.add(dialog);
+  sparkDismissEnabled.set(dialog, eligible);
   let press = null, ready = false;
   const reset = () => { press = null; ready = false; };
   const outside = event => {
