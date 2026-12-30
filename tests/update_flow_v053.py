@@ -5,6 +5,7 @@ from threading import Thread
 import shutil
 import tempfile
 import subprocess
+import os
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,8 @@ def main():
         copy = folder / 'next'
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('.git', 'out', '__pycache__'))
         (copy / 'VERSION').write_text(NEXT + '\n')
+        changelog = copy / 'CHANGELOG.md'
+        changelog.write_text(changelog.read_text(encoding='utf-8').replace('# Release history\n',f'# Release history\n\n## {NEXT} — 2026-12-30\n\n- Synthetic upgrade test only.\n',1),encoding='utf-8')
         subprocess.run(['python3', 'build.py'], cwd=copy, check=True)
         selected = [str(ROOT / 'out')]
         class Handler(SimpleHTTPRequestHandler):
@@ -30,7 +33,7 @@ def main():
             Thread(target=server.serve_forever,daemon=True).start()
             url=f'http://127.0.0.1:{server.server_port}/'
             with sync_playwright() as pw:
-                browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+                browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
                 ctx=browser.new_context(viewport={'width':390,'height':820})
                 page=ctx.new_page()
                 page.goto(url)

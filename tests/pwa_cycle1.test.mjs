@@ -69,7 +69,7 @@ test('returning repeatedly to an open tab does not poll the network for each foc
 test('identical build artifacts under the default locale and an ASCII environment',()=>{
   const dest=mkdtempSync(join(tmpdir(),'spark-locale-build-'));
   try {
-    for(const entry of ['VERSION','build.py','manifest.webmanifest','404.html','_headers','_redirects','index.html','sw.js','src','assets']) {
+    for(const entry of ['VERSION','CHANGELOG.md','build.py','manifest.webmanifest','404.html','_headers','_redirects','index.html','sw.js','src','assets']) {
       cpSync(join(root,entry),join(dest,entry),{recursive:true});
     }
     const build=env=>{const r=spawnSync('python3',['build.py'],{cwd:dest,encoding:'utf8',env:{...process.env,...env}}); assert.equal(r.status,0,r.stderr);};
