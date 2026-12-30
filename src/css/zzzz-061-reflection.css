@@ -1,0 +1,6 @@
+/* A duration has two units; keep the exact saved time readable in small cells. */
+#view-progress #sparkWeekMetrics .week-duration {
+  font-size:clamp(18px,2.1vw,25px);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}

@@ -187,28 +187,59 @@ function v24CalendarScore(key) {
   const s = state.dailyStats?.[key] || {};
   return Math.max(0, Number(s.wins)||0) + Math.max(0, Number(s.focusSessions)||0) * 2 + Math.max(0, Number(s.moodCheckins)||0) + Math.floor(Math.max(0, Number(s.resetSeconds)||0)/30) + Math.floor(Math.max(0, Number(s.xp)||0)/40);
 }
+// A calendar is one keyboard stop, not thirty-one. The data model is unchanged.
+let v24CalendarMarkup = '';
+let v24CalendarTabKey = '';
 function v24RenderCalendar() {
   const grid = $('#v24StatsCalendar');
   if (!grid) return;
   const y = v24CalendarCursor.getFullYear(), m = v24CalendarCursor.getMonth();
-  const first = new Date(y,m,1), days = new Date(y,m+1,0).getDate();
-  const offset = (first.getDay()+6)%7;
-  $('#v24CalendarMonth') && ($('#v24CalendarMonth').textContent = new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(first));
-  const cells = [];
-  ['M','T','W','T','F','S','S'].forEach(d => cells.push(`<span class="v24-calendar-weekday">${d}</span>`));
-  for (let i=0;i<offset;i++) cells.push('<span class="v24-calendar-day empty" aria-hidden="true"></span>');
+  const first = new Date(y,m,1), days = new Date(y,m+1,0).getDate(), today = localDateKey();
+  const offset = (first.getDay()+6)%7, gentle = state.gentleMode === true;
+  const monthLabel = $('#v24CalendarMonth');
+  if (monthLabel) {
+    const text = new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(first);
+    if (monthLabel.textContent !== text) monthLabel.textContent = text;
+    monthLabel.setAttribute('aria-live','polite');
+  }
+  const shortWeekday = new Intl.DateTimeFormat(undefined,{weekday:'short'});
+  const longWeekday = new Intl.DateTimeFormat(undefined,{weekday:'long'});
+  const longDate = new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const headers = Array.from({length:7},(_,i) => {
+    const mondayBased = new Date(2024,0,1+i);
+    return `<span role="columnheader" class="v24-calendar-weekday" aria-label="${longWeekday.format(mondayBased)}">${shortWeekday.format(mondayBased)}</span>`;
+  }).join('');
+  const weekCells = Array.from({length:offset},()=>'<span class="v24-calendar-day empty" aria-hidden="true"></span>');
   for (let d=1;d<=days;d++) {
     const date = new Date(y,m,d), key = localDateKey(date), score = v24CalendarScore(key);
     const level = score <= 0 ? 0 : score <= 2 ? 1 : score <= 5 ? 2 : score <= 9 ? 3 : 4;
-    const xp = Math.max(0, Number(state.dailyStats?.[key]?.xp)||Number(state.dailyXp?.[key])||0);
-    const isToday = key === localDateKey();
-    const evidence=sparkDayDisplayStatus(state,key);
-    const gentle=state.gentleMode===true;
-    const displayLevel=gentle?(evidence.recorded?1:0):level;
-    const description=!evidence.recorded?(key>localDateKey()?'Future date':'No entry'):gentle?'Activity recorded':`activity level ${level}, ${xp} XP`;
-    cells.push(`<span class="v24-calendar-day level-${displayLevel} ${isToday?'today':''}" role="gridcell" aria-label="${date.toLocaleDateString()}: ${description}"><b>${d}</b><small>${!gentle && xp ? `${xp} XP` : ''}</small></span>`);
+    const xp = Math.max(0,Number(state.dailyStats?.[key]?.xp)||Number(state.dailyXp?.[key])||0);
+    const evidence = sparkDayDisplayStatus(state,key);
+    // Keep an actual local record readable even after a timezone or device-clock change.
+    const unavailable = key > today && !evidence.recorded, isToday = key === today;
+    const displayLevel = gentle ? Number(evidence.recorded) : level;
+    const description = unavailable ? 'Future date' : !evidence.recorded ? 'No entry' : gentle || !evidence.scored ? 'Activity recorded' : `Activity recorded, level ${level}, ${xp} XP`;
+    const cls = `v24-calendar-day level-${displayLevel}${isToday?' today':''}${unavailable?'':' v28-tappable'}`;
+    weekCells.push(`<span class="${cls}" role="gridcell" data-date="${key}" aria-colindex="${(offset+d-1)%7+1}"${isToday?' aria-current="date"':''} ${unavailable?'aria-disabled="true"':`data-v28-day="${d}" tabindex="-1" aria-haspopup="dialog"`} aria-label="${longDate.format(date)}: ${description}${unavailable?'':'. Open day history.'}"><b>${d}</b><small>${!gentle && xp ? `${xp} XP` : ''}</small></span>`);
   }
-  grid.innerHTML = cells.join('');
+  const rows = [`<div role="row" class="calendar-week-row">${headers}</div>`];
+  for (let n=0;n<weekCells.length;n+=7) rows.push(`<div role="row" class="calendar-week-row">${weekCells.slice(n,n+7).join('')}</div>`);
+  const markup = rows.join('');
+  // Whole-app renders previously detached focused dates even when the month had not changed.
+  if (markup !== v24CalendarMarkup) {
+    const wasFocused = grid.contains(document.activeElement);
+    const focusedKey = wasFocused ? document.activeElement.dataset.date : '';
+    grid.innerHTML = markup;
+    v24CalendarMarkup = markup;
+    const dates = Array.from(grid.querySelectorAll('[data-v28-day]'));
+    const target = dates.find(cell=>cell.dataset.date === (focusedKey || v24CalendarTabKey))
+      || dates.find(cell=>cell.dataset.date === today) || dates[0];
+    if (target) {
+      v24CalendarTabKey = target.dataset.date;
+      target.tabIndex = 0;
+      if (wasFocused) target.focus({preventScroll:true});
+    }
+  }
   const now = new Date();
   if ($('#v24CalendarNext')) $('#v24CalendarNext').disabled = y === now.getFullYear() && m === now.getMonth();
 }

@@ -571,13 +571,12 @@ function v22RenderIntelligence() {
   $('#adaptiveModeDetail') && ($('#adaptiveModeDetail').textContent = profile.reason);
   if (currentView !== 'insights') return;
   const pstats = v22ProfileStats();
-  $('#insightModeTitle') && ($('#insightModeTitle').textContent = profile.label);
-  $('#insightModeText') && ($('#insightModeText').textContent = profile.reason);
-  $('#adaptiveDecisionReason') && ($('#adaptiveDecisionReason').textContent = profile.reason);
+  $('#insightModeTitle') && ($('#insightModeTitle').textContent = profile.selected === 'off' ? 'Guided mode is off' : profile.label);
+  $('#insightModeText') && ($('#insightModeText').textContent = profile.selected === 'off' ? 'Your goals still guide suggestions. To use mode and energy, turn on guided recommendations in Settings.' : profile.reason);
   $('#adaptiveConfidence') && ($('#adaptiveConfidence').textContent = state.adaptiveEnabled === false ? 'Off' : profile.selected === 'auto' ? 'Automatic' : 'Manual');
   $('#adaptiveDifficultyBadge') && ($('#adaptiveDifficultyBadge').textContent = pstats.difficulty);
   $('#adaptiveProfileNote') && ($('#adaptiveProfileNote').textContent = pstats.total ? `Based on ${pstats.total} actions across the last 28 days. This is an activity summary, not a validated psychological score; missions do not move.` : 'Start using SPARK and your 28-day pattern will appear here.');
-  $('#engineHealthLabel') && ($('#engineHealthLabel').textContent = v22LastTransaction.ok ? 'Healthy' : 'Recovered');
+  $('#engineHealthLabel') && ($('#engineHealthLabel').textContent = v22LastTransaction.label === 'startup' ? 'No save attempted this session' : (v22LastTransaction.ok ? 'Last change saved' : 'Last change not saved'));
   $('#engineHealthDot')?.classList.toggle('warn', !v22LastTransaction.ok);
 
   $$('.adaptive-mode-select').forEach(select => { if (select.value !== state.adaptiveMode) select.value = state.adaptiveMode; select.disabled = state.adaptiveEnabled === false; });

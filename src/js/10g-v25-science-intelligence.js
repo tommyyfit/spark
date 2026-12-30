@@ -212,16 +212,19 @@ function v25RenderScienceLayer() {
   const strongest = [...entries].sort((a,b)=>b[1]-a[1])[0];
   const gap = [...entries].sort((a,b)=>a[1]-b[1])[0];
   if ($('#weeklyReviewInsight')) {
-    $('#weeklyReviewInsight').textContent = weekly.score
+    $('#weeklyReviewInsight').textContent = state.gentleMode
+      ? 'These are your recorded activities this week. Gentle mode keeps scores hidden.'
+      : weekly.score
       ? `Momentum Score is the equal-weight average of four goal-normalized areas. ${labels[strongest[0]]}: ${Math.round(strongest[1]*100)}% · biggest remaining gap: ${labels[gap[0]]} ${Math.round(gap[1]*100)}%. XP is not included.`
       : 'Momentum Score averages Quick Wins, Focus, Reset and Mood against your own weekly targets. XP and coins are excluded.';
   }
   const rated = v25RatedHistory();
   const recent = (state.activityHistory || []).filter(row => row.at >= Date.now()-V25_FEEDBACK_LOOKBACK_MS);
-  if ($('#adaptiveProfileNote')) $('#adaptiveProfileNote').textContent = `${recent.length} actions in the last 28 days · ${rated.length} rated. Rules drive suggestions; feedback can add only a small ±10-point adjustment after ${V25_FEEDBACK_MIN_RATINGS}+ ratings per action type.`;
+  if ($('#adaptiveProfileNote')) $('#adaptiveProfileNote').textContent = recent.length
+    ? `${recent.length} ${recent.length === 1 ? 'action' : 'actions'} in the last 28 days. Your ratings are optional.`
+    : 'No activity recorded in the last 28 days. Ratings are optional.';
   if ($('#adaptiveDifficultyBadge')) $('#adaptiveDifficultyBadge').textContent = rated.length ? `${rated.length} rated` : 'No ratings yet';
-  if ($('#adaptiveConfidence')) $('#adaptiveConfidence').textContent = state.adaptiveEnabled === false ? 'Off' : rated.length >= V25_FEEDBACK_MIN_RATINGS ? 'Rules + feedback' : 'Rule-based';
-  if ($('#insightModeText')) $('#insightModeText').textContent = `${v22ModeProfile().reason} Feedback never overrides your goals or manual mode; it only nudges ties and close calls after enough ratings.`;
+  if ($('#adaptiveConfidence')) $('#adaptiveConfidence').textContent = state.adaptiveEnabled === false ? 'Off' : 'Local rules';
   v25RenderFeedbackHistory();
 }
 
