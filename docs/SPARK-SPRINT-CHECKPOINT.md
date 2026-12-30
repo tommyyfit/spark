@@ -2,12 +2,12 @@
 
 ## Current state
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
-- Stable production: 0.5.10, main `93f5c8ba0dd5f5242645f1cea43399a58395993e`.
+- Stable production: 0.6.0, main `c08bc2632bfbbb7cc71f6381e366930c51ceb08c`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
-- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Cycle 3: COMPLETE. Cycle 4: COMPLETE. Completed cycles: 4.
+- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Cycle 3: COMPLETE. Cycle 4: COMPLETE. Cycle 5: COMPLETE. Completed cycles: 5.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
 - Confirmed baseline: 84/84 tests passed and actual 0.5.4→0.5.5 live upgrade preserved synthetic journal and theme; desktop/mobile interactivity and offline tested.
-- Next priority: Progress/Personalization, based on demonstrated friction; preserve intentional simplicity, offline and release safeguards. Avoid repeating verified work.
+- Next priority: Privacy, Settings and PWA refinements based on demonstrated friction; preserve offline, safeguards and existing data. Avoid repeating verified work.
 - Privacy: local data, offline functionality, existing backup safeguards and no tracking remain mandatory. No unverified release.
 
 ## Cycle log
@@ -49,3 +49,5 @@
 - 16:14 CET: Cycle 5 STARTED from verified main 0.5.10 `93f5c8ba0dd5f5242645f1cea43399a58395993e`; six native GPT-6.2 Astra Ultra agents on Progress layout, accessible calendar, weekly reflection, Personalisation controls, Guidance presentation and independent release QA. Isolated work copies; root integrates. Target 0.6.0 only if actual meaningful scope and all QA are verified. No production change yet.
 
 - 16:18 CET: Cycle 5 candidate 0.6.0 cb5c6a582f7702bb. Integrated 19 source/docs/test files. 89/89 unit tests, five targeted browser scripts and cross-app regression passed. Independent actual update, offline, two-tab gate, preserved journal/draft/theme/preferences and prior encrypted backup restore passed with Chromium 158. Candidate is not yet a production release.
+
+- 16:21 CET: Cycle 5 COMPLETE. Actual 0.6.0 main `c08bc2632bfbbb7cc71f6381e366930c51ceb08c`, tested build cb5c6a582f7702bb. Progress desktop full-mode calendar y799→168 (631px earlier), compact one-row mobile header, truthful empty panels; calendar 31 tab stops→1, real week rows, arrow/Home/End navigation, focus restore, accurate empty/future/aggregate-only labels; weekly reset 90s→1m 30s, retained dated aggregate check-ins without invented mood, date-scoped quiet week; Personalisation five labelled 48px controls, explicit On/Off and Gentle mode suppression without changing saved preferences; Guidance 5→2 mode rows, energy y674→461 at 320px, duplicate explanation removed, truthful local save status, recommendation logic unchanged. Six native GPT-6.2 Astra Ultra roles complete. Readback all 19 changed source/test/docs blobs matched local hashes on candidate `dc4e1f1c1f7778450c1ac6f35e40fb788dee0bd0`. 89/89 unit + five targeted browser and cross-app tests passed, independent actual 0.5.10→0.6.0 F5/Later, two-tab gate, preserved saved journal, same-tab draft, Ocean + three preferences, offline reload and old encrypted backup restore passed with zero JS/console/HTTP/off-origin errors; independent 320/1360 calendar/preferences test passed. Chrome 158, not Safari/physical device. Pages run 52779164255 SUCCESS; index, JS, CSS, SW, manifest HTTP 200 and bytes identical. Visual PDF 7 pages https://drive.google.com/file/d/1LGoRXXjgSgfqS0NvVdMgFvP3Hg-25PN5/view (666921 bytes SHA256 089e0da2af0bda2951d47daec1bee51dfd5c15a21f44374257683ad7fed47a1a verified Drive). Next 17:09 CET, Privacy/Settings/PWA, verify actual friction and avoid duplicate prior work. No forced numbering.
