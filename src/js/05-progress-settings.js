@@ -131,7 +131,7 @@ $$('.theme-swatch').forEach(btn => btn.addEventListener('click', () => {
   toast(`${btn.textContent.trim()} theme applied`);
 }));
 
-$('#aboutSpark')?.addEventListener('click', () => typeof openAboutSparkDialog === 'function' ? openAboutSparkDialog() : toast('SPARK V39 · Mindful Edition. ⚡'));
+$('#aboutSpark')?.addEventListener('click', () => typeof openAboutSparkDialog === 'function' ? openAboutSparkDialog() : toast('SPARK v__SPARK_VERSION__ · Your Space'));
 
 $('#resetAll').addEventListener('click', async () => {
   if (!confirm('Reset your journal, settings and all progress? A local recovery snapshot will remain. Drafts and downloaded files are separate.')) return;

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="application-version" content="__SPARK_VERSION__" />
   <meta name="theme-color" content="#0c1917" />
   <meta name="description" content="Take a one-minute pause, reconnect with your surroundings or write a private note in your browser. Free, with no sign-in." />
   <!-- operator-privacy -->
@@ -20,7 +21,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="assets/spark-app-icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" as="image" href="assets/quiet-lake.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="dist/styles.v48.css" />
+  <link rel="stylesheet" href="dist/styles.v__SPARK_VERSION__.css" />
 </head>
 <body class="spark-gentle-mode v13-clean-live v14-accessible v15-data-safety v16-smart-engine v17-quality-rework v18-full-canvas v19-intelligence-reliability v21-adaptive-modes v22-full-audit v23-final v23-stable-ui v24-apple-glass v25-premium-liquid v28-super v30-clean">
   <noscript>SPARK needs JavaScript. For immediate danger call your local emergency number (112 in the EU, 155 for medical emergencies in Czechia). Czech adult crisis support: 116 123.</noscript>
@@ -585,12 +586,12 @@
           </section>
           <button class="settings-action backup-now-action" id="backupNow"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-download"></use></svg></span><div><b>Back Up Now</b><small>Save a portable .sparkbackup recovery file</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action danger" id="resetAll"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-refresh"></use></svg></span><div><b>Reset Progress</b><small>Reset your journal, settings and activity. A recovery copy remains.</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
-          <button class="settings-action" id="aboutSpark"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>About SPARK</b><small>V48 · Version, privacy, data storage and app philosophy</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action" id="aboutSpark"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>About SPARK</b><small>v__SPARK_VERSION__ · Version, privacy, data storage and app philosophy</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <div class="about-spark"><span>“Customize your journey.”</span></div>
 
         </article>
       </section>
-      <footer class="spark-signature"><span>For everyday wellbeing · Not medical care</span><button type="button" data-spark-tool="sources">Privacy &amp; sources</button><button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button><span class="spark-signature-mark" aria-hidden="true">✦</span><span>Created by <strong>tommyy.fit</strong></span></footer>
+      <footer class="spark-signature"><span>For everyday wellbeing · Not medical care</span><button type="button" data-spark-tool="sources">Privacy &amp; sources</button><button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button><span class="spark-signature-mark" aria-hidden="true"><img src="assets/spark-mark-64.png" width="64" height="64" alt="" /></span><span>SPARK <span class="spark-version-label">v__SPARK_VERSION__</span> · Created by <strong>tommyy.fit</strong></span></footer>
     </main>
 
     <div class="v24-mobile-context" id="v24MobileContext" aria-live="polite">
@@ -766,8 +767,8 @@
   <dialog id="aboutDialog" class="modal-card info-dialog about-dialog" aria-labelledby="aboutDialogTitle">
     <button class="modal-close" data-close="aboutDialog" aria-label="Close About SPARK">×</button>
     <div class="info-dialog-head about-dialog-head">
-      <div class="about-mark" aria-hidden="true">⚡</div>
-      <span class="eyebrow">SPARK V48</span>
+      <div class="about-mark" aria-hidden="true"><img src="assets/spark-mark-64.png" width="64" height="64" alt="" /></div>
+      <span class="eyebrow">SPARK v__SPARK_VERSION__</span>
       <h2 id="aboutDialogTitle">A moment for yourself.</h2>
       <p>SPARK brings mindfulness, small meaningful actions, focused work, recovery and personal progress into one calm workspace.</p>
     </div>
@@ -777,7 +778,7 @@
       <article><span>💾</span><div><b>Local-first data</b><small>Primary progress is stored in your browser, with recovery snapshots and portable backups.</small></div></article>
       <article><span>🎨</span><div><b>Personalizable</b><small>Built-in and earned themes, scenery, badges and profile frames.</small></div></article>
     </div>
-    <div class="about-version-row"><span>Version</span><b>V48 · Your Space</b></div>
+    <div class="about-version-row"><span>Version</span><b>v__SPARK_VERSION__ · Your Space</b></div>
     <p class="spark-tool-note"><strong>Your privacy</strong> · Your notes stay in this browser unless you export them.</p>
     <div class="info-dialog-foot about-dialog-actions">
       <button class="secondary" id="aboutOpenRecovery">Data &amp; Backup</button>
@@ -805,7 +806,7 @@
   <dialog id="v24OnboardingDialog" class="modal-card v24-onboarding-dialog" aria-labelledby="v24OnboardingTitle">
     <div class="v24-onboarding-progress"><i id="v24OnboardingProgress"></i></div>
     <div id="v24OnboardingSlides">
-      <section class="v24-onboarding-slide active" data-step="0"><span class="v24-onboarding-icon">✦</span><small>WELCOME TO SPARK V48</small><h2 id="v24OnboardingTitle">Your next move should feel obvious.</h2><p>SPARK V48 helps you start with one useful action, protects your local data, and keeps deeper tools optional.</p></section>
+      <section class="v24-onboarding-slide active" data-step="0"><span class="v24-onboarding-icon spark-ember-mark"><img src="assets/spark-mark-64.png" width="64" height="64" alt="" /></span><small>WELCOME TO SPARK v__SPARK_VERSION__</small><h2 id="v24OnboardingTitle">Your next move should feel obvious.</h2><p>SPARK v__SPARK_VERSION__ helps you start with one useful action, protects your local data, and keeps deeper tools optional.</p></section>
       <section class="v24-onboarding-slide" data-step="1"><span class="v24-onboarding-icon">🎨</span><small>YOUR ATMOSPHERE</small><h2>Pick a starting world.</h2><p>You can change this anytime. Themes now shape the full canvas, glass, accents and atmosphere.</p><div class="v24-onboarding-themes"><button data-v24-onboard-theme="aurora">Aurora</button><button data-v24-onboard-theme="sunset">Sunset</button><button data-v24-onboard-theme="forest">Forest</button><button data-v24-onboard-theme="ocean">Ocean</button></div></section>
       <section class="v24-onboarding-slide" data-step="2"><span class="v24-onboarding-icon">⚡</span><small>YOUR ENERGY</small><h2>Tell SPARK how today feels.</h2><p>This changes recommendations, never your missions.</p><div class="v24-onboarding-energy"><button data-v24-onboard-energy="low">Low</button><button data-v24-onboard-energy="normal">Normal</button><button data-v24-onboard-energy="high">High</button></div></section>
       <section class="v24-onboarding-slide" data-step="3"><span class="v24-onboarding-icon">✓</span><small>READY</small><h2>Start with one clean move.</h2><p>Your Daily Plan, Command Palette and customizable Dashboard are ready.</p></section>
@@ -887,6 +888,6 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="dist/app.v48.js"></script>
+  <script src="dist/app.v__SPARK_VERSION__.js"></script>
 </body>
 </html>

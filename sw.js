@@ -1,9 +1,9 @@
 // One complete shell per release. A new worker waits until old tabs have closed.
 const CACHE_PREFIX = 'spark-static-';
-const CACHE = CACHE_PREFIX + 'v48-__REVISION__';
+const CACHE = CACHE_PREFIX + 'v__SPARK_VERSION__-__REVISION__';
 const ROOT = new URL(self.registration.scope);
 const FILES = [
-  './', 'manifest.webmanifest', 'dist/app.v48.js', 'dist/styles.v48.css',
+  './', 'manifest.webmanifest', 'dist/app.v__SPARK_VERSION__.js', 'dist/styles.v__SPARK_VERSION__.css',
   'assets/sunset-mountains-live.webp', 'assets/calm-forest-live.webp',
   'assets/focus-lake-live.webp', 'assets/spark-favicon-64.png',
   'assets/spark-mark-64.png', 'assets/spark-app-icon-192.png',

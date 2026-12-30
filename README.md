@@ -1,5 +1,7 @@
 # SPARK
 
+**Version 0.4.8** · [Release history](CHANGELOG.md).
+
 ![SPARK — Take a moment for yourself](assets/share.jpg)
 
 Take a one-minute pause, settle into a focus session or write a private note. SPARK runs in your browser without an account. After the first successful load, you can reopen it offline if your browser retains the site data.
@@ -30,7 +32,7 @@ Edit the sources in `src/js` and `src/css`. The build joins files in filename or
 Use Node.js 22.13+ and Python Playwright with Chromium installed. Run after building.
 
 ```sh
-node --check out/dist/app.v48.js
+node --check "out/dist/app.v$(cat VERSION).js"
 node --check out/sw.js
 node --test tests/*.test.mjs
 python3 tests/browser.py

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+const version=fs.readFileSync(new URL('../VERSION',import.meta.url),'utf8').trim();
+const source=fs.readFileSync(new URL('../out/sw.js',import.meta.url),'utf8');
 function harness(){
  const handlers={};const cachesOpened=new Map();const urls=[];const deletes=[];
  const cache={addAll: async paths=>urls.push(...paths), match:async()=>undefined};
@@ -19,7 +20,7 @@ test('V42 service worker pre-caches only static, public assets',async()=>{
  const h=harness();let task;
  h.handlers.install({waitUntil:prom=>task=prom});await task;
  assert.ok(h.urls.some(x=>x.endsWith('/app/')));
- assert.ok(h.urls.some(x=>x.endsWith('/app/dist/app.v48.js')));
+ assert.ok(h.urls.some(x=>x.endsWith(`/app/dist/app.v${version}.js`)));
  assert.ok(h.urls.every(x=>!x.includes('/api/') && !x.includes('backup') && !x.includes('signin')));
 });
 test('V42 worker never handles private /api/cloud or cross-origin requests',()=>{

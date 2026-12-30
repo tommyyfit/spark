@@ -10,6 +10,9 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
+VERSION = (ROOT / "VERSION").read_text().strip()
+if not re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", VERSION):
+    raise ValueError("VERSION must be a semantic version")
 
 
 def bundle(ext):
@@ -26,10 +29,10 @@ def build(stage):
         if path.suffix in {".webp", ".png", ".gif", ".jpg"} and not path.is_symlink():
             shutil.copyfile(path, stage / "assets" / path.name)
     css = re.sub(r"""url\(\s*(["']?)assets/""", r"url(\1../assets/", bundle("css"))
-    (stage / "dist/styles.v48.css").write_text(css)
-    (stage / "dist/app.v48.js").write_text(bundle("js"))
+    (stage / f"dist/styles.v{VERSION}.css").write_text(css)
+    (stage / f"dist/app.v{VERSION}.js").write_text(bundle("js").replace("__SPARK_VERSION__", VERSION))
 
-    html = (ROOT / "index.html").read_text()
+    html = (ROOT / "index.html").read_text().replace("__SPARK_VERSION__", VERSION)
     origin = (os.getenv("SITE_URL") or os.getenv("CF_PAGES_URL") or "").rstrip("/")
     if origin:
         if not re.fullmatch(r"https://[a-zA-Z0-9.-]+", origin) or not urlsplit(origin).hostname:
@@ -43,14 +46,14 @@ def build(stage):
             raise ValueError("PRIVACY_URL must be a public HTTPS address")
         html = html.replace("<!-- operator-privacy -->", f'<meta name="operator-privacy" content="{escape(notice)}">')
     (stage / "index.html").write_text(html)
-    worker = (ROOT / "sw.js").read_text()
+    worker = (ROOT / "sw.js").read_text().replace("__SPARK_VERSION__", VERSION)
     revision = sha256(worker.encode())
     for path in sorted(stage.rglob("*")):
         if path.is_file():
             revision.update(path.relative_to(stage).as_posix().encode())
             revision.update(path.read_bytes())
     (stage / "sw.js").write_text(worker.replace("__REVISION__", revision.hexdigest()[:16]))
-    print("SPARK V48 ·", revision.hexdigest()[:16], "→", OUT)
+    print(f"SPARK v{VERSION} ·", revision.hexdigest()[:16], "→", OUT)
 
 
 if __name__ == "__main__":

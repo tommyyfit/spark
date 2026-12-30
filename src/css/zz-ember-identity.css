@@ -1,0 +1,61 @@
+/* SPARK Ember: identity-only layer. Environment palettes and reduced-motion behavior remain intact. */
+body.v25-premium-liquid.v30-clean #topbar .brand {
+  gap:7px!important; font-size:clamp(17px,2.1vw,21px)!important;
+  font-weight:750!important; letter-spacing:.075em!important; color:var(--space-text)!important;
+  min-height:44px; padding:0 3px!important;
+}
+body.v25-premium-liquid.v30-clean #topbar .brand-mark {
+  width:38px!important; height:38px!important; flex:0 0 38px!important;
+  object-fit:contain; filter:none!important; border:0!important;
+  background:transparent!important; box-shadow:none!important;
+}
+body.v25-premium-liquid .about-mark,
+body.v25-premium-liquid .spark-ember-mark {
+  background:var(--space-bg)!important; border:1px solid var(--space-line)!important;
+  border-radius:20px!important; box-shadow:none!important;
+  display:grid!important; place-items:center;
+}
+body.v25-premium-liquid .about-mark img,
+body.v25-premium-liquid .spark-ember-mark img {
+  width:48px; height:48px; object-fit:contain;
+}
+body.v25-premium-liquid .about-dialog-head .eyebrow {
+  color:var(--space-accent)!important; letter-spacing:.13em;
+}
+body.v25-premium-liquid .about-dialog-head h2 {
+  font-size:clamp(27px,4vw,36px)!important; letter-spacing:-.03em; line-height:1.16;
+}
+body.v25-premium-liquid .spark-signature-mark {
+  border:none!important; background:transparent!important; width:27px; height:27px;
+}
+body.v25-premium-liquid .spark-signature-mark img {
+  width:25px; height:25px; object-fit:contain;
+}
+.spark-version-label { font-variant-numeric:tabular-nums; white-space:nowrap; }
+body.v25-premium-liquid.v30-clean .daily-tools button {
+  border-radius:20px; box-shadow:0 3px 12px #00000012;
+}
+body.v25-premium-liquid.v30-clean .daily-tools b { letter-spacing:-.025em; }
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-hero {
+  border:1px solid var(--space-line); border-radius:24px;
+}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-intro h3 { letter-spacing:-.045em; }
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button {
+  border-radius:18px; border:1px solid var(--space-line);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  body.v25-premium-liquid.v30-clean .daily-tools button,
+  body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button {
+    transition:border-color .18s ease,background-color .18s ease,transform .18s ease;
+  }
+  body.v25-premium-liquid.v30-clean .daily-tools button:hover,
+  body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button:hover {
+    transform:translateY(-2px); border-color:var(--space-accent);
+  }
+}
+@media (max-width:620px) {
+  body.v25-premium-liquid.v30-clean #topbar .brand { gap:3px!important; }
+  body.v25-premium-liquid.v30-clean #topbar .brand-mark { width:32px!important; height:32px!important; flex-basis:32px!important; }
+  body.v25-premium-liquid.v30-clean .daily-tools button { border-radius:14px; }
+  body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-hero { border-radius:20px; }
+}
