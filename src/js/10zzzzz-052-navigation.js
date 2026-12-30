@@ -30,20 +30,30 @@ showView = function(name) {
   if (sparkNavigationReady && !sparkReadingRoute && currentView === name && previous !== name) sparkWriteRoute(name);
   return result;
 };
+let sparkRouteDeferred = false;
 function sparkSyncNavigation() {
   if (window.location.hash === '#appMain') return;
   const target = sparkViewForRoute(window.location.hash);
   if (target !== currentView) {
-    document.querySelectorAll('dialog[open]:not(#supportDialog):not(#recoveryCenterDialog):not(#backupReminderDialog)').forEach(dialog => dialog.close());
+    const dialogs = Array.from(document.querySelectorAll('dialog[open]'));
+    // Never discard an in-memory exercise or close the journal underneath Help.
+    // Back/Forward may change again while a modal is open: read the live route
+    // when it is safe, instead of queuing stale destinations or re-pushing state.
+    if (dialogs.some(sparkKeepDialogOnHistory)) { sparkRouteDeferred = true; return; }
+    const restoreFocus = sparkRouteDeferred || dialogs.length > 0;
+    for (const dialog of dialogs) dialog.close();
     sparkReadingRoute = true;
     try { showView(target); } finally { sparkReadingRoute = false; }
+    if (restoreFocus && !lastInputWasKeyboard) sparkFocusDestination(target);
   }
+  sparkRouteDeferred = false;
   sparkWriteRoute(target, true);
 }
 function sparkBootNavigation() {
   showView(sparkViewForRoute(window.location.hash));
   sparkWriteRoute(currentView, true);
   sparkNavigationReady = true;
+  document.addEventListener('close', () => { if (sparkRouteDeferred) sparkSyncNavigation(); }, true);
   window.addEventListener('popstate', sparkSyncNavigation);
   window.addEventListener('hashchange', sparkSyncNavigation);
   document.querySelector('.skip-link')?.addEventListener('click', event => {

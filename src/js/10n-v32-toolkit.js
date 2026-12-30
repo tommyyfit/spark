@@ -153,11 +153,16 @@
   }
   // The shared tool dialog may light-dismiss only in read-only Sources mode.
   sparkEnableLightDismiss(dialog, () => active === 'sources');
-  document.querySelectorAll('[data-spark-tool]').forEach(trigger=>trigger.addEventListener('click',()=>{
-    opener=trigger; active=trigger.dataset.sparkTool; step=0; notes=[]; content.replaceChildren();
-    if(exercises[active]) render(); else showSources();
+  function openTool(trigger, key) {
+    if (dialog.open || !(key === 'sources' || Object.hasOwn(exercises, key))) return;
+    opener=trigger; active=key; step=0; notes=[]; content.replaceChildren();
+    if (active === 'sources') showSources(); else render();
     dialog.showModal(); dialog.scrollTop=0; focusHeading();
-  }));
+  }
+  document.querySelectorAll('[data-spark-tool]').forEach(trigger =>
+    trigger.addEventListener('click', () => openTool(trigger, trigger.dataset.sparkTool)));
+  const suggestion = document.getElementById('sparkPauseGo');
+  suggestion?.addEventListener('spark-tool-request', event => openTool(suggestion, event.detail));
   document.getElementById('sparkToolClose')?.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{ if (dialog.open) return; notes=[]; content.replaceChildren(); opener?.focus({preventScroll:true}); opener=null; });
 })();

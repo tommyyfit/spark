@@ -1,8 +1,9 @@
 // V14 accessibility + adaptive performance layer.
 const VIEW_LABELS = {
   home: 'Home',
-  dashboard: 'Today dashboard',
-  explore: 'Explore wellbeing tools',
+  dashboard: 'Today',
+  explore: 'Explore',
+  insights: 'Suggestions',
   focus: 'Focus Sprint',
   reset: 'Breathing Reset',
   progress: 'Progress',
@@ -15,6 +16,17 @@ const VIEW_LABELS = {
 let lastInputWasKeyboard = false;
 document.addEventListener('keydown', () => { lastInputWasKeyboard = true; }, { capture: true });
 document.addEventListener('pointerdown', () => { lastInputWasKeyboard = false; }, { capture: true, passive: true });
+
+function sparkFocusDestination(name) {
+  const view = document.getElementById('view-' + name);
+  if (!view) return;
+  const destination = view.querySelector('h1,h2,.page-label') || view;
+  if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+  requestAnimationFrame(() => {
+    // A navigator may deliberately open another dialog in this same frame.
+    if (currentView === name && !document.querySelector('dialog[open]')) destination.focus({preventScroll: true});
+  });
+}
 
 function updateViewAccessibility(name) {
   const target = $(`#view-${name}`);
@@ -34,19 +46,15 @@ function updateViewAccessibility(name) {
     else btn.removeAttribute('aria-current');
   });
 
-  const announcer = $('#viewAnnouncer');
-  if (announcer) announcer.textContent = `${VIEW_LABELS[name] || name} opened`;
-
-  if (lastInputWasKeyboard) {
-    const heading = target.querySelector('h1,h2,.page-label');
-    if (heading) {
-      if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-      requestAnimationFrame(() => { if (currentView === name) heading.focus({ preventScroll: true }); });
-    } else {
-      target.setAttribute('tabindex', '-1');
-      requestAnimationFrame(() => { if (currentView === name) target.focus({ preventScroll: true }); });
-    }
+  const label = VIEW_LABELS[name];
+  if (label) {
+    // Fixed public labels only; never put journal text or a user's choices in history.
+    document.title = label + ' | SPARK';
+    const announcer = $('#viewAnnouncer');
+    if (announcer) announcer.textContent = label + ' opened';
   }
+
+  if (lastInputWasKeyboard) sparkFocusDestination(name);
 }
 
 function moveTabFocus(buttons, current, direction) {

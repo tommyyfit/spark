@@ -12,9 +12,10 @@ function mount(hash = '', gentleMode = true) {
   }]));
   const app = {
     currentView:'home', state:{gentleMode},
+    sparkKeepDialogOnHistory:()=>false, sparkFocusDestination:()=>{}, lastInputWasKeyboard:false,
     showView(name) { if (['dashboard','explore','progress','focus','reset','insights','settings','home','achievements','rewards','store'].includes(name)) {app.currentView = name; views.push(name);}},
     window:{location,history,addEventListener:(key,handler)=>listeners.set(key,handler)},
-    document:{querySelectorAll:s=>s.startsWith('dialog[open]') ? [{close(){dismissed++;}}] : [],querySelector:s=>s==='.skip-link' ? {addEventListener:(_,handler)=>{skipHandler=handler;}}:null,getElementById:id=>id==='appMain' ? {focus(){focused=true;}}:null}
+    document:{addEventListener:()=>{},querySelectorAll:s=>s.startsWith('dialog[open]') ? [{close(){dismissed++;}}] : [],querySelector:s=>s==='.skip-link' ? {addEventListener:(_,handler)=>{skipHandler=handler;}}:null,getElementById:id=>id==='appMain' ? {focus(){focused=true;}}:null}
   };
   vm.runInNewContext(source, app);
   function go(hash) { location.hash = hash; listeners.get('popstate')(); listeners.get('hashchange')(); }
