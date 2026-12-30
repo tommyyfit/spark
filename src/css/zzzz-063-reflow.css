@@ -1,0 +1,45 @@
+/* Match the space available to enlarged text, not the device model.
+   Standard phone and desktop layouts keep their original tracks. */
+#view-explore .spark-toolkit { container: practice-panel / inline-size; }
+#view-settings .settings-group { container: preferences-group / inline-size; }
+
+/* The glyph plus the enlarged label must fit vertically, even on a wide row. */
+body.v25-premium-liquid.v30-clean #view-settings .theme-row {
+  --rail-cell: max(63px, calc(44px + 1rem));
+}
+@media(min-width:1200px) {
+  body.v25-premium-liquid.v30-clean #view-settings .theme-row {
+    --rail-cell: max(66px, calc(44px + 1rem));
+  }
+}
+
+@container practice-panel (max-width: 11rem) {
+  /* Do not trap a large title between two decorative icons. */
+  body.v25-premium-liquid.v30-clean #view-explore #mindfulOpen {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "symbol chevron" "words words";
+  }
+  #view-explore #mindfulOpen > span:first-child { grid-area: symbol; width: 38px; }
+  #view-explore #mindfulOpen > span:nth-child(2) {
+    grid-area: words; min-width: 0;
+    grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere;
+  }
+  #view-explore #mindfulOpen > span:last-child { grid-area: chevron; }
+}
+
+@container preferences-group (max-width: 11rem) {
+  /* Let long titles use the available line before wrapping. */
+  body.v25-premium-liquid.v30-clean #view-settings .settings-group > h3 {
+    flex-direction: column; align-items: flex-start; gap: 4px;
+    overflow-wrap: anywhere;
+    margin-inline-end: -8px!important;
+  }
+  /* Reposition the same single animated track when the labels need two columns. */
+  body.v25-premium-liquid.v30-clean #view-settings .theme-row {
+    --rail-columns: 2; --rail-cell: max(66px, calc(48px + 1rem));
+  }
+  body.v25-premium-liquid.v30-clean #view-settings .theme-row:has([data-theme=forest][aria-pressed=true]) { --rail-column: 0; --rail-row: 1; }
+  body.v25-premium-liquid.v30-clean #view-settings .theme-row:has([data-theme=ocean][aria-pressed=true]) { --rail-column: 1; --rail-row: 1; }
+  body.v25-premium-liquid.v30-clean #view-settings .theme-row:has([data-theme=iris][aria-pressed=true]) { --rail-column: 0; --rail-row: 2; }
+  body.v25-premium-liquid.v30-clean #view-settings .theme-row:has([data-theme=graphite][aria-pressed=true]) { --rail-column: 1; --rail-row: 2; }
+}

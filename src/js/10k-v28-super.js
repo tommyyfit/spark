@@ -292,9 +292,9 @@ const v28BaseRender = render;
 render = function() {
   v28BaseRender();
   v28InjectExportPanel();
-  v24RenderCalendar();
+  // Progress owns calendar rendering on entry and while visible. Its renderer
+  // already invokes the interactive wrapper above, exactly once.
 };
 
 v28FixLabels();
 v28InjectExportPanel();
-v24RenderCalendar();

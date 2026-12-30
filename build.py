@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 from html import escape
 from datetime import date
 import os
+import json
+from base64 import b64encode
 import re
 import shutil
 
@@ -92,6 +94,16 @@ def build(stage):
         html = html.replace("<!-- operator-privacy -->", f'<meta name="operator-privacy" content="{escape(notice)}">')
     write_public_text(stage / "index.html", html)
     worker = (ROOT / "sw.js").read_text(encoding='utf-8').replace("__SPARK_VERSION__", VERSION)
+    # Only public images enter this table. The worker's explicit allowlist
+    # determines which ones can be reused; no HTML/JS/manifest or user data.
+    image_hashes = {
+        'assets/' + p.name: 'sha256-' + b64encode(sha256(p.read_bytes()).digest()).decode('ascii')
+        for p in sorted((stage / 'assets').iterdir()) if p.is_file()
+    }
+    marker = '/* spark:release-image-hashes */ {}'
+    if worker.count(marker) != 1:
+        raise ValueError('Expected one release image integrity marker')
+    worker = worker.replace(marker, json.dumps(image_hashes, separators=(',', ':')))
     revision = sha256(worker.encode())
     for path in sorted(stage.rglob("*")):
         if path.is_file():
