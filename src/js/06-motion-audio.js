@@ -2,26 +2,51 @@ const pointerReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let pointerMotionFrame = 0;
 let pointerTargetX = 0;
 let pointerTargetY = 0;
+let pointerScene = null;
+const pointerSceneSelector = '#view-home.active .hero-scene,#view-focus.active .scene-card,#view-reset.active .scene-card';
 function resetPointerMotion() {
-  document.documentElement.style.setProperty('--mx', '0px');
-  document.documentElement.style.setProperty('--my', '0px');
+  if (pointerMotionFrame) cancelAnimationFrame(pointerMotionFrame);
+  pointerMotionFrame = 0;
+  if (!pointerScene) return;
+  pointerScene.style.removeProperty('--mx');
+  pointerScene.style.removeProperty('--my');
+  pointerScene = null;
 }
 function updatePointerMotion() {
   pointerMotionFrame = 0;
-  if (!state.motion || document.hidden || innerWidth <= 820 || pointerReducedMotion.matches) return resetPointerMotion();
-  document.documentElement.style.setProperty('--mx', `${pointerTargetX.toFixed(2)}px`);
-  document.documentElement.style.setProperty('--my', `${pointerTargetY.toFixed(2)}px`);
+  if (!pointerScene?.matches(pointerSceneSelector) || !state.motion || document.hidden || innerWidth <= 820 || pointerReducedMotion.matches) return resetPointerMotion();
+  // Only the visible scene uses these variables. Do not invalidate the entire document.
+  const x = `${pointerTargetX.toFixed(2)}px`;
+  const y = `${pointerTargetY.toFixed(2)}px`;
+  if (pointerScene.style.getPropertyValue('--mx') !== x) pointerScene.style.setProperty('--mx', x);
+  if (pointerScene.style.getPropertyValue('--my') !== y) pointerScene.style.setProperty('--my', y);
 }
 document.addEventListener('pointermove', e => {
-  if (!state.motion || document.hidden || pointerReducedMotion.matches || e.pointerType !== 'mouse' || innerWidth <= 820) return;
+  if (!state.motion || document.hidden || pointerReducedMotion.matches || e.pointerType !== 'mouse' || innerWidth <= 820) return resetPointerMotion();
+  const scene = e.target.closest?.(pointerSceneSelector);
+  if (scene !== pointerScene) {
+    resetPointerMotion();
+    pointerScene = scene;
+  }
+  if (!pointerScene) return;
   pointerTargetX = ((e.clientX / innerWidth) - .5) * 8;
   pointerTargetY = ((e.clientY / innerHeight) - .5) * 5;
   if (!pointerMotionFrame) pointerMotionFrame = requestAnimationFrame(updatePointerMotion);
 }, { passive: true });
-pointerReducedMotion.addEventListener?.('change', event => { if (event.matches) { if (pointerMotionFrame) cancelAnimationFrame(pointerMotionFrame); pointerMotionFrame = 0; resetPointerMotion(); } });
+pointerReducedMotion.addEventListener?.('change', event => { if (event.matches) resetPointerMotion(); });
 document.addEventListener('pointerleave', resetPointerMotion);
+document.addEventListener('visibilitychange', () => { if (document.hidden) resetPointerMotion(); });
 window.addEventListener('blur', resetPointerMotion);
-window.addEventListener('resize', () => { if (innerWidth <= 820) resetPointerMotion(); });
+window.addEventListener('resize', resetPointerMotion);
+
+// The scene can be hidden through keyboard/history navigation without a pointer event.
+if ('MutationObserver' in window) {
+  const pointerSceneObserver = new MutationObserver(() => {
+    if (pointerScene && !pointerScene.matches(pointerSceneSelector)) resetPointerMotion();
+  });
+  document.querySelectorAll('#view-home,#view-focus,#view-reset').forEach(view =>
+    pointerSceneObserver.observe(view, {attributes:true, attributeFilter:['class']}));
+}
 
 let rewardOverlayQueue = [];
 let rewardOverlayBusy = false;

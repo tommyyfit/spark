@@ -1,45 +1,75 @@
 /* A publication colophon, not another navigation bar. All color follows Appearance. */
 body.v25-premium-liquid.v30-clean .spark-signature.creator-colophon {
+  --colophon-seal-size:clamp(34px,3.8vw,46px);
+  --colophon-brand-gap:clamp(12px,1.35vw,18px);
   position:relative; isolation:isolate; display:grid!important;
-  grid-template-columns:minmax(0,1.1fr) max-content max-content;
-  gap:clamp(16px,3vw,48px)!important;
-  padding-block:clamp(22px,3.8vw,42px)!important;
+  grid-template-columns:minmax(0,1fr) max-content max-content;
+  gap:clamp(14px,2.4vw,36px)!important;
+  padding-block:clamp(16px,2.2vw,30px)!important;
   background:var(--space-bg)!important;
   border-top:1px solid var(--space-line);
 }
-.creator-colophon .spark-footer-brand {gap:clamp(13px,1.8vw,21px)}
-.creator-colophon .creator-colophon-seal {flex:none;width:clamp(36px,4vw,48px);height:auto;color:var(--space-accent)}
-.creator-colophon .spark-footer-name {font-size:11px;letter-spacing:.13em;gap:8px}
-.creator-colophon .spark-version-label {border:0;padding:0;line-height:1;letter-spacing:.02em}
-.creator-colophon .spark-footer-purpose {text-align:start;margin-top:5px}
-.creator-colophon .spark-footer-purpose b {font-weight:500;line-height:1.13;font-size:clamp(19px,2.1vw,28px)}
-.creator-colophon .spark-footer-purpose span {margin-top:5px;line-height:1.4;font-size:12px}
+body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-brand {
+  gap:var(--colophon-brand-gap);
+}
+.creator-colophon .creator-colophon-seal {
+  flex:none;width:var(--colophon-seal-size);height:auto;color:var(--space-accent);
+}
+.creator-colophon .spark-footer-identity {min-width:0;}
+body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-name {
+  font-size:11px;letter-spacing:.13em;gap:12px;
+}
+.creator-colophon .spark-footer-purpose {text-align:start;margin:0;}
+.creator-colophon .spark-footer-purpose b {font-weight:500;line-height:1.16;font-size:clamp(19px,2vw,26px)}
+.creator-colophon .spark-footer-purpose span {margin-top:5px;line-height:1.4;font-size:12px;letter-spacing:normal}
 body.v25-premium-liquid.v30-clean #sparkCreatorOpen {
-  display:inline-flex;align-items:center;justify-self:start;justify-content:space-between;gap:10px;
-  min-height:44px;margin:0;padding:5px 9px;border:0;border-radius:8px;background:transparent;
-  box-shadow:none;text-transform:none;text-align:start;letter-spacing:normal;color:var(--space-muted);
-  font:500 13px/1.45 var(--spark050-sans,system-ui,sans-serif);cursor:pointer;
+  display:inline-flex;align-items:center;justify-self:start;justify-content:space-between;gap:8px;
+  min-height:44px!important;margin:0;padding:0!important;border:0!important;border-radius:4px;background:none!important;
+  box-shadow:none!important;text-transform:none;text-align:start;letter-spacing:normal;color:var(--space-muted)!important;
+  font:500 13px/1.45 var(--spark050-sans,system-ui,sans-serif)!important;cursor:pointer;
 }
 #sparkCreatorOpen strong {font-weight:650;color:var(--space-text);text-decoration:underline;text-decoration-color:var(--space-line);text-underline-offset:.25em}
 #sparkCreatorOpen .spark-icon {width:15px;height:15px;color:var(--space-accent)}
-body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions {gap:4px;padding-inline-start:clamp(10px,1.7vw,23px);border-inline-start:1px solid var(--space-line)}
-body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions button {background:transparent!important;border-color:transparent!important}
+body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions {
+  gap:clamp(8px,1.4vw,20px);padding-inline-start:clamp(14px,2vw,28px);border-inline-start:1px solid var(--space-line)
+}
+body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions button {
+  justify-content:flex-start;padding:0!important;background:none!important;border:0!important;border-radius:4px!important;color:var(--space-muted)!important;
+  font:550 13px/1.35 var(--spark050-sans,system-ui,sans-serif)!important;
+}
+/* Get help stays deliberately distinct, not another subdued utility link. */
+body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions button.support-link[data-support] {
+  padding:0 12px!important;border-radius:10px!important;
+  background:var(--space-elevated)!important;color:var(--space-accent)!important;
+}
 body.v25-premium-liquid.v30-clean .creator-colophon :is(button:focus-visible),#sparkCreatorDialog :is(button,a):focus-visible {
   outline:2px solid var(--space-accent)!important;outline-offset:3px!important;
 }
 @media (max-width:900px) {
   body.v25-premium-liquid.v30-clean .spark-signature.creator-colophon {
-    grid-template-columns:minmax(0,1fr) auto;gap:12px!important;
+    grid-template-columns:minmax(0,1fr) auto;gap:10px!important;
   }
   body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions {
-    grid-column:1/-1;justify-content:start;padding:9px 0 0;border:0;border-block-start:1px solid var(--space-line);
+    grid-column:1/-1;justify-content:start;padding:8px 0 0;border:0;border-block-start:1px solid var(--space-line);
   }
   .creator-colophon .spark-footer-actions button {flex:0 1 auto}
 }
 @media (max-width:520px) {
-  body.v25-premium-liquid.v30-clean .spark-signature.creator-colophon {grid-template-columns:1fr;gap:4px!important}
-  body.v25-premium-liquid.v30-clean #sparkCreatorOpen {margin-inline-start:calc(36px + 13px - 9px)}
-  .creator-colophon .spark-footer-purpose {text-align:start}
+  body.v25-premium-liquid.v30-clean .spark-signature.creator-colophon {
+    grid-template-columns:minmax(0,1fr);gap:8px!important;
+  }
+  body.v25-premium-liquid.v30-clean #sparkCreatorOpen {
+    margin-inline-start:calc(var(--colophon-seal-size) + var(--colophon-brand-gap));
+  }
+  body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions {
+    gap:clamp(12px,4vw,20px);
+    justify-content:flex-start;
+  }
+}
+@media (forced-colors:active) {
+  body.v25-premium-liquid.v30-clean .creator-colophon button:focus-visible {
+    outline-color:Highlight!important;
+  }
 }
 #sparkCreatorDialog {
   box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:clamp(20px,4.6vw,32px);
@@ -111,7 +141,12 @@ body.v25-premium-liquid.v30-clean .creator-colophon :is(button:focus-visible),#s
 }
 @media (hover:hover) {
   body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions button:hover,
-  body.v25-premium-liquid.v30-clean #sparkCreatorOpen:hover {background:var(--space-elevated)!important}
+  body.v25-premium-liquid.v30-clean #sparkCreatorOpen:hover {
+    background:none!important;color:var(--space-accent)!important;text-decoration:underline!important;text-underline-offset:.25em;
+  }
+  body.v25-premium-liquid.v30-clean .creator-colophon .spark-footer-actions button.support-link[data-support]:hover {
+    background:color-mix(in srgb,var(--space-accent) 15%,var(--space-elevated))!important;
+  }
   #sparkCreatorDialog .creator-socials a:hover,#sparkCreatorDialog .creator-close:hover {border-color:var(--space-accent)}
 }
 @media (prefers-reduced-motion:no-preference) {

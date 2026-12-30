@@ -294,7 +294,7 @@ async function updateBackupStatus() {
   }
 
   if ($('#backupAutoStatus')) {
-    $('#backupAutoStatus').textContent = latest ? `${validSnapshots.length} snapshots` : 'No snapshot yet';
+    $('#backupAutoStatus').textContent = latest ? `${validSnapshots.length} ${validSnapshots.length === 1 ? 'snapshot' : 'snapshots'}` : 'No snapshot yet';
     $('#backupAutoDetail').textContent = latest
       ? `Latest: ${formatBackupTime(latest.createdAt)} · ${Math.round(latest.bytes / 1024)} KB`
       : 'Local recovery copies are created automatically when available.';
@@ -417,10 +417,22 @@ function backupFileName() {
   return `spark-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}.sparkbackup`;
 }
 
+// A modal is rendered above the global toast. Keep export failure feedback
+// inside the active reminder so retrying does not require guessing what failed.
+function backupExportFeedback(message) {
+  const reminder = $('#backupReminderDialog');
+  const status = $('#backupReminderStatus');
+  if (reminder?.open && status && !$('#recoveryCenterDialog')?.open) {
+    status.hidden = false;
+    status.textContent = message;
+    status.scrollIntoView({block:'nearest'});
+  } else toast(message);
+}
+
 async function saveBackupEnvelopeToFile(envelope) {
   const text = JSON.stringify(envelope);
   if (new Blob([text]).size > (envelope.format === sparkFileLock.format ? sparkFileLock.maxFile : MAX_EXTERNAL_BACKUP_BYTES)) {
-    toast('This backup exceeds the file size limit. Your data has not been changed.');
+    backupExportFeedback('This backup exceeds the file size limit. Your data has not been changed.');
     return false;
   }
   const filename = envelope.format === sparkFileLock.format ? backupFileName().replace('.sparkbackup', '-locked.sparkbackup') : backupFileName();
@@ -440,7 +452,7 @@ async function saveBackupEnvelopeToFile(envelope) {
       // A slow password operation can outlast the picker's user activation.
       // Only fall back for an unavailable picker; never hide an actual write failure.
       if (error?.name !== 'SecurityError') {
-        toast('The file could not be saved. Check your storage or choose another folder.');
+        backupExportFeedback('The file could not be saved. Check your storage or choose another folder.');
         return false;
       }
     }
@@ -460,19 +472,21 @@ async function saveBackupEnvelopeToFile(envelope) {
 }
 
 async function exportExternalBackup({ closeReminder = true } = {}) {
+  const notice = $('#backupReminderStatus');
+  if (notice) { notice.hidden = true; notice.textContent = ''; }
   const choice = await sparkBackupChoice();
   if (!choice) return false;
   const envelope = buildBackupEnvelope();
   const baselineActions = backupMeta.actionCount;
   try {
     if (!validateExternalBackup(envelope).ok || new Blob([JSON.stringify(envelope)]).size > MAX_EXTERNAL_BACKUP_BYTES) {
-      toast('This save could not be verified within the backup size limit. Your browser data is unchanged.');
+      backupExportFeedback('This save could not be verified within the backup size limit. Your browser data is unchanged.');
       return false;
     }
     const output = choice.password === null ? envelope : await sparkFileLock.seal(envelope, choice.password);
     if (!await saveBackupEnvelopeToFile(output)) return false;
   } catch {
-    toast('The backup could not be created. No unprotected copy was substituted.');
+    backupExportFeedback('The backup could not be created. No unprotected copy was substituted.');
     return false;
   } finally { choice.password = null; }
 
@@ -487,7 +501,7 @@ async function exportExternalBackup({ closeReminder = true } = {}) {
   updateBackupStatus();
 
   if (closeReminder && $('#backupReminderDialog')?.open) $('#backupReminderDialog').close();
-  toast('Backup prepared. Check the file and keep it private.');
+  backupExportFeedback('Backup prepared. Check the file and keep it private.');
   return true;
 }
 
@@ -702,6 +716,27 @@ $('#createSnapshotNow')?.addEventListener('click', async () => {
   toast(created ? 'Local recovery snapshot created.' : 'Could not create a local snapshot.');
 });
 $('#clearSnapshots')?.addEventListener('click', clearLocalSnapshots);
+{
+  const reminder = $('#backupReminderDialog');
+  if (reminder) {
+    const labels = [['Browser save','home'],['Local recovery copies','shield'],['Separate backup file','download']];
+    reminder.querySelectorAll('.backup-reminder-facts span').forEach((item, index) => {
+      if (!labels[index]) return;
+      const [label, icon] = labels[index];
+      const symbol = item.querySelector('use');
+      if (symbol) symbol.setAttribute('href', '#spark-icon-' + icon);
+      const text = [...item.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+      if (text) text.nodeValue = label;
+    });
+    const status = document.createElement('p');
+    status.id = 'backupReminderStatus';
+    status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    status.hidden = true;
+    $('#backupReminderExport')?.before(status);
+    reminder.addEventListener('close', () => { status.hidden = true; status.textContent = ''; });
+  }
+}
 $('#backupReminderExport')?.addEventListener('click', () => exportExternalBackup());
 $('#backupReminderLater')?.addEventListener('click', () => $('#backupReminderDialog')?.close());
 sparkEnableLightDismiss($('#backupReminderDialog'));

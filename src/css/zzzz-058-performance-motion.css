@@ -1,0 +1,7 @@
+/* V45's visible workspace permanently hid these legacy ambient layers.
+   Do not composite/animate their invisible blur effects behind the app. */
+body.v25-premium-liquid.v30-clean::before,
+body.v25-premium-liquid.v30-clean::after {
+  display:none!important;
+  animation:none!important;
+}
