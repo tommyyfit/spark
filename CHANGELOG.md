@@ -1,5 +1,13 @@
 # Release history
 
+## 0.5.8 — 2026-12-30
+
+- Simplified the footer into a quiet, accessible version link without a surrounding box; refined its layout on phones, tablets and desktops.
+- Added a persistent Settings section index with a visible current location and compact-screen section chooser.
+- Made Today’s Guided Pause match the selected theme, improved readable mobile controls, and tightened the Explore tablet grid.
+- Limited mouse motion to visible scenes, removed invisible legacy animations, and ensured interaction ripples are cleaned up when screens change.
+- Improved the readability and touch targets of backup and recovery dialogs, and showed export errors where users can see them and retry. Backup formats and encryption are unchanged.
+
 ## 0.5.7 — 2026-12-30
 
 - Added What’s New in Settings and the footer: the current version and previous release notes are available directly in the app, including offline.

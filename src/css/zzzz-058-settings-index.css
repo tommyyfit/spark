@@ -1,0 +1,166 @@
+/* A settings index that stays available while reading a long preference list.
+   Keep the same underlying controls and source order across every screen size. */
+body.v25-premium-liquid.v30-clean[data-view="settings"] {
+  /* Old overflow:hidden created a scrolling ancestor and defeated sticky. */
+  overflow-x:clip!important; overflow-y:visible!important;
+}
+body.v25-premium-liquid.v30-clean #appMain>#view-settings.active {
+  overflow:visible!important;
+  --spark-setting-top:0px;
+  --spark-setting-heading-offset:80px;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-workspace {
+  display:block!important;
+}
+#view-settings .settings-column {
+  gap:20px;
+}
+#view-settings .settings-column+.settings-column {
+  margin-block-start:20px;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-group>h3 {
+  scroll-margin-block-start:var(--spark-setting-heading-offset);
+}
+#view-settings .settings-group :is(button,input,summary,select) {
+  scroll-margin-block:var(--spark-setting-heading-offset) 90px;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-jumps {
+  position:sticky!important;
+  top:var(--spark-setting-top);
+  z-index:12;
+  margin-block:0 16px!important;
+  border:0!important;
+}
+#view-settings .settings-section-icon {
+  width:18px;height:18px;flex:none;
+  color:currentColor;
+}
+body.v25-premium-liquid.v30-clean #view-settings .settings-jumps button[aria-current="location"] {
+  color:var(--space-text)!important;
+  background:var(--space-elevated)!important;
+  font-weight:700!important;
+}
+#view-settings .settings-jumps button[aria-current="location"]::before {
+  content:""; position:absolute; inset-inline-start:0; inset-block:8px;
+  width:3px; border-radius:3px; background:var(--space-accent);
+}
+@media(min-width:1000px) {
+  body.v25-premium-liquid.v30-clean #appMain>#view-settings.active {
+    display:grid!important;
+    box-sizing:border-box;
+    grid-template-columns:minmax(0,13rem) minmax(0,1fr);
+    gap:20px clamp(22px,3vw,44px);
+    align-items:start;
+    align-content:start;
+    max-width:calc(72rem + (2 * var(--web-edge)))!important;
+    --spark-setting-top:84px;
+    --spark-setting-heading-offset:88px;
+  }
+  body.v25-premium-liquid.v30-clean #view-settings>.page-top {
+    grid-column:1/-1;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-settings>.settings-workspace {
+    grid-column:2/3;
+    grid-row:2;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-settings>.settings-jumps {
+    grid-column:1;
+    grid-row:2;
+    justify-self:stretch;
+    width:100%!important;
+    max-width:none!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr);
+    align-content:start;
+    gap:6px;
+    border-inline-end:1px solid var(--space-line)!important;
+    padding-inline-end:12px;
+  }
+  body.v25-premium-liquid.v30-clean #view-settings .settings-jumps button {
+    display:flex!important;
+    align-items:center;
+    position:relative;
+    gap:10px;
+    min-height:46px;
+    padding:8px 11px 8px 14px!important;
+    border-radius:8px;
+    text-align:start;
+    margin:0!important;
+  }
+}
+@media(max-width:999px) {
+  body.v25-premium-liquid.v30-clean #view-settings .settings-jumps {
+    display:flex!important;
+    padding:7px 10px 8px;
+    background:var(--space-bg);
+    border-block-end:1px solid var(--space-line)!important;
+    border-radius:0;
+    gap:0;
+  }
+  #view-settings .settings-jumps button {
+    display:none!important;
+  }
+  #view-settings .settings-jump-picker {
+    display:flex!important;
+    align-items:center;
+    width:100%;
+    gap:12px;
+    min-height:44px;
+    font:600 .85rem/1.35 var(--spark050-sans,system-ui);
+    color:var(--space-muted);
+  }
+  #view-settings .settings-jump-picker select {
+    flex:1;min-width:0;
+    min-height:44px;
+    border:1px solid var(--space-line);
+    border-radius:8px;
+    background:var(--space-surface);
+    color:var(--space-text);
+    padding:7px 10px;
+    font:650 .95rem/1.4 var(--spark050-sans,system-ui);
+  }
+  #view-settings .settings-jump-picker select:focus-visible {
+    outline:2px solid var(--space-accent);
+    outline-offset:2px;
+  }
+}
+@media(min-width:821px) and (max-width:999px) {
+  body.v25-premium-liquid.v30-clean #appMain>#view-settings.active {
+    --spark-setting-top:68px;
+    --spark-setting-heading-offset:148px;
+  }
+}
+@media(max-width:820px) {
+  body.v25-premium-liquid.v30-clean[data-view="settings"] .app-frame {
+    overflow:clip!important;
+  }
+  /* The shared mobile shell already reserves 76px on the scroll container. */
+  body.v25-premium-liquid.v30-clean #appMain>#view-settings.active {
+    --spark-setting-heading-offset:8px;
+  }
+  #view-settings .settings-group :is(button,input,summary,select) {
+    scroll-margin-block-end:12px;
+  }
+  body.v25-premium-liquid.v30-clean #view-settings .settings-jumps {
+    padding-inline:0;
+  }
+}
+@media(forced-colors:active) {
+  body.v25-premium-liquid.v30-clean #view-settings .settings-jumps button[aria-current="location"] {
+    border:2px solid Highlight!important;
+  }
+}
+@media(min-width:1000px) {
+  body.v25-premium-liquid.v30-clean #view-settings>.settings-jumps {
+    max-height:calc(100dvh - var(--spark-setting-top) - 12px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+  }
+}

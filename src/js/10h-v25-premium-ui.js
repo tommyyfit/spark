@@ -67,7 +67,12 @@
     const previousPosition = getComputedStyle(button).position;
     if (previousPosition === 'static') button.style.position = 'relative';
     button.appendChild(ripple);
-    ripple.addEventListener('animationend', () => ripple.remove(), { once:true });
+    // Hiding a screen or changing motion preference can cancel the CSS
+    // animation before animationend; retain a bounded lifetime in all cases.
+    const expiry = setTimeout(() => ripple.remove(), 1000);
+    const removeRipple = () => { clearTimeout(expiry); ripple.remove(); };
+    ripple.addEventListener('animationend', removeRipple, { once:true });
+    ripple.addEventListener('animationcancel', removeRipple, { once:true });
   }, { passive:true });
 
   // Do not fade the new destination from opacity zero on the next frame.

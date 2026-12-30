@@ -1,11 +1,27 @@
 /* Release history uses the existing theme, and native disclosure controls. */
+/* A quiet, text-only edition link. The accessible hit area must not be reduced
+   with the visible chrome. Keyboard focus remains distinct from hover. */
 body.v25-premium-liquid.v30-clean .spark-signature .spark-version-history {
-  display:inline-flex;align-items:center;min-height:44px;padding:4px 8px!important;
-  border:1px solid var(--space-line)!important;border-radius:8px;
-  color:var(--space-accent)!important;background:transparent!important;
-  box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;
-  font:550 12px/1.35 var(--spark050-sans,system-ui,sans-serif)!important;
-  cursor:pointer;text-align:start;
+  display:inline-flex;align-items:center;justify-content:flex-start;
+  min-height:44px!important;min-width:44px!important;padding:0!important;margin:0;
+  border:0!important;border-radius:4px!important;
+  color:var(--space-muted)!important;background:none!important;
+  box-shadow:none!important;text-transform:none!important;letter-spacing:normal!important;
+  font:500 12px/1.35 var(--spark050-sans,system-ui,sans-serif)!important;
+  font-variant-numeric:tabular-nums!important;
+  text-decoration:underline!important;text-decoration-color:var(--space-line)!important;
+  text-underline-offset:.25em;text-decoration-thickness:1px;
+  white-space:nowrap;cursor:pointer;text-align:start;
+}
+@media (hover:hover) {
+  body.v25-premium-liquid.v30-clean .spark-signature .spark-version-history:hover {
+    color:var(--space-accent)!important;text-decoration-color:currentColor!important;
+    background:none!important;box-shadow:none!important;transform:none!important;
+  }
+}
+body.v25-premium-liquid.v30-clean .spark-signature .spark-version-history:focus-visible {
+  color:var(--space-accent)!important;text-decoration-color:currentColor!important;
+  background:none!important;box-shadow:none!important;
 }
 body.v25-premium-liquid.v30-clean #sparkReleaseDialog {
   box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:clamp(20px,4vw,36px);
