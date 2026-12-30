@@ -1,0 +1,42 @@
+name: Deploy SPARK to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: spark-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build static site
+        env:
+          SITE_URL: https://tommyyfit.github.io/spark
+        run: |
+          python3 build.py
+          node --check "out/dist/app.v$(cat VERSION).js"
+          node --check out/sw.js
+          node --test tests/*.test.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy built SPARK
+        id: deployment
+        uses: actions/deploy-pages@v4

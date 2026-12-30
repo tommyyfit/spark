@@ -33,12 +33,15 @@ def build(stage):
     (stage / f"dist/app.v{VERSION}.js").write_text(bundle("js").replace("__SPARK_VERSION__", VERSION))
 
     html = (ROOT / "index.html").read_text().replace("__SPARK_VERSION__", VERSION)
-    origin = (os.getenv("SITE_URL") or os.getenv("CF_PAGES_URL") or "").rstrip("/")
-    if origin:
-        if not re.fullmatch(r"https://[a-zA-Z0-9.-]+", origin) or not urlsplit(origin).hostname:
-            raise ValueError("SITE_URL must be an HTTPS origin without a path")
-        html = html.replace('content="/assets/share.jpg"', f'content="{origin}/assets/share.jpg"')
-        html = html.replace('</head>', f'  <meta property="og:url" content="{origin}/">\n</head>')
+    site_url = (os.getenv("SITE_URL") or os.getenv("CF_PAGES_URL") or "").rstrip("/")
+    if site_url:
+        if not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9_-]+)*", site_url) or not urlsplit(site_url).hostname:
+            raise ValueError("SITE_URL must be an HTTPS address with an optional safe base path")
+        html = html.replace('content="/assets/share.jpg"', f'content="{site_url}/assets/share.jpg"')
+        html = html.replace('</head>', f'  <meta property="og:url" content="{site_url}/">\n</head>')
+        base_path = urlsplit(site_url).path.rstrip("/") + "/"
+        not_found = stage / "404.html"
+        not_found.write_text(not_found.read_text().replace('href="/"', f'href="{base_path}"'))
     notice = os.getenv("PRIVACY_URL")
     if notice:
         url = urlsplit(notice)
