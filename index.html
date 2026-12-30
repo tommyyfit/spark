@@ -691,6 +691,7 @@
             <h3 id="setting-title-app" tabindex="-1"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg>About &amp; updates</h3>
           <button class="settings-action" id="sparkCheckUpdate" type="button" hidden><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-refresh"></use></svg></span><div><b>Check for updates</b><small>Check for a newer version of SPARK</small></div></button>
           <p id="sparkCheckUpdateStatus" class="spark-update-check-status" role="status" hidden></p>
+          <button class="settings-action" type="button" data-release-history aria-haspopup="dialog" aria-controls="sparkReleaseDialog"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>What's new</b><small>Current version and previous releases</small></div><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action" id="aboutSpark"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>About SPARK</b><small>v__SPARK_VERSION__ · Version, privacy, data storage and app philosophy</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           </section>
           </div>
@@ -700,7 +701,7 @@
         <div class="spark-footer-brand">
           <svg class="creator-colophon-seal" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21.5"/><path d="M7 29h34M14 29a10 10 0 0 1 20 0M24 10v4m-11 0 3 3m19-3-3 3M17 33h14" stroke-linecap="round" stroke-width="1.5"/></svg>
           <div class="spark-footer-identity">
-            <div class="spark-footer-name">SPARK <span class="spark-version-label">v__SPARK_VERSION__</span></div>
+            <div class="spark-footer-name">SPARK <button class="spark-version-label spark-version-history" type="button" data-release-history aria-haspopup="dialog" aria-controls="sparkReleaseDialog" aria-label="What’s new in SPARK, version __SPARK_VERSION__">v__SPARK_VERSION__ · What’s new</button></div>
             <div class="spark-footer-purpose"><b>For everyday wellbeing</b><span>Not medical care</span></div>
           </div>
         </div>
@@ -952,6 +953,19 @@
       <button class="secondary" id="aboutOpenRecovery">Data &amp; Backup</button>
       <button class="primary" id="aboutOpenDashboard">Open Dashboard</button>
     </div>
+  </dialog>
+
+  <!-- Release history, generated from the public changelog at build time. -->
+  <dialog id="sparkReleaseDialog" class="modal-card spark-release-dialog" aria-labelledby="sparkReleaseTitle">
+    <button class="modal-close" data-close="sparkReleaseDialog" aria-label="Close release history" autofocus><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-close"></use></svg></button>
+    <header class="spark-release-head">
+      <span class="eyebrow">SPARK · RELEASE HISTORY</span>
+      <h2 id="sparkReleaseTitle">What's new</h2>
+      <p>See what changed in your current version and earlier releases.</p>
+    </header>
+    <div id="sparkReleaseEntries"><!-- spark-release-history --></div>
+    <p class="spark-release-note">Earlier development history is preserved in the public Git repository.</p>
+    <div class="spark-release-foot"><button type="button" class="primary" data-close="sparkReleaseDialog">Done</button></div>
   </dialog>
 
   <!-- V24 Command Palette -->

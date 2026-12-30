@@ -4,6 +4,7 @@ from hashlib import sha256
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from html import escape
+from datetime import date
 import os
 import re
 import shutil
@@ -25,6 +26,37 @@ def bundle(ext):
     return "\n\n".join(f"/* --- {file.name} --- */\n{file.read_text(encoding='utf-8')}" for file in files)
 
 
+def render_release_history(changelog, current_version):
+    """Render the canonical public notes as escaped, offline-safe HTML."""
+    releases = []
+    for line in changelog.splitlines():
+        heading = re.fullmatch(r"## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2})", line)
+        if heading:
+            version, date_text = heading.groups()
+            date.fromisoformat(date_text)
+            releases.append((version, date_text, []))
+        elif line.startswith("## "):
+            raise ValueError(f"Invalid release heading: {line}")
+        elif line.startswith("- ") and releases:
+            releases[-1][2].append(line[2:])
+    versions = [tuple(map(int, item[0].split("."))) for item in releases]
+    if not releases or releases[0][0] != current_version:
+        raise ValueError("Top CHANGELOG release must match VERSION")
+    if len(set(versions)) != len(versions) or versions != sorted(versions, reverse=True):
+        raise ValueError("Release history must be unique and newest first")
+    if any(not entry[2] for entry in releases):
+        raise ValueError("Every release needs an update note")
+    rendered = []
+    for index, (version, date_text, notes) in enumerate(releases):
+        items = "".join(f"<li>{escape(note)}</li>" for note in notes)
+        heading = f'<span class="spark-release-version">v{escape(version)}</span><time datetime="{date_text}">{date_text}</time>'
+        if index == 0:
+            rendered.append(f'<section class="spark-release-current" aria-label="Current release"><div class="spark-release-row">{heading}<span class="spark-release-badge">Current version</span></div><ul>{items}</ul></section>')
+        else:
+            rendered.append(f'<details class="spark-release-past"><summary>{heading}</summary><ul>{items}</ul></details>')
+    return "\n".join(rendered)
+
+
 def build(stage):
     (stage / "dist").mkdir()
     for name in ("manifest.webmanifest", "404.html", "_headers", "_redirects"):
@@ -38,6 +70,11 @@ def build(stage):
     write_public_text(stage / f"dist/app.v{VERSION}.js", bundle("js").replace("__SPARK_VERSION__", VERSION))
 
     html = (ROOT / "index.html").read_text(encoding='utf-8').replace("__SPARK_VERSION__", VERSION)
+    marker = "<!-- spark-release-history -->"
+    if html.count(marker) != 1:
+        raise ValueError("Expected one release history marker")
+    html = html.replace(marker, render_release_history(
+        (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), VERSION))
     site_url = (os.getenv("SITE_URL") or os.getenv("CF_PAGES_URL") or "").rstrip("/")
     if site_url:
         if not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9_-]+)*", site_url) or not urlsplit(site_url).hostname:

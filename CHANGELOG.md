@@ -1,5 +1,10 @@
 # Release history
 
+## 0.5.7 — 2026-12-30
+
+- Added What’s New in Settings and the footer: the current version and previous release notes are available directly in the app, including offline.
+- Release notes are generated from the public changelog at build time, keeping the visible history in sync with each release.
+
 ## 0.5.6 — 2026-12-30
 
 - Unified tool labels, headings and theme accents across Today, Explore and Progress, including compact screens and forced colors.
