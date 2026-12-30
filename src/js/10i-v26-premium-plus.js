@@ -20,7 +20,7 @@ function v26EnsureStateShape({ persist = false } = {}) {
       changed = true;
     }
   });
-  if (!['deep-space','midnight-glass','arctic','sunset','pure-black'].includes(state.environment)) {
+  if (!['deep-space','midnight-glass','arctic','sunset','pure-black','daylight'].includes(state.environment)) {
     state.environment = 'midnight-glass'; changed = true;
   }
   if (!['glow','rain','brown','minimal'].includes(state.focusAmbient)) {
@@ -111,6 +111,7 @@ function v26InjectUI() {
         <div class="v26-environment-grid" role="group" aria-label="Environment">
           <button type="button" class="v26-environment-chip" data-v26-environment="deep-space"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><b>Deep Space</b><small>Cosmic blue glow</small></button>
           <button type="button" class="v26-environment-chip" data-v26-environment="midnight-glass"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><b>Midnight Glass</b><small>Deep green</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="daylight"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-sun"></use></svg></span><b>Daylight</b><small>Light workspace</small></button>
           <button type="button" class="v26-environment-chip" data-v26-environment="arctic"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-snow"></use></svg></span><b>Arctic</b><small>Cool blue</small></button>
           <button type="button" class="v26-environment-chip" data-v26-environment="sunset"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-sun"></use></svg></span><b>Sunset</b><small>Warm coral haze</small></button>
           <button type="button" class="v26-environment-chip" data-v26-environment="pure-black"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><b>Pure Black</b><small>Minimal contrast mode</small></button>
