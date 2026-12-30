@@ -367,17 +367,17 @@
             <input id="focusIntention" class="focus-intention" maxlength="120" autocomplete="off" placeholder="One thing at a time" aria-describedby="focusIntentionNote">
             <small class="focus-intention-note" id="focusIntentionNote">Kept only in this tab while it is open.</small>
             <div class="focus-timer" id="focusTimer" role="timer" aria-live="off" aria-label="5 minutes remaining">05:00</div>
+            <div class="progress-line" id="focusProgressTrack" role="progressbar" aria-label="Focus sprint progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="focusProgress"></div></div>
             <p id="focusStatus" role="status" aria-live="polite">Choose a duration and focus on one thing.</p>
             <div class="focus-duration-row" role="group" aria-label="Focus duration"><button class="focus-duration active" data-minutes="5" aria-pressed="true">5 min</button><button class="focus-duration" data-minutes="15" aria-pressed="false">15 min</button><button class="focus-duration" data-minutes="25" aria-pressed="false">25 min</button><button class="focus-duration" data-minutes="45" aria-pressed="false">45 min</button></div>
-            <button class="play-btn" id="startFocus" aria-label="Start or pause focus sprint"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-play"></use></svg></button>
+            <button class="play-btn" id="startFocus" aria-label="Start focus sprint"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-play"></use></svg></button>
+            <button class="reset-link" id="resetFocus">Reset sprint</button>
             <button type="button" id="focusAudioToggle" aria-pressed="false">Sound off</button>
             <div class="focus-actions" role="group" aria-label="Focus soundscape">
               <button class="soundscape active" data-soundscape="Music" aria-pressed="true"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-music"></use></svg></span><small>Tones</small></button>
               <button class="soundscape" data-soundscape="Ambient" aria-pressed="false"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-ambient"></use></svg></span><small>Ambient</small></button>
               <button class="soundscape" data-soundscape="Forest" aria-pressed="false"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-tree"></use></svg></span><small>Forest</small></button>
             </div>
-            <div class="progress-line" id="focusProgressTrack" role="progressbar" aria-label="Focus sprint progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="focusProgress"></div></div>
-            <button class="reset-link" id="resetFocus">Reset sprint</button>
             <blockquote>“Distraction-free today, a brighter tomorrow.”</blockquote>
           </div>
         </article>

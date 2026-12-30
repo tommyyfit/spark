@@ -1,0 +1,225 @@
+/* One calm focus instrument. Keep the clock and its controls together, with
+   optional sound below/beside, and eliminate the old duplicate play glyph. */
+body.v25-premium-liquid.v30-clean #view-focus .scene-card-inner {
+  grid-template-columns:44px minmax(0,2fr) minmax(90px,1fr);
+  column-gap:10px; row-gap:0;
+  align-items:center;
+  padding:clamp(16px,3vw,34px)!important;
+  max-width:min(100%,52rem);
+}
+body.v25-premium-liquid.v30-clean #view-focus .scene-card-inner > * {grid-column:1/-1;}
+body.v25-premium-liquid.v30-clean #view-focus .back {
+  grid-area:1/1; margin:0!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus .page-label {
+  grid-area:1/2/2/-1; margin:0!important;
+  font-size:clamp(27px,4vw,36px)!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-intention-label {
+  margin:22px 0 5px!important;
+  text-wrap:pretty;
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusIntention {
+  font-size:max(16px,.96rem);
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusIntention::placeholder {color:var(--space-muted);opacity:1;}
+body.v25-premium-liquid.v30-clean #view-focus #focusIntentionNote {
+  font-size:.78rem;
+  margin:5px 0 14px!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusTimer {
+  font-size:clamp(66px,13vw,100px)!important;
+  padding:.10em 0;
+  font-variant-numeric:lining-nums tabular-nums!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusProgressTrack {
+  width:min(100%,29rem)!important;
+  height:6px!important;
+  margin:3px auto 13px!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusStatus {
+  min-height:2.8em; margin:0!important;
+  display:grid;place-items:center;
+  line-height:1.4; font-size:.96rem!important;text-align:center;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-duration-row {
+  margin:5px 0 12px!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus #startFocus {
+  grid-column:1/3;
+  width:100%!important;height:auto!important;min-height:50px;
+  max-width:100%;
+  margin:0!important;padding:10px 12px;
+  border-radius:12px!important; display:flex!important;
+  align-items:center;justify-content:center;gap:8px;
+  font:650 .9rem/1.3 var(--spark050-sans,system-ui,sans-serif)!important;
+  color:#241e19!important;
+  box-shadow:none!important;
+  position:relative; isolation:isolate;
+  animation:none!important; transform:none!important;
+  cursor:pointer;
+}
+body.v25-premium-liquid.v30-clean #view-focus #startFocus:before {
+  content:none!important;animation:none!important;
+}
+/* The current control already exposes its exact action as aria-label in
+   Start, Pause, Resume, and Completed states; present the same action visibly. */
+body.v25-premium-liquid.v30-clean #view-focus #startFocus::after {
+  content:attr(aria-label)!important; display:block;position:static!important;
+  width:auto!important;height:auto!important; margin:0!important;
+  border:0!important;background:none!important;box-shadow:none!important;
+  white-space:normal;
+  font:650 .9rem/1.3 var(--spark050-sans,system-ui,sans-serif)!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus #startFocus svg {
+  width:18px;height:18px;flex:none;
+}
+body.v25-premium-liquid.v30-clean #view-focus #resetFocus {
+  grid-column:3/4;
+  grid-row:8;
+  width:100%; min-height:50px!important; border:1px solid var(--space-line)!important;
+  border-radius:12px; color:var(--space-text)!important; font-size:.85rem!important;
+  background:var(--session-well)!important;box-shadow:none!important;
+  margin:0!important; padding:7px 8px; line-height:1.25;
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusAudioToggle {
+  width:min(100%,29rem); text-align:start; margin:22px 0 3px!important;
+  font-size:.9rem; font-weight:650;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusAudioToggle::after {
+  content:"";display:block;width:34px;height:20px;box-sizing:border-box;flex:none;
+  border:1px solid var(--space-muted);border-radius:999px;
+  background:radial-gradient(circle at 9px 50%,var(--space-muted) 0 5px,transparent 5.5px),var(--space-surface);
+}
+body.v25-premium-liquid.v30-clean #view-focus #focusAudioToggle[aria-pressed="true"]::after {
+  border-color:var(--space-accent);
+  background:radial-gradient(circle at calc(100% - 9px) 50%,var(--space-bg) 0 5px,transparent 5.5px),var(--space-accent);
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-duration[aria-pressed="true"]:disabled {
+  opacity:1;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-actions {
+  margin:5px 0 12px!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-actions::before {
+  content:"Soundscape";grid-column:1/-1;justify-self:start;
+  font:600 .78rem/1.3 var(--spark050-sans,system-ui,sans-serif);
+  color:var(--space-muted);padding:4px 5px 0;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-actions .soundscape {
+  min-height:52px!important;height:auto!important;
+  display:flex;justify-content:center;align-items:center;flex-direction:row;gap:7px;
+  padding:7px 4px!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-actions .soundscape svg {
+  width:18px;height:18px;
+}
+body.v25-premium-liquid.v30-clean #view-focus .focus-actions .soundscape small {
+  margin:0!important; font-size:.8rem!important;
+}
+body.v25-premium-liquid.v30-clean #view-focus #v26AmbientPanel {
+  margin:0!important;padding:11px;
+}
+body.v25-premium-liquid.v30-clean #view-focus #v26AmbientPanel > span {
+  text-align:start; font-size:.8rem; font-weight:600; text-transform:none; letter-spacing:0;
+}
+body.v25-premium-liquid.v30-clean #view-focus #v27AmbientAudioNote {
+  font-size:.8rem;line-height:1.5;text-align:start;
+}
+body.v25-premium-liquid.v30-clean #view-focus blockquote {
+  margin:18px 0 0!important; font-size:.8rem; line-height:1.5;
+}
+@media(min-width:850px) {
+  body.v25-premium-liquid.v30-clean #view-focus .scene-card-inner {
+    max-width:1150px;
+    grid-template-columns:44px minmax(0,1.05fr) minmax(104px,.7fr) clamp(18px,3.8vw,52px) minmax(0,1.83fr);
+    row-gap:0;
+    align-content:start;
+    padding:clamp(26px,4vw,42px)!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-focus .back {grid-area:1/1;}
+  body.v25-premium-liquid.v30-clean #view-focus .page-label {grid-area:1/2/2/4;}
+  body.v25-premium-liquid.v30-clean #view-focus .focus-intention-label {grid-area:2/5;margin:15px 0 5px!important;}
+  body.v25-premium-liquid.v30-clean #view-focus #focusIntention {grid-area:3/5;}
+  body.v25-premium-liquid.v30-clean #view-focus #focusIntentionNote {grid-area:4/5;margin:5px 0 10px!important;}
+  body.v25-premium-liquid.v30-clean #view-focus #focusTimer {
+    grid-area:2/1/5/4;align-self:end;justify-self:center;
+    font-size:clamp(78px,9vw,116px)!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-focus #focusProgressTrack {
+    grid-area:5/1/6/4; align-self:center;
+    margin:10px auto!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-focus #focusStatus {
+    grid-area:6/1/7/4; justify-self:center;
+    text-align:center; margin:4px 0!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-focus .focus-duration-row {grid-area:5/5}
+  body.v25-premium-liquid.v30-clean #view-focus #startFocus {grid-area:7/1/8/3;align-self:start;margin:5px 0!important;}
+  body.v25-premium-liquid.v30-clean #view-focus #resetFocus {grid-area:7/3/8/4;align-self:start;margin:5px 0!important;}
+  body.v25-premium-liquid.v30-clean #view-focus #focusAudioToggle {grid-area:6/5;margin:8px 0!important;}
+  body.v25-premium-liquid.v30-clean #view-focus .focus-actions {grid-area:7/5}
+  body.v25-premium-liquid.v30-clean #view-focus #v26AmbientPanel {grid-area:8/5/10/6}
+  body.v25-premium-liquid.v30-clean #view-focus blockquote {grid-area:10/1/11/6;}
+  body.v25-premium-liquid.v30-clean:not([data-environment="pure-black"]) #view-focus:not([data-v26-ambient="minimal"]) .scene-card-inner::after {
+    inset:82px 50% 20px 10px;
+    background:
+      linear-gradient(90deg, var(--space-surface), transparent 25%, transparent 65%, var(--space-surface)),
+      linear-gradient(180deg,var(--space-surface),transparent 28%,transparent 65%,var(--space-surface)),
+      linear-gradient(color-mix(in srgb,var(--space-surface) 42%,transparent),color-mix(in srgb,var(--space-surface) 42%,transparent)),
+      url('assets/focus-lake-live.webp') center /cover no-repeat;
+  }
+}
+@media(max-width:380px) {
+  body.v25-premium-liquid.v30-clean #view-focus .focus-actions .soundscape {
+    flex-direction:column;gap:3px;
+  }
+}
+@media(max-width:849px) {
+  body.v25-premium-liquid.v30-clean #view-focus .scene-card-inner {
+    grid-template-areas:
+      "back title title"
+      "label label label"
+      "intent intent intent"
+      "note note note"
+      "time time time"
+      "progress progress progress"
+      "status status status"
+      "duration duration duration"
+      "start start reset"
+      "sound sound sound"
+      "soundscape soundscape soundscape"
+      "ambient ambient ambient"
+      "quote quote quote";
+    max-width:min(100%,32rem);margin-inline:auto;
+  }
+  body.v25-premium-liquid.v30-clean #view-focus .back {grid-area:back}
+  body.v25-premium-liquid.v30-clean #view-focus .page-label {grid-area:title}
+  body.v25-premium-liquid.v30-clean #view-focus .focus-intention-label {grid-area:label}
+  body.v25-premium-liquid.v30-clean #view-focus #focusIntention {grid-area:intent}
+  body.v25-premium-liquid.v30-clean #view-focus #focusIntentionNote {grid-area:note}
+  body.v25-premium-liquid.v30-clean #view-focus #focusTimer {grid-area:time}
+  body.v25-premium-liquid.v30-clean #view-focus #focusProgressTrack {grid-area:progress}
+  body.v25-premium-liquid.v30-clean #view-focus #focusStatus {grid-area:status}
+  body.v25-premium-liquid.v30-clean #view-focus .focus-duration-row {grid-area:duration}
+  body.v25-premium-liquid.v30-clean #view-focus #startFocus {grid-area:start}
+  body.v25-premium-liquid.v30-clean #view-focus #resetFocus {grid-area:reset}
+  body.v25-premium-liquid.v30-clean #view-focus #focusAudioToggle {grid-area:sound}
+  body.v25-premium-liquid.v30-clean #view-focus .focus-actions {grid-area:soundscape}
+  body.v25-premium-liquid.v30-clean #view-focus #v26AmbientPanel {grid-area:ambient}
+  body.v25-premium-liquid.v30-clean #view-focus blockquote {grid-area:quote}
+}
+/* Retain the intentionally minimal running view without leaving invisible
+   controls in keyboard navigation. Pausing reveals the controls again. */
+body.v25-premium-liquid.v30-clean #view-focus[data-v26-ambient="minimal"].v26-minimal-active :is(
+  .focus-actions,#v26AmbientPanel,#resetFocus,blockquote,.back,.page-label,#focusStatus,.focus-duration-row
+) { display:none!important; }
+body.v25-premium-liquid.v30-clean #view-focus[data-v26-ambient="minimal"].v26-minimal-active #startFocus {grid-column:1/4;}
+@media(forced-colors:active) {
+  body.v25-premium-liquid.v30-clean #view-focus #startFocus {
+    border:2px solid ButtonText!important;color:ButtonText!important;background:ButtonFace!important;
+  }
+  body.v25-premium-liquid.v30-clean #view-focus #focusProgress {background:Highlight!important;}
+  body.v25-premium-liquid.v30-clean #view-focus #focusAudioToggle[aria-pressed="true"]::after {border-color:Highlight;background:Highlight!important;}
+}

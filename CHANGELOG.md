@@ -1,5 +1,12 @@
 # Release history
 
+## 0.5.10 — 2026-12-30
+
+- Reorganized Focus Sprint with clear Start/Pause and Reset controls, visible progress near the clock, and sound settings kept below the main session actions.
+- Improved Breathing Reset with safety guidance before Start, the countdown inside the dial and stable, reachable pause and stop controls. Existing pacing and duration choices are unchanged.
+- Made the journal editor and saved notes more usable on desktop and small screens; clarified local unencrypted storage and export of all saved notes. Existing data and backup format are unchanged.
+- Fixed Focus timing edge cases: pausing after a delayed tick no longer records an unfinished sprint automatically, and a previous completion callback cannot interfere with a new sprint.
+
 ## 0.5.9 — 2026-12-30
 
 - Made Today’s optional practice chooser easier to scan, with side-by-side choices on wider screens and a direct shortcut to time-based matching on phones.
