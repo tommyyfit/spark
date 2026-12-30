@@ -1,0 +1,21 @@
+{
+  "name": "SPARK — A Mindful Daily Space",
+  "short_name": "SPARK",
+  "description": "Brief guided pauses, grounding, focus and a journal stored in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1917",
+  "theme_color": "#0c1917",
+  "icons": [
+    {
+      "src": "assets/spark-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/spark-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

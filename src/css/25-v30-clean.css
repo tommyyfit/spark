@@ -1,0 +1,102 @@
+/* SPARK V30 Clean — more breathing room, stronger type and a useful first screen. */
+body.v30-clean {
+  --v30-ink: #f7f8ff;
+  --v30-muted: #c1cbe0;
+  --v30-line: rgba(179, 190, 255, .18);
+  --v30-surface: rgba(12, 24, 51, .78);
+}
+
+body.v30-clean .app-frame { width: min(1200px, calc(100% - 32px)); padding-top: 16px; }
+body.v30-clean .topbar { max-width: 1120px; height: 74px; margin-bottom: -74px; padding-inline: 22px; }
+body.v30-clean .brand { font-size: 20px; }
+body.v30-clean .desktop-nav { gap: 8px; }
+body.v30-clean .desktop-nav button { min-height: 42px; padding: 9px 13px; font-size: 13px; }
+body.v30-clean .top-actions { gap: 10px; }
+body.v30-clean .compact { min-height: 42px; font-size: 13px !important; }
+body.v30-clean .sound-btn, body.v30-clean .avatar { width: 42px; height: 42px; }
+
+body.v30-clean .shell-screen,
+body.v30-clean #view-focus .scene-card,
+body.v30-clean #view-reset .scene-card { max-width: 1120px; }
+body.v30-clean .shell-screen { padding: 98px 28px 30px; }
+body.v30-clean .dashboard-shell { min-height: min(920px, calc(100vh - 32px)); }
+body.v30-clean .dashboard-head { padding-bottom: 18px; }
+body.v30-clean .dashboard-head h2 { font-size: clamp(30px, 3vw, 38px); line-height: 1.08; }
+body.v30-clean .dashboard-head p { font-size: 14px; color: var(--v30-muted); }
+body.v30-clean .eyebrow { font-size: 11px; letter-spacing: .16em; }
+body.v30-clean .dashboard-shell > * { margin-bottom: 14px; }
+body.v30-clean .smart-next-card { min-height: 116px; padding: 22px 24px; border-color: rgba(134, 126, 255, .35); background: linear-gradient(115deg, rgba(22, 45, 87, .94), rgba(45, 35, 91, .82) 58%, rgba(39, 28, 70, .86)); }
+body.v30-clean .smart-next-copy { gap: 6px; }
+body.v30-clean .smart-next-copy small { font-size: 11px; letter-spacing: .14em; }
+body.v30-clean .smart-next-copy b { font-size: clamp(19px, 2.2vw, 25px); line-height: 1.25; }
+body.v30-clean .smart-next-copy > span { font-size: 14px; line-height: 1.5; color: #d4dced; }
+body.v30-clean .smart-next-score b { font-size: 18px; }
+body.v30-clean .smart-next-score small { font-size: 11px; }
+body.v30-clean .momentum-card, body.v30-clean .v24-daily-plan, body.v30-clean .adaptive-dock,
+body.v30-clean .dashboard-summary { border-color: var(--v30-line); }
+body.v30-clean .level-row { font-size: 13px; }
+body.v30-clean .level-row span { font-size: 13px; }
+body.v30-clean .action-grid { gap: 12px; }
+body.v30-clean .action-card { min-height: 88px; padding: 16px 18px; }
+body.v30-clean .action-card > div > b { display: block; font-size: 15px; line-height: 1.35; }
+body.v30-clean .action-card > div > small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--v30-muted); }
+body.v30-clean .action-icon { width: 48px; height: 48px; }
+body.v30-clean .v24-plan-head h3 { font-size: 18px; }
+body.v30-clean .v24-plan-head p, body.v30-clean .v24-plan-item small { font-size: 13px; line-height: 1.45; }
+body.v30-clean :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #80dcff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(69, 172, 255, .18) !important;
+}
+
+body.v30-clean .v30-memory-card {
+  max-width: 1120px;
+  margin: 18px auto 16px;
+  padding: 24px 26px;
+  border-color: rgba(116, 218, 255, .24);
+  background: linear-gradient(135deg, rgba(13, 34, 63, .90), rgba(20, 25, 61, .88) 56%, rgba(36, 27, 63, .82));
+}
+body.v30-clean .v30-memory-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+body.v30-clean .v30-memory-heading h3 { margin: 7px 0 0; font-size: clamp(20px, 2.1vw, 25px); letter-spacing: -.025em; }
+body.v30-clean .v30-memory-lock { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(140, 223, 255, .18); border-radius: 999px; color: #aee9ff; white-space: nowrap; }
+body.v30-clean .v30-memory-lock small { font-size: 13px; color: #d3e8fa; }
+body.v30-clean .v30-memory-intro { max-width: 780px; margin: 12px 0 16px; color: var(--v30-muted); font-size: 14px; line-height: 1.6; }
+body.v30-clean .v30-memory-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+body.v30-clean .v30-memory-stats > div { display: grid; gap: 4px; min-height: 78px; align-content: center; padding: 13px 15px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 15px; background: rgba(7, 17, 38, .42); }
+body.v30-clean .v30-memory-stats b { font-size: 22px; line-height: 1.1; }
+body.v30-clean .v30-memory-stats small { color: var(--v30-muted); font-size: 13px; }
+body.v30-clean .v30-memory-insight { margin: 14px 0 0; color: #edf2ff; font-size: 14px; line-height: 1.55; }
+body.v30-clean .intelligence-shell .intelligence-hero-grid { gap: 14px; }
+body.v30-clean .intelligence-shell .panel { border-color: var(--v30-line); }
+
+@media (max-width: 820px) {
+  body.v30-clean .app-frame { width: calc(100% - 14px); padding-bottom: 96px; }
+  body.v30-clean .topbar { height: 66px; margin-bottom: -66px; padding-inline: 12px; }
+  body.v30-clean .brand { font-size: 18px; }
+  body.v30-clean .shell-screen { padding: 84px 14px 20px; }
+  body.v30-clean .dashboard-head { align-items: center; }
+  body.v30-clean .smart-next-card { min-height: 106px; padding: 18px 16px; }
+  body.v30-clean .action-card { min-height: 78px; }
+  body.v30-clean .v30-memory-card { margin: 14px 0; padding: 19px 16px; }
+}
+
+@media (max-width: 480px) {
+  body.v30-clean .app-frame { width: calc(100% - 10px); }
+  body.v30-clean .shell-screen { padding: 78px 11px 15px; }
+  body.v30-clean .dashboard-head h2 { font-size: 27px; }
+  body.v30-clean .dashboard-head p { font-size: 13px; }
+  body.v30-clean .smart-next-copy b { font-size: 18px; }
+  body.v30-clean .smart-next-copy > span { font-size: 13px; }
+  body.v30-clean .smart-next-score { display: none; }
+  body.v30-clean .v30-memory-heading { align-items: flex-start; }
+  body.v30-clean .v30-memory-lock { padding: 7px 9px; }
+  body.v30-clean .v30-memory-lock small { font-size: 12px; }
+  body.v30-clean .v30-memory-stats { gap: 7px; }
+  body.v30-clean .v30-memory-stats > div { min-height: 70px; padding: 10px 8px; text-align: center; }
+  body.v30-clean .v30-memory-stats b { font-size: 19px; }
+  body.v30-clean .v30-memory-stats small { font-size: 12px; line-height: 1.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.v30-clean *, body.v30-clean *::before, body.v30-clean *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

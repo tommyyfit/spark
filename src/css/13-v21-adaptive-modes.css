@@ -1,0 +1,5 @@
+/* V21 mode clarity */
+body[data-adaptive-mode="focus"] .smart-next-orb{box-shadow:0 0 28px rgba(114,98,255,.28)}
+body[data-adaptive-mode="recovery"] .smart-next-orb{box-shadow:0 0 28px rgba(77,222,169,.24)}
+body[data-adaptive-mode="winddown"] .smart-next-orb{box-shadow:0 0 28px rgba(178,119,255,.22)}
+body[data-adaptive-mode="off"] .adaptive-dock{opacity:.83}.adaptive-mode-select:disabled{opacity:.5;cursor:not-allowed}

@@ -1,0 +1,13 @@
+/* Quick wins stay optional and easy to change, including on small screens. */
+body.v30-clean .quick-dialog { overflow-y:auto; overscroll-behavior:contain; }
+body.v30-clean .quick-card { margin:48px auto 12px; }
+body.v30-clean .quick-card .quick-intro { color:#d7e3ee; font-size:13px !important; line-height:1.45; margin:8px auto 12px; }
+.quick-categories { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:0 auto 15px; }
+.quick-categories button,.quick-pause { min-height:40px; padding:9px 12px; border:1px solid rgba(196,218,245,.28); border-radius:11px; color:#eef8ff; background:rgba(11,26,53,.68); font-size:12px; font-weight:700; cursor:pointer; }
+.quick-categories button[aria-pressed="true"] { color:#102f36; background:#bcefe0; border-color:#bcefe0; }
+.quick-pause { display:block; margin:0 auto 10px; min-width:130px; }.quick-pause:disabled { opacity:.7; cursor:default; }
+body.v30-clean .quick-card #shuffleQuick { min-height:44px; font-size:13px !important; padding:8px 14px; }
+body.v30-clean .quick-card h2 { line-height:1.2; }
+body.v30-clean .quick-card .countdown-ring { width:140px; height:140px; margin:14px auto; }
+@media(max-width:600px) { body.v30-clean .quick-dialog { padding:45px 12px 20px !important; height:auto !important; max-height:calc(100dvh - 16px) !important; } body.v30-clean .quick-card { margin:14px auto 10px; padding:18px 12px !important; } body.v30-clean .quick-card .countdown-ring { width:112px; height:112px; margin:10px auto; } .quick-categories button { min-height:44px; } }
+@media (prefers-reduced-motion:no-preference) { body.motion-pass .quick-categories button { transition:background-color .18s ease, border-color .18s ease; } }

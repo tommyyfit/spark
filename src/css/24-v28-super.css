@@ -1,0 +1,250 @@
+/* SPARK V28 — Super: verified defect fixes + Day Journal
+   Every rule in section 1 targets a defect that was reproduced and measured in V27. */
+
+/* ─────────────────────────────────────────────────────────────
+   1. FIXES
+   ───────────────────────────────────────────────────────────── */
+
+/* 1a. Topbar overflow.
+   V23 forced width:100% while V24/V25 added a 7–8px margin on every side. A 100%-wide
+   block plus side margins is wider than its parent, so the bar was pushed ~11px past
+   the right edge of the app frame at every viewport. width:auto lets the margins take
+   part in layout, so the bar always fits exactly inside the frame. */
+body.v25-premium-liquid .topbar {
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+/* 1b. Progress header collision.
+   .progress-top-actions is absolutely positioned and was sized for two buttons. V26 added
+   a third ("Weekly Review"), so the cluster grew and landed on top of the centered title.
+   Give the header a real layout: back button | title | actions, in normal flow. */
+body.v25-premium-liquid #view-progress .page-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+body.v25-premium-liquid #view-progress .page-top > div:not(.progress-top-actions) {
+  min-width: 0;
+  text-align: center;
+}
+body.v25-premium-liquid #view-progress .progress-top-actions {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  body.v25-premium-liquid #view-progress .page-top {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  body.v25-premium-liquid #view-progress .progress-top-actions {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+
+/* 1c. Hidden section labels.
+   V13 hid every ".section-title .eyebrow" as part of a minimalist pass. V26's new panels
+   reuse .section-title, so their labels ("BEST RIGHT NOW", "STORYTELLING") vanished.
+   Re-enable eyebrows only inside the panels that were added after that pass, leaving the
+   legacy screens exactly as they were. */
+#v26AdaptiveHomeCard .eyebrow,
+#v26StoryPanel .section-title .eyebrow,
+.v28-journal-panel .section-title .eyebrow,
+.v28-sheet .eyebrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: rgba(210, 221, 245, .72);
+}
+
+/* 1d. Story panel had zero padding (content sat 1px from its border) — a V26 omission that
+   was masked while its label was hidden. Match the sibling calendar panel (20px / 26px radius). */
+body.v25-premium-liquid #v26StoryPanel {
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+body.v25-premium-liquid #v26StoryPanel .section-title { margin: 0; }
+@media (max-width: 480px) {
+  body.v25-premium-liquid #v26StoryPanel { padding: 16px; }
+}
+
+/* 1e. Calendar legend rendered as a tall vertical strip.
+   V25's `.section-title > div { display:grid }` (meant for the title block) also matches the
+   legend, which is a direct child <div>, and overrode its `display:flex`. Restore the row. */
+body.v25-premium-liquid .section-title > .v24-calendar-legend {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  body.v25-premium-liquid .section-title > .v24-calendar-legend { display: none; }
+}
+
+/* 1f. Export panel: `.panel` carries no padding of its own in this design system, so each
+   panel type declares it. Match the calendar panel it sits under. */
+body.v25-premium-liquid #v28JournalPanel {
+  padding: 20px;
+  margin-top: 16px;
+  margin-inline: 0;
+}
+@media (max-width: 480px) {
+  body.v25-premium-liquid #v28JournalPanel { padding: 16px; }
+}
+
+/* 1g. Heatmap levels were dead since V25.
+   V25 declared `body.v25-premium-liquid .v24-calendar-day { background: … !important }` as a
+   base style, which beats every `.level-N` colour, so busy days looked identical to empty ones.
+   Re-assert the levels with higher specificity. Hover keeps working (lighten, don't replace). */
+body.v25-premium-liquid .v24-calendar-day.level-1:not(.empty) {
+  background: color-mix(in srgb, var(--theme-accent-1) 16%, rgba(255,255,255,.025)) !important;
+}
+body.v25-premium-liquid .v24-calendar-day.level-2:not(.empty) {
+  background: color-mix(in srgb, var(--theme-accent-1) 30%, rgba(255,255,255,.025)) !important;
+}
+body.v25-premium-liquid .v24-calendar-day.level-3:not(.empty) {
+  background: color-mix(in srgb, var(--theme-accent-2) 40%, rgba(255,255,255,.025)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-accent-2) 28%, transparent);
+}
+body.v25-premium-liquid .v24-calendar-day.level-4:not(.empty) {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--theme-accent-2) 55%, rgba(5,10,30,.4)),
+    color-mix(in srgb, var(--theme-accent-3) 50%, rgba(5,10,30,.4))) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--theme-accent-3) 30%, transparent);
+}
+body.v25-premium-liquid .v24-calendar-day.level-1:not(.empty):hover,
+body.v25-premium-liquid .v24-calendar-day.level-2:not(.empty):hover,
+body.v25-premium-liquid .v24-calendar-day.level-3:not(.empty):hover,
+body.v25-premium-liquid .v24-calendar-day.level-4:not(.empty):hover {
+  filter: brightness(1.18);
+}
+/* Selected-day ring must win over the level glow. */
+body.v25-premium-liquid .v24-calendar-day.v28-selected {
+  box-shadow: 0 0 0 2px rgba(140,190,255,.9), 0 8px 22px rgba(60,100,255,.28);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. DAY JOURNAL
+   ───────────────────────────────────────────────────────────── */
+
+/* Calendar days become real, focusable controls. */
+.v24-calendar-day.v28-tappable {
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s ease;
+}
+.v24-calendar-day.v28-tappable:hover { transform: translateY(-1px); }
+.v24-calendar-day.v28-tappable:active { transform: scale(.96); }
+.v24-calendar-day.v28-tappable:focus-visible {
+  outline: 2px solid rgba(140, 190, 255, .95);
+  outline-offset: 2px;
+}
+.v24-calendar-day.v28-selected {
+  box-shadow: 0 0 0 2px rgba(140, 190, 255, .9), 0 8px 22px rgba(60, 100, 255, .28);
+}
+
+.v28-calendar-hint {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  color: rgba(210, 221, 245, .6);
+}
+
+/* Journal sheet */
+.v28-sheet {
+  width: min(560px, calc(100% - 20px));
+  max-height: min(720px, calc(100dvh - 24px));
+  padding: 22px;
+  border-radius: 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #fff;
+}
+.v28-sheet::backdrop { background: rgba(1, 5, 12, .62); backdrop-filter: blur(7px); }
+.v28-sheet-head { display: grid; gap: 6px; padding-right: 36px; margin-bottom: 14px; }
+.v28-sheet-head h2 { margin: 0; font-size: clamp(22px, 4.6vw, 28px); line-height: 1.15; }
+.v28-sheet-head p { margin: 0; color: rgba(255, 255, 255, .64); font-size: 14px; }
+
+.v28-day-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.v28-day-totals > div {
+  border-radius: 16px;
+  padding: 11px 10px;
+  text-align: center;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+.v28-day-totals b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+.v28-day-totals small { display: block; margin-top: 2px; font-size: 11px; color: rgba(255, 255, 255, .58); }
+
+.v28-entry-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.v28-entry {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .11);
+}
+.v28-entry-icon {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 13px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, .08);
+}
+.v28-entry-main { min-width: 0; }
+.v28-entry-main b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v28-entry-main small { display: block; margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, .58); }
+.v28-entry-side { text-align: right; font-size: 12px; color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v28-entry-side em { display: block; margin-top: 2px; font-style: normal; font-size: 11px; color: rgba(255, 255, 255, .5); }
+
+.v28-empty {
+  padding: 26px 16px;
+  text-align: center;
+  border-radius: 18px;
+  color: rgba(255, 255, 255, .62);
+  background: rgba(255, 255, 255, .04);
+  border: 1px dashed rgba(255, 255, 255, .16);
+}
+.v28-empty b { display: block; margin-bottom: 4px; color: #fff; font-size: 15px; }
+
+.v28-sheet-note { margin: 12px 2px 0; font-size: 12px; color: rgba(255, 255, 255, .5); }
+
+/* Export panel */
+.v28-journal-panel .v28-export-row {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px;
+}
+.v28-journal-panel p { margin: 0 0 12px; color: rgba(255, 255, 255, .66); font-size: 14px; line-height: 1.5; }
+
+@media (max-width: 480px) {
+  .v28-sheet { padding: 18px 16px; border-radius: 22px; }
+  .v28-day-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v28-entry { grid-template-columns: 36px minmax(0, 1fr); }
+  .v28-entry-icon { width: 36px; height: 36px; }
+  .v28-entry-side { grid-column: 2; text-align: left; display: flex; gap: 8px; align-items: baseline; }
+  .v28-entry-side em { display: inline; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v24-calendar-day.v28-tappable { transition: none; }
+}

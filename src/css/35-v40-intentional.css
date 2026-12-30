@@ -1,0 +1,66 @@
+/* SPARK V40 · design tokens scoped to the new support hub, not a wholesale restyle */
+:root {
+  --v40-text: #f3fafc; --v40-muted: #c3d5db; --v40-mint: #bdf4de;
+  --v40-border: rgba(172,232,219,.25); --v40-ring: #b7f7dd;
+  --v40-fast: 160ms; --v40-easing: cubic-bezier(.22,1,.36,1);
+}
+body.v30-clean .spark-pause {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(120deg,rgba(12,46,54,.97),rgba(17,31,58,.97) 66%,rgba(27,31,65,.96));
+  border:1px solid rgba(178,236,220,.35); box-shadow: 0 14px 40px rgba(0,0,0,.13);
+}
+body.v30-clean .spark-pause::before {
+  content:'';position:absolute;right:-100px;top:-130px;width:290px;height:290px;border-radius:50%;
+  background:radial-gradient(circle,rgba(119,233,195,.115),transparent 70%);pointer-events:none;z-index:-1;
+}
+body.v30-clean .spark-pause-heading h3 { font-size:clamp(23px,2.8vw,30px);letter-spacing:-.025em; }
+body.v30-clean .spark-v40-choices { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:20px; }
+body.v30-clean .spark-v40-choices button {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:9px;
+  min-height:84px;padding:13px 12px;background:rgba(255,255,255,.045);border-color:var(--v40-border);
+  border-radius:16px;color:var(--v40-text);font-size:13px;line-height:1.25;
+}
+body.v30-clean .spark-v40-choices button span {font-size:22px;line-height:1;color:var(--v40-mint)}
+body.v30-clean .spark-v40-choices button[aria-pressed=true] {
+  background:linear-gradient(145deg,#cbf7df,#a7ebdc);color:#103a3c;border-color:transparent;
+  box-shadow:0 4px 18px rgba(146,233,204,.15);
+}
+body.v30-clean .spark-v40-choices button[aria-pressed=true] span {color:#16483f}
+body.v30-clean .spark-v40-preferences {display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 0;}
+body.v30-clean .spark-v40-preferences label {display:flex;gap:7px;flex-direction:column;flex:1 1 164px;color:var(--v40-muted);font-size:12px;font-weight:650;}
+body.v30-clean .spark-v40-preferences select {
+  color:var(--v40-text);background:#183343;border:1px solid rgba(194,232,226,.37);border-radius:11px;
+  padding:10px 34px 10px 12px;font:inherit;font-size:14px;min-height:44px;color-scheme:dark;
+}
+body.v30-clean .spark-v40-preferences select option {color:#fff;background:#183343}
+body.v30-clean .spark-v40-result:not([hidden]) {background:rgba(3,20,30,.65);border:1px solid var(--v40-border);padding:17px;border-radius:17px;}
+body.v30-clean .spark-v40-recommendation-label {display:block;font-size:10px;letter-spacing:.1em;color:#9adcca;margin-bottom:7px;}
+body.v30-clean .spark-v40-result b {font-size:18px;letter-spacing:-.015em;}
+body.v30-clean .spark-v40-why {margin-top:12px;color:var(--v40-muted);font-size:12px;max-width:610px;}
+body.v30-clean .spark-v40-why summary {cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:30px;display:list-item;list-style-position:inside;}
+body.v30-clean .spark-v40-why p {margin-top:5px;}
+body.v30-clean .spark-v40-go {white-space:normal;max-width:210px;}
+body.v30-clean .spark-pause :is(button,select,summary):focus-visible,
+body .spark-v40-recovery-warning button:focus-visible {outline:3px solid var(--v40-ring);outline-offset:3px;}
+.spark-v40-recovery-warning:not([hidden]) {position:relative;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px auto;padding:18px;max-width:1050px;background:#56311f;color:#fff;border:2px solid #ffc690;border-radius:16px;}
+.spark-v40-recovery-warning p {margin:5px 0 0;max-width:590px;line-height:1.5;}
+.spark-v40-recovery-warning button {padding:12px 14px;border-radius:10px;border:1px solid #f9ddbd;background:#fff1d7;color:#3b2317;font-weight:700;cursor:pointer;min-height:44px;}
+/* Gentle mode affects the whole app while always preserving the underlying data and settings. */
+body.spark-gentle-mode :is(.wallet-pill,.coin-pill,.momentum-card,.streak-chip,.reward-teaser-coins,.mission-value,.mission-claim,.challenge-wallet,.challenge-reward,.weekly-reward,.store-wallet,.level-reward,.reward-burst-layer,.reward-ceremony,.confetti-layer,.achievements-top-info,.achievement-meta,.achievement-status,.v24-collection-rank,.v26-home-sub,.smart-next-score,.personal-best-card),
+body.spark-gentle-mode #view-progress :is(.progress-level,.progress-streak,.progress-xp,.progress-metrics),
+body.spark-gentle-mode #view-dashboard :is(.reward-teaser,.momentum-missions),
+body.spark-gentle-mode .v24-mobile-context[data-view="rewards"] { display:none!important; }
+body.spark-gentle-mode .reward-ceremony.show {display:none!important;}
+body.spark-gentle-mode .spark-toolkit-foot {opacity:1}
+@media (max-width:900px) { body.v30-clean .spark-v40-choices {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:600px) {
+  body.v30-clean .spark-v40-choices {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  body.v30-clean .spark-v40-choices button {min-height:74px;padding:12px;}
+  body.v30-clean .spark-v40-choices button:last-child {grid-column:1/-1;min-height:54px;flex-direction:row;justify-content:flex-start;align-items:center;}
+  body.v30-clean .spark-v40-preferences {gap:9px;}
+  body.v30-clean .spark-v40-preferences label {flex:1 1 calc(50% - 6px);min-width:0;}
+  body.v30-clean .spark-v40-why {max-width:100%;}
+  body.v30-clean .spark-v40-go {max-width:none;min-width:100%;}
+}
+@media(max-width:350px) { body.v30-clean .spark-v40-choices button {font-size:12px;} body.v30-clean .spark-v40-preferences label {flex-basis:100%;} }
+@media(prefers-reduced-motion:reduce) {body.v30-clean .spark-v40-choices button {transition:none!important;transform:none!important;}}

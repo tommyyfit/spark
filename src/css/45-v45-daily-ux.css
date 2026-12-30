@@ -1,0 +1,35 @@
+/* Daily use: clear hierarchy, reachable tools and comfortable reading. */
+body.v25-premium-liquid #view-explore .page-top,
+body.v25-premium-liquid #view-progress .page-top { min-height:0 !important; padding-bottom:0 !important; margin-bottom:24px !important; }
+body.v25-premium-liquid #view-progress .page-top > div:not(.progress-top-actions) { position:static !important; left:auto !important; transform:none !important; text-align:left !important; }
+body.v25-premium-liquid #view-progress .page-top > div:not(.progress-top-actions) .eyebrow { text-align:left !important; }
+body.v25-premium-liquid #view-explore .spark-toolkit { margin-bottom:32px !important; }
+body.v25-premium-liquid #view-explore .spark-toolkit-head h3,
+body.v25-premium-liquid .spark-other-heading h3 { font-size:clamp(22px,2.4vw,28px); line-height:1.2; letter-spacing:-.025em; margin:7px 0; }
+body.v25-premium-liquid .spark-other-heading { margin:0 0 16px; }
+body.v25-premium-liquid .spark-other-heading > span { font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--space-accent); }
+body.v25-premium-liquid .spark-other-heading p { margin:0; color:var(--space-muted); font-size:14px; line-height:1.5; }
+body.v25-premium-liquid #view-explore .spark-v43-paths { margin-bottom:0; }
+body.v25-premium-liquid #view-explore .spark-toolkit-grid button { min-height:114px; }
+body.v25-premium-liquid #view-explore .mindful-launch { min-height:84px; }
+body.v25-premium-liquid .spark-all-time { margin:14px 0; border:1px solid var(--space-line); border-radius:18px; background:var(--space-surface); }
+body.v25-premium-liquid .spark-all-time summary { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:68px; padding:14px 20px; cursor:pointer; list-style:none; }
+body.v25-premium-liquid .spark-all-time summary::-webkit-details-marker { display:none; }
+body.v25-premium-liquid .spark-all-time summary b, body.v25-premium-liquid .spark-all-time summary small { display:block; }
+body.v25-premium-liquid .spark-all-time summary b { font-size:15px; }
+body.v25-premium-liquid .spark-all-time summary small { font-size:13px; color:var(--space-muted); margin-top:4px; }
+body.v25-premium-liquid .spark-all-time summary > span:last-child { font-size:22px; color:var(--space-accent); transition:transform .2s ease; }
+body.v25-premium-liquid .spark-all-time[open] summary > span:last-child { transform:rotate(45deg); }
+body.v25-premium-liquid .spark-all-time .progress-stats { margin:0 14px 14px; }
+body.v25-premium-liquid #view-progress .spark-week { margin-top:0; }
+body.v25-premium-liquid #view-progress .spark-week-header h3 { font-size:clamp(23px,2.4vw,30px); letter-spacing:-.025em; }
+body.v25-premium-liquid :is(.spark-toolkit-grid button,.spark-v43-path,.pause-room-grid button) { overflow-wrap:anywhere; }
+@media(max-width:820px) {
+ body.v25-premium-liquid #view-explore .page-top, body.v25-premium-liquid #view-progress .page-top { margin-bottom:18px !important; }
+ body.v25-premium-liquid #view-progress .page-top { flex-wrap:wrap !important; }
+ body.v25-premium-liquid #view-progress .progress-top-actions { justify-content:flex-start; }
+ body.v25-premium-liquid #view-explore .spark-toolkit { margin-bottom:25px !important; }
+ body.v25-premium-liquid #view-explore .spark-toolkit-grid button { min-height:94px; }
+ body.v25-premium-liquid .spark-all-time summary { min-height:64px; padding:12px 15px; }
+}
+@media(prefers-reduced-motion:reduce) { body.v25-premium-liquid .spark-all-time summary > span:last-child { transition:none; } }

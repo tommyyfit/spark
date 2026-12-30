@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1917" />
+  <meta name="description" content="Take a one-minute pause, reconnect with your surroundings or write a private note in your browser. Free, with no sign-in." />
+  <!-- operator-privacy -->
+  <title>SPARK — A moment for yourself</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SPARK — A moment for yourself">
+  <meta property="og:description" content="Guided pauses, gentle grounding and a personal journal. At your own pace, without an account.">
+  <meta property="og:image" content="/assets/share.jpg">
+  <meta property="og:image:alt" content="SPARK. Take a moment for yourself by a quiet forest lake.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/assets/share.jpg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/spark-favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/spark-app-icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" as="image" href="assets/quiet-lake.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="dist/styles.v47.css" />
+</head>
+<body class="spark-gentle-mode v13-clean-live v14-accessible v15-data-safety v16-smart-engine v17-quality-rework v18-full-canvas v19-intelligence-reliability v21-adaptive-modes v22-full-audit v23-final v23-stable-ui v24-apple-glass v25-premium-liquid v28-super v30-clean">
+  <noscript>SPARK needs JavaScript. For immediate danger call your local emergency number (112 in the EU, 155 for medical emergencies in Czechia). Czech adult crisis support: 116 123.</noscript>
+  <svg class="spark-icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="spark-icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="spark-icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="spark-icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 4 2 5-6"/></symbol>
+    <symbol id="spark-icon-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="2.5" fill="var(--spark-icon-knob, #142538)"/><circle cx="16" cy="17" r="2.5" fill="var(--spark-icon-knob, #142538)"/></symbol>
+    <symbol id="spark-icon-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="spark-icon-wind" viewBox="0 0 24 24"><path d="M3 8h12a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2 2 0 1 1-2 2M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+    <symbol id="spark-icon-ground" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="spark-icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5 5 0 0 0-7.1 0L12 6.5l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7 7.1 7.1 7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z"/></symbol>
+    <symbol id="spark-icon-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 1 0-1-7.9A5.5 5.5 0 0 0 6.3 11 3.5 3.5 0 0 0 7 18z"/></symbol>
+    <symbol id="spark-icon-moon" viewBox="0 0 24 24"><path d="M20.9 13.3A8.8 8.8 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2z"/></symbol>
+    <symbol id="spark-icon-spark" viewBox="0 0 24 24"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></symbol>
+    <symbol id="spark-icon-gem" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/><path d="M4 12h16"/></symbol>
+    <symbol id="spark-icon-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="spark-icon-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="spark-icon-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="spark-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="spark-icon-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="spark-icon-mute" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zM16 9l5 6m0-6-5 6"/></symbol>
+    <symbol id="spark-icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+    <symbol id="spark-icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="spark-icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="spark-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="spark-icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></symbol>
+    <symbol id="spark-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="spark-icon-refresh" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 .5 5M20 4v5h-5"/></symbol>
+    <symbol id="spark-icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#appMain">Skip to main content</a>
+  <div id="viewAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="noise"></div>
+  <div class="motion-atmosphere" aria-hidden="true"><i class="motion-fog fog-one"></i><i class="motion-fog fog-two"></i><i class="motion-glint"></i></div>
+  <div id="levelReward" class="level-reward" aria-live="polite" aria-hidden="true"><div class="level-reward-ring"></div><span class="level-reward-star">✦</span><small>LEVEL UP</small><b id="levelRewardNumber">2</b><p>Momentum upgraded</p><em id="levelRewardCoins">+70 🪙</em></div>
+  <div id="rewardBurstLayer" class="reward-burst-layer" aria-hidden="true"></div>
+  <div id="achievementCeremony" class="reward-ceremony achievement-ceremony" aria-live="polite" aria-hidden="true">
+    <div class="ceremony-aura"></div><div class="ceremony-card"><span class="ceremony-kicker">ACHIEVEMENT UNLOCKED</span><div id="ceremonyAchievementIcon" class="ceremony-icon">🏆</div><h2 id="ceremonyAchievementName">First Step</h2><p id="ceremonyAchievementDesc">Complete your first quick win</p><div class="ceremony-reward"><span>+50</span> 🪙</div></div>
+  </div>
+  <div id="streakCeremony" class="reward-ceremony streak-ceremony" aria-live="polite" aria-hidden="true">
+    <div class="ceremony-aura"></div><div class="ceremony-card"><span class="ceremony-kicker">STREAK SAVED</span><div class="ceremony-icon flame">🔥</div><h2><span id="streakCeremonyDays">3</span> day streak</h2><p>You showed up again. Keep the chain alive.</p><div class="ceremony-reward"><span id="streakCeremonyCoins">+11</span> 🪙</div></div>
+  </div>
+  <div id="dailyBonusCeremony" class="reward-ceremony daily-bonus-ceremony" aria-live="polite" aria-hidden="true">
+    <div class="ceremony-aura"></div><div class="ceremony-card"><span class="ceremony-kicker">DAILY COMPLETE</span><div class="ceremony-icon chest">🎁</div><h2>Mission chest unlocked</h2><p>All three daily missions are claimed.</p><div class="ceremony-reward"><span>+50</span> 🪙 <i>+25 XP</i></div></div>
+  </div>
+  <div id="weeklyBonusCeremony" class="reward-ceremony weekly-bonus-ceremony" aria-live="polite" aria-hidden="true">
+    <div class="ceremony-aura"></div><div class="ceremony-card"><span class="ceremony-kicker">WEEKLY COMPLETE</span><div class="ceremony-icon chest">🏆</div><h2>Weekly chest unlocked</h2><p>You completed every weekly challenge.</p><div class="ceremony-reward"><span>+180</span> 🪙 <i>+100 XP</i></div></div>
+  </div>
+  <div id="balancedDayCeremony" class="reward-ceremony perfect-day-ceremony" aria-live="polite" aria-hidden="true">
+    <div class="ceremony-aura"></div><div class="ceremony-card"><span class="ceremony-kicker">BALANCED DAY</span><div class="ceremony-icon">🌟</div><h2>Full-spectrum momentum</h2><p>Quick Win, Focus, Reset and Mood — all done today.</p><div class="ceremony-reward"><span>+60</span> 🪙 <i>+30 XP</i></div></div>
+  </div>
+  <div id="comebackCeremony" class="reward-ceremony comeback-ceremony" aria-live="polite" aria-hidden="true">
+    <div class="ceremony-aura"></div><div class="ceremony-card"><span class="ceremony-kicker">WELCOME BACK</span><div class="ceremony-icon">💫</div><h2>Your momentum is still here</h2><p>No punishment for missing days. Start with one clean action.</p><div class="ceremony-reward"><span>+35</span> 🪙 <i>+20 XP</i></div></div>
+  </div>
+  <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-frame">
+    <header class="topbar home-mode" id="topbar">
+      <button class="brand nav-link" data-view="dashboard" aria-label="Go to Today"><img class="brand-mark" src="assets/spark-mark-64.png" width="64" height="64" decoding="async" alt="" aria-hidden="true" /><span>SPARK</span></button>
+      <nav class="desktop-nav landing-nav" aria-label="Landing navigation">
+        <button class="nav-link active" data-view="home">Home</button>
+        <button id="openFeatures" class="landing-action" type="button">Features</button>
+        <button id="openAboutHome" class="landing-action" type="button">About</button>
+      </nav>
+      <nav class="desktop-nav app-nav" aria-label="App navigation">
+        <button class="nav-link" data-view="dashboard">Today</button>
+        <button class="nav-link" data-view="explore">Explore</button>
+        <button class="nav-link" data-view="progress">Progress</button>
+      </nav>
+      <div class="top-actions home-actions">
+        <button class="primary compact nav-link" data-view="dashboard">Get Started</button>
+      </div>
+      <div class="top-actions app-actions">
+        <button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button>
+        <button class="v24-command-trigger" id="openCommandPalette" type="button" aria-label="Open command palette"><span>⌘</span><small>Command</small></button>
+        <button class="coin-pill nav-link" data-view="rewards" aria-label="Open Challenge Pass"><span>🪙</span><b id="headerCoins">0</b></button>
+        <button class="sound-btn" id="soundToggle" aria-label="Sound effects" aria-pressed="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-volume"></use></svg></button>
+        <button class="avatar nav-link" data-view="settings" aria-label="Open settings"><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-settings"></use></svg></button>
+      </div>
+    </header>
+
+    <div class="spark-v40-recovery-warning" id="sparkStorageWarning" role="alert" hidden>
+      <div><b>SPARK could not read your saved data.</b><p>Automatic saving is paused so the original data isn't overwritten. Export the unreadable file before deciding to start fresh.</p></div>
+      <button type="button" id="sparkExportCorrupt">Save original data</button>
+      <button type="button" id="sparkResetCorrupt">Start fresh safely</button>
+    </div>
+    <section class="spark-v42-tab-warning" id="sparkTabWarning" role="alert" aria-labelledby="sparkTabTitle" hidden>
+      <div><h2 id="sparkTabTitle">SPARK data changed in another tab</h2>
+        <p>Automatic saving in this tab is paused to protect your work. Export this tab's data before reloading; changes from different tabs are not merged automatically.</p></div>
+      <div class="spark-v42-tab-actions"><button type="button" id="sparkTabExport">Export this tab</button><button type="button" id="sparkTabReload">Reload latest save</button></div>
+    </section>
+    <main id="appMain" tabindex="-1">
+      <!-- HOME -->
+      <section class="view active" id="view-home" aria-label="Home">
+        <article class="hero-scene panel">
+          <div class="scene-stars"></div><div class="mountains mountains-back"></div><div class="mountains mountains-front"></div><div class="scene-glow"></div>
+          <div class="hero-content">
+            <span class="eyebrow"><i></i> YOUR DAILY MOMENTUM</span>
+            <h1>Small Actions.<br><span>At Your Pace.</span></h1>
+            <p>Tiny steps, a quieter mind, your own pace.<br>Your daily momentum, one clean action at a time.</p>
+            <div class="hero-actions">
+              <button class="primary big nav-link" data-view="dashboard">Start Your Journey <b>→</b></button>
+              <button class="ghost big" id="homeQuickWin">⚡ Give me a quick win</button>
+            </div>
+            <div class="home-info-actions" aria-label="Learn about SPARK">
+              <button id="openFeaturesInline" type="button">Features</button>
+              <button id="openAboutInline" type="button">About SPARK</button>
+            </div>
+            <div class="hero-mini-grid" id="homeFeatures">
+              <div><span>⚡</span><b>Quick Wins</b><small>Instant momentum</small></div>
+              <div><span>🎯</span><b>Build Habits</b><small>Small daily actions</small></div>
+              <div><span>💜</span><b>Pause</b><small>Notice how you feel</small></div>
+              <div><span>✨</span><b>Level Up</b><small>See real progress</small></div>
+            </div>
+            <div id="homeAbout" class="home-about-line">Nothing to prove. Start where you are. ✨</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- EXPLORE: all existing skills stay available, without crowding Today -->
+      <section class="view shell-screen spark-v43-explore" id="view-explore" aria-label="Explore wellbeing tools" aria-hidden="true">
+        <div class="page-top"><button class="back nav-link" data-view="dashboard" aria-label="Back to today"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button><div><span class="eyebrow">YOUR TOOLKIT</span><h2>Explore at your own pace</h2><p>Choose a practice. You can always stop or switch.</p></div></div>
+        <section class="spark-toolkit panel" aria-labelledby="sparkToolkitTitle">
+          <div class="spark-toolkit-head"><div><span class="spark-toolkit-kicker">PRACTICAL TOOLS · AT YOUR PACE</span><h3 id="sparkToolkitTitle">A little support for right now</h3><p>Pick a practice. Nothing to complete and no perfect way to feel.</p></div><button type="button" class="spark-help-open" data-support>Need support?</button></div>
+          <button type="button" id="mindfulOpen" class="mindful-launch"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><span><b>Mindfulness practice</b><small>Choose a mindful path · 1–15 minutes</small></span><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></span></button>
+          <div class="spark-toolkit-grid">
+            <button type="button" data-spark-tool="ground"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-ground"></use></svg></span><b>Grounding</b><small>Reconnect with the present · 1–2 min</small></button>
+            <button type="button" data-spark-tool="thought"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><b>Make room for a thought</b><small>Pause and notice · 2–3 min</small></button>
+            <button type="button" data-spark-tool="step"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-up"></use></svg></span><b>One meaningful step</b><small>Choose a manageable action · 2 min</small></button>
+            <button type="button" data-spark-tool="kind"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-heart"></use></svg></span><b>Self-compassion</b><small>Try a kinder inner voice · 2 min</small></button>
+            <button type="button" data-spark-tool="worry"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-cloud"></use></svg></span><b>Put a worry down</b><small>Separate action from rumination · 2 min</small></button>
+            <button type="button" data-spark-tool="winddown"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><b>Evening reset</b><small>Leave room for rest · 2 min</small></button>
+          </div>
+          <p class="spark-toolkit-foot">For everyday wellbeing. These exercises cannot diagnose or treat illness. <button type="button" data-spark-tool="sources">Sources &amp; privacy</button></p>
+        </section>
+        <section class="spark-other-tools" aria-labelledby="sparkOtherToolsTitle">
+          <div class="spark-other-heading"><span>MORE WAYS TO FEEL GOOD</span><h3 id="sparkOtherToolsTitle">Explore your toolkit</h3><p>Find focus, reflect or take a breathing break.</p></div>
+        <div class="spark-v43-paths" aria-label="Other tools">
+          <button type="button" class="spark-v43-path nav-link" data-view="focus"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-focus"></use></svg></span><b>Find focus</b><small>A gentle start or a focused work block</small><em aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em></button>
+          <button type="button" class="spark-v43-path nav-link" data-view="reset"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-wind"></use></svg></span><b>Breathing reset</b><small>Gentle pacing with an optional lakeside scene</small><em aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em></button>
+          <button type="button" class="spark-v43-path" data-journal-open><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-heart"></use></svg></span><b>My journal</b><small>Private notes and gentle reflections</small><em aria-hidden="true">→</em></button>
+          <button type="button" class="spark-v43-path nav-link" data-view="insights"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><b>Your reflections</b><small>Journal, patterns and optional guidance</small><em aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em></button>
+          <button type="button" class="spark-v43-path nav-link" data-view="rewards"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-gem"></use></svg></span><b>Challenges & rewards</b><small>Optional progress motivation, never required</small><em aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em></button>
+        </div>
+        </section>
+        <p class="spark-v43-explore-foot">Nothing here is a test. The tools support everyday wellbeing and are not a substitute for professional care.</p>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="view shell-screen dashboard-shell" id="view-dashboard" aria-label="Today dashboard" aria-hidden="true">
+        <div class="dashboard-head">
+          <div><span class="eyebrow"><i></i> YOUR SPACE FOR TODAY</span><h2 id="greeting">Today</h2><time id="todayDate"></time></div>
+          <div class="dashboard-head-actions">
+            <button type="button" class="today-journal" data-journal-open>Journal</button>
+            <button class="v24-customize-trigger" id="openDashboardCustomizer" type="button" aria-label="Customize dashboard"><span>⊞</span><small>Customize</small></button>
+            <div class="streak-chip"><span>🔥</span><div><b id="dashStreak">1</b><small>day streak</small></div></div>
+          </div>
+        </div>
+
+        <section class="pause-room" aria-labelledby="pauseRoomTitle">
+          <div class="pause-room-hero">
+            <div class="pause-room-intro">
+              <span class="pause-room-kicker">THE PAUSE ROOM</span>
+              <h3 id="pauseRoomTitle">Take a moment<br>for yourself.</h3>
+              <p>Notice the sounds, the light and the ground beneath you. Stop whenever you like.</p>
+              <button class="pause-room-start" id="pauseRoomStart" type="button" data-pause-practice="senses" data-start-now><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-play"></use></svg> Start a 1-minute pause</button>
+            </div>
+            <img src="assets/quiet-lake.webp" width="768" height="432" decoding="async" alt="">
+          </div>
+          <div class="pause-room-choices">
+            <h4>What would feel helpful right now?</h4>
+            <div class="pause-room-grid">
+              <button type="button" data-pause-practice="breath"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-wind"></use></svg></span><span><b>Feel a little calmer</b><small>Notice your natural breath</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></button>
+              <button type="button" data-pause-practice="senses"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-ground"></use></svg></span><span><b>Come back to the present</b><small>Ground yourself through your senses</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></button>
+              <button type="button" data-spark-tool="low"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-spark"></use></svg></span><span><b>When energy is low</b><small>Choose one small, doable action</small></span><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-chevron"></use></svg></button>
+              <button type="button" data-spark-tool="worry"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-cloud"></use></svg></span><span><b>Set a worry aside</b><small>Decide what can wait</small></span><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-chevron"></use></svg></button>
+              <button type="button" data-pause-practice="body"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span><span><b>Ease into a pause</b><small>Find a comfortable point of support</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></button>
+              <button type="button" data-pause-practice="kind"><span class="pause-room-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-heart"></use></svg></span><span><b>Be kinder to yourself</b><small>Try a gentler inner voice</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></button>
+            </div>
+            <div class="pause-room-foot">
+              <small>1–15 minutes · No session log</small>
+              <button type="button" class="nav-link" data-view="explore">Explore all practices <svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></button>
+            </div>
+          </div>
+        </section>
+        <details class="pause-room-more">
+          <summary><span><b>Help me choose</b><small>Get a suggestion based on time and energy</small></span><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-plus"></use></svg></summary>
+          <section class="spark-pause panel" aria-labelledby="sparkPauseTitle">
+          <div class="spark-pause-heading"><div><h3 id="sparkPauseTitle">What do you need right now?</h3><p>One small suggestion, matched to your time.</p></div></div>
+          <div class="spark-pause-choices spark-v40-choices" role="group" aria-label="Choose what you need right now">
+            <button type="button" data-pause-choice="calm" aria-pressed="false"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-moon"></use></svg></span> Feel calmer</button>
+            <button type="button" data-pause-choice="focus" aria-pressed="false"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-focus"></use></svg></span> Find focus</button>
+            <button type="button" data-pause-choice="unload" aria-pressed="false"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-cloud"></use></svg></span> Clear my head</button>
+            <button type="button" data-pause-choice="energy" aria-pressed="false"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-up"></use></svg></span> A little energy</button>
+            <button type="button" data-pause-choice="checkin" aria-pressed="false"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-heart"></use></svg></span> Check in</button>
+          </div>
+          <div class="spark-v40-preferences" aria-label="Optional recommendation details">
+            <label>Time available <select id="sparkNeedTime"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select></label>
+            <label>Energy (optional) <select id="sparkNeedEnergy"><option value="">Not specified</option><option value="low">Low</option><option value="normal">Usual</option><option value="high">Plenty</option></select></label>
+          </div>
+          <div class="spark-pause-result spark-v40-result" id="sparkPauseResult" role="status" aria-live="polite" hidden>
+            <div><span class="spark-v40-recommendation-label">A SUGGESTION, NOT A SCORE</span><b id="sparkPauseResultTitle"></b><p id="sparkPauseResultText"></p>
+              <details class="spark-v40-why"><summary>Why this suggestion?</summary><p id="sparkNeedReason"></p></details>
+            </div>
+            <button type="button" id="sparkPauseGo" class="spark-v40-go"></button>
+          </div>
+          <p class="spark-pause-privacy">These selections are temporary and never added to your backup.</p>
+          </section>
+        </details>
+
+
+
+        <details class="spark-v43-more" id="sparkV43More">
+          <summary><span><b>More for your day</b><small>Optional plans, quick actions and personal progress</small></span><span aria-hidden="true" class="spark-v43-expand-icon"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-plus"></use></svg></span></summary>
+          <div id="sparkV43MoreContent" class="spark-v43-more-content">
+        <article class="momentum-card panel" data-v24-dashboard-section="momentum">
+          <div class="momentum-level">
+            <div class="level-row"><b id="dashLevel">Level 1</b><span id="dashXpText">0 / 100 XP</span></div>
+            <div class="level-track" id="levelTrack" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="dashXpBar"></div></div>
+          </div>
+          <button class="momentum-missions nav-link" data-view="rewards" aria-label="Open today’s challenge pass">
+            <span class="reward-teaser-icon">🎯</span><span><b>Today</b><small id="dashMissionStatus">0 / 3 complete</small></span><span class="reward-teaser-coins"><b id="dashCoins">0</b> 🪙</span><span class="chev">›</span>
+          </button>
+        </article>
+
+        <button class="smart-next-card panel v24-smart-hero" id="smartNextAction" data-v24-dashboard-section="smart" type="button" aria-describedby="smartNextReason">
+          <span class="smart-next-orb" id="smartNextIcon" aria-hidden="true">✦</span>
+          <span class="smart-next-copy"><small>GUIDED NEXT MOVE</small><b id="smartNextTitle">Finding your best next step…</b><span id="smartNextReason">Balancing today’s progress.</span></span>
+          <span class="smart-next-score"><b id="smartNextScore">—</b><small id="smartNextScoreLabel">priority</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+
+        <article class="v24-daily-plan panel" data-v24-dashboard-section="plan" aria-labelledby="v24DailyPlanTitle">
+          <div class="v24-plan-head"><div><span class="eyebrow">TODAY'S PLAN</span><h3 id="v24DailyPlanTitle">Three gentle next steps</h3><p id="v24PlanSummary">A lightweight plan built from your progress and current mode.</p></div><button id="refreshDailyPlan" type="button" aria-label="Refresh daily plan">↻</button></div>
+          <div id="v24DailyPlanList" class="v24-plan-list"></div>
+        </article>
+
+        <article class="adaptive-dock panel" data-v24-dashboard-section="adaptive" aria-label="Adaptive coaching controls">
+          <div class="adaptive-mode-copy"><span class="adaptive-mode-icon" aria-hidden="true">☀</span><div><small>GUIDED MODE</small><b id="adaptiveModeLabel">Auto → Momentum</b><span id="adaptiveModeDetail">Auto uses time, energy and goals. Your ratings gently tune future suggestions.</span></div></div>
+          <div class="adaptive-controls-compact">
+            <label class="adaptive-select-wrap"><span>Mode</span><select class="adaptive-mode-select"><option value="auto">Auto</option><option value="momentum">Momentum</option><option value="focus">Deep Focus</option><option value="recovery">Recovery</option><option value="winddown">Wind-down</option></select></label>
+            <div class="energy-check" role="group" aria-label="Current energy level">
+              <span>Energy</span>
+              <button type="button" data-energy="low" aria-pressed="false">Low</button>
+              <button type="button" data-energy="normal" aria-pressed="false">Normal</button>
+              <button type="button" data-energy="high" aria-pressed="false">High</button>
+            </div>
+          </div>
+          <button class="adaptive-open nav-link" data-view="insights">Your Memory + Guidance <span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></span></button>
+        </article>
+
+        <div class="action-grid" data-v24-dashboard-section="actions">
+          <button class="action-card panel" id="dashQuickWin"><span class="action-icon orange">⚡</span><div><b>Quick Win</b><small>Complete a 60-second challenge</small></div><span class="chev">›</span></button>
+          <button class="action-card panel nav-link" data-view="focus"><span class="action-icon purple">◎</span><div><b>Focus Sprint</b><small>Choose 5, 15, 25 or 45 minutes</small></div><span class="chev">›</span></button>
+          <button class="action-card panel nav-link" data-view="reset"><span class="action-icon green">🍃</span><div><b>Breathing Reset</b><small>30 sec–5 min · about 6 breaths/min</small></div><span class="chev">›</span></button>
+          <button class="action-card panel" id="openMood"><span class="action-icon pink">🙂</span><div><b>Mood Check-in</b><small>How are you feeling?</small></div><span class="chev">›</span></button>
+          <button class="action-card panel tiny-action-launch" id="openTinyActions"><span class="action-icon cyan">→</span><div><b>My Tiny Actions</b><small>After X → I will Y</small></div><span class="chev">›</span></button>
+        </div>
+
+        <article class="dashboard-summary panel" data-v24-dashboard-section="summary">
+          <div class="summary-stats">
+            <div><span>⚡</span><b id="dashWins">0</b><small>wins</small></div>
+            <div><span>◎</span><b id="dashFocus">0</b><small>focus min</small></div>
+            <div><span>🙂</span><b id="dashMood">0</b><small>check-ins</small></div>
+          </div>
+          <div class="summary-quote"><p id="dashQuote">Progress feels good — and you're doing great.</p><button id="newQuote" class="quote-refresh" aria-label="Show another thought">↻</button></div>
+          <button class="summary-progress nav-link" data-view="progress">Progress <span>→</span></button>
+        </article>
+          </div>
+        </details>
+      </section>
+
+      <!-- FOCUS -->
+      <section class="view" id="view-focus" aria-label="Focus Sprint" aria-hidden="true">
+        <article class="focus-scene panel scene-card">
+          <div class="lake-glow"></div><div class="mountains focus-mountains"></div>
+          <div class="scene-card-inner">
+            <button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button>
+            <h2 class="page-label">Focus Sprint</h2>
+            <label class="focus-intention-label" for="focusIntention">What would you like to focus on? <small>Optional</small></label>
+            <input id="focusIntention" class="focus-intention" maxlength="120" autocomplete="off" placeholder="One thing at a time" aria-describedby="focusIntentionNote">
+            <small class="focus-intention-note" id="focusIntentionNote">Kept only in this tab while it is open.</small>
+            <div class="focus-timer" id="focusTimer" role="timer" aria-live="off" aria-label="5 minutes remaining">05:00</div>
+            <p id="focusStatus" role="status" aria-live="polite">Choose a duration and focus on one thing.</p>
+            <div class="focus-duration-row" role="group" aria-label="Focus duration"><button class="focus-duration active" data-minutes="5" aria-pressed="true">5 min</button><button class="focus-duration" data-minutes="15" aria-pressed="false">15 min</button><button class="focus-duration" data-minutes="25" aria-pressed="false">25 min</button><button class="focus-duration" data-minutes="45" aria-pressed="false">45 min</button></div>
+            <button class="play-btn" id="startFocus" aria-label="Start or pause focus sprint">▶</button>
+            <button type="button" id="focusAudioToggle" aria-pressed="false">Sound off</button>
+            <div class="focus-actions" role="group" aria-label="Focus soundscape">
+              <button class="soundscape active" data-soundscape="Music" aria-pressed="true"><span>♫</span><small>Tones</small></button>
+              <button class="soundscape" data-soundscape="Ambient" aria-pressed="false"><span>◌</span><small>Ambient</small></button>
+              <button class="soundscape" data-soundscape="Forest" aria-pressed="false"><span>♧</span><small>Forest</small></button>
+            </div>
+            <div class="progress-line" id="focusProgressTrack" role="progressbar" aria-label="Focus sprint progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="focusProgress"></div></div>
+            <button class="reset-link" id="resetFocus">Reset sprint</button>
+            <blockquote>“Distraction-free today, a brighter tomorrow.”</blockquote>
+          </div>
+        </article>
+      </section>
+
+      <!-- RESET -->
+      <section class="view" id="view-reset" aria-label="Breathing Reset" aria-hidden="true">
+        <article class="breath-scene panel scene-card">
+          <div class="forest-haze"></div><div class="mountains breath-mountains"></div>
+          <div class="scene-card-inner">
+            <button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button>
+            <h2 class="page-label">Breathing Reset</h2>
+            <div class="breath-orb" id="breathOrb" aria-describedby="breathCount"><div><b id="breathPhase" role="status" aria-live="polite">Ready</b><small id="breathHint">Slow down for a moment.</small></div></div>
+            <div class="duration-row" role="group" aria-label="Breathing duration">
+              <button class="duration active" data-seconds="30" aria-pressed="true">30s</button>
+              <button class="duration" data-seconds="60" aria-pressed="false">1 min</button>
+              <button class="duration" data-seconds="120" aria-pressed="false">2 min</button>
+              <button class="duration" data-seconds="300" aria-pressed="false">5 min</button>
+            </div>
+            <button class="primary breath-start" id="startBreathing" type="button">Start reset</button>
+            <p class="breath-count" id="breathCount" role="timer" aria-live="off">30 seconds</p><p class="spark-breath-safety">Practise in a safe place, never while driving. Breathe gently, without forcing the pace. If you feel dizzy or uncomfortable, stop and return to your natural breathing.</p>
+            <figure class="quiet-lake" aria-labelledby="quietLakeTitle">
+              <div class="quiet-lake-media">
+                <img src="assets/quiet-lake.webp" width="768" height="432" loading="lazy" decoding="async" alt="">
+              </div>
+              <figcaption>
+                <div><b id="quietLakeTitle">Quiet lakeside</b><small>Let your gaze rest on the water. Breathe at your own pace.</small></div>
+                <button type="button" id="quietLakeToggle" hidden><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-play"></use></svg><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-pause"></use></svg><span>Play scene</span></button>
+                <p id="quietLakeStatus" role="status" hidden></p>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="view shell-screen progress-shell" id="view-progress" aria-label="Progress" aria-hidden="true">
+        <div class="page-top"><button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button><div><span class="eyebrow">YOUR JOURNEY</span><h2>Your Progress</h2></div><div class="progress-top-actions"><button class="progress-achievements nav-link" data-view="insights">Guidance <span>→</span></button><button class="progress-achievements nav-link" data-view="achievements">Achievements <span>→</span></button></div></div>
+        <section class="spark-week panel" aria-labelledby="sparkWeekTitle">
+          <div class="spark-week-header"><div><span class="spark-toolkit-kicker">A GENTLE LOOK BACK</span><h3 id="sparkWeekTitle">Your last 7 days</h3><p>Notice what you made time for. Rest days are part of life, too.</p></div></div>
+          <div class="spark-week-metrics" id="sparkWeekMetrics"></div>
+          <h4>Mood check-ins</h4><div class="spark-week-moods" id="sparkWeekMoods"></div>
+          <p class="spark-week-note">Only check-ins you chose to save are shown. This is a personal record, not an assessment.</p>
+        </section>
+
+        <button type="button" class="spark-help-open" data-journal-open>Open your journal</button>
+        <details class="spark-all-time"><summary><span><b>All-time activity</b><small>Streak, level and activity totals</small></span><span aria-hidden="true">＋</span></summary>
+        <div class="progress-stats">
+          <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-spark"></use></svg></span><div><b id="progressStreak">1</b><small>day streak</small></div></article>
+          <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-spark"></use></svg></span><div><b id="progressLevel">1</b><small id="progressXp">0 / 100 XP</small></div></article>
+          <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-up"></use></svg></span><div><b id="progressWins">0</b><small>quick wins</small></div></article>
+          <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-focus"></use></svg></span><div><b id="progressFocus">0</b><small>focus sessions</small></div></article>
+          <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-heart"></use></svg></span><div><b id="progressMood">0</b><small>mood check-ins</small></div></article>
+          <article class="metric panel"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-wind"></use></svg></span><div><b id="progressReset">0</b><small>reset minutes</small></div></article>
+        </div>
+        </details>
+
+        <div class="progress-lower-grid">
+        <article class="panel streak-panel">
+          <div class="section-title"><div><span class="eyebrow">CONSISTENCY</span><h3>Your Streak</h3></div><span class="streak-note" id="streakNote">Keep it alive 🔥</span></div>
+          <div class="week-row" id="weekRow"></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="section-title"><div><span class="eyebrow">MOMENTUM</span><h3>Last 7 days</h3></div><span class="chart-total" id="chartTotal">0 XP</span></div>
+          <div class="bar-chart" id="barChart"></div>
+        </article>
+        </div>
+
+        <article class="panel v24-calendar-panel" aria-labelledby="v24CalendarTitle">
+          <div class="section-title"><div><span class="eyebrow">ACTIVITY MAP</span><h3 id="v24CalendarTitle">Momentum calendar</h3></div><div class="v24-calendar-legend"><span>Less</span><i></i><i></i><i></i><i></i><span>More</span></div></div>
+          <div class="v24-calendar-meta"><button id="v24CalendarPrev" type="button" aria-label="Previous month">←</button><b id="v24CalendarMonth">Month</b><button id="v24CalendarNext" type="button" aria-label="Next month">→</button></div>
+          <div id="v24StatsCalendar" class="v24-stats-calendar" role="grid" aria-label="Monthly activity calendar"></div>
+        </article>
+      </section>
+
+      <!-- INTELLIGENCE -->
+      <section class="view shell-screen intelligence-shell" id="view-insights" aria-label="Recommendation guidance" aria-hidden="true">
+        <div class="page-top intelligence-page-top">
+          <button class="back nav-link" data-view="progress" aria-label="Back to progress">←</button>
+          <div><span class="eyebrow">GUIDED + FEEDBACK LEARNING</span><h2>Recommendation Lab</h2></div>
+          <div class="intelligence-health-pill"><span id="engineHealthDot">●</span><b id="engineHealthLabel">Healthy</b></div>
+        </div>
+
+        <div class="intelligence-hero-grid">
+          <article class="panel intelligence-mode-card">
+            <div class="section-title"><div><span class="eyebrow">RIGHT NOW</span><h3 id="insightModeTitle">Auto → Momentum</h3></div><span class="adaptive-confidence" id="adaptiveConfidence">Rule-based</span></div>
+            <p id="insightModeText">Auto uses explicit rules from time, energy and goals. Your “Did this help?” ratings add a small evidence-weighted adjustment after enough feedback.</p>
+            <div class="adaptive-mode-switcher" role="group" aria-label="Adaptive mode">
+              <span>Mode</span>
+              <button type="button" data-adaptive-mode="auto" aria-pressed="false">Auto</button>
+              <button type="button" data-adaptive-mode="momentum" aria-pressed="false">Momentum</button>
+              <button type="button" data-adaptive-mode="focus" aria-pressed="false">Deep Focus</button>
+              <button type="button" data-adaptive-mode="recovery" aria-pressed="false">Recovery</button>
+              <button type="button" data-adaptive-mode="winddown" aria-pressed="false">Wind-down</button>
+            </div>
+            <div class="energy-check energy-check-large" role="group" aria-label="Current energy level">
+              <span>How is your energy?</span>
+              <button type="button" data-energy="low" aria-pressed="false">Low</button>
+              <button type="button" data-energy="normal" aria-pressed="false">Normal</button>
+              <button type="button" data-energy="high" aria-pressed="false">High</button>
+            </div>
+            <p class="adaptive-decision" id="adaptiveDecisionReason">Auto explains exactly why the current profile is active.</p><p class="adaptive-lock-note"><span aria-hidden="true">🔒</span> Modes change recommendations only. Daily missions and weekly targets never move when you switch mode or energy.</p>
+          </article>
+
+          <article class="panel adaptive-profile-card">
+            <div class="section-title"><div><span class="eyebrow">YOUR PATTERN</span><h3>Recent activity profile</h3></div><span id="adaptiveDifficultyBadge" class="difficulty-badge">Balanced</span></div>
+            <div class="adaptive-profile-grid" id="adaptiveProfileGrid"></div>
+            <p id="adaptiveProfileNote">Activity counts from the last 28 days. Rated actions can gently tune recommendations.</p>
+          </article>
+        </div>
+
+        <section class="panel v30-memory-card" aria-labelledby="v30MemoryTitle">
+          <div class="v30-memory-heading">
+            <div><span class="eyebrow">YOUR PRIVATE LEARNING MEMORY</span><h3 id="v30MemoryTitle">SPARK remembers your patterns</h3></div>
+            <span class="v30-memory-lock" aria-label="Stored on this device and included in optional backups">⌑ <small>Local + backups</small></span>
+          </div>
+          <p class="v30-memory-intro">Weekly summaries keep up to a year of activity and optional ratings, even when older entries leave the recent journal. They stay in this browser unless you choose to export a backup.</p>
+          <div id="v30MemoryStats" class="v30-memory-stats" aria-live="polite"></div>
+          <p id="v30MemoryInsight" class="v30-memory-insight">With a little more activity, useful patterns will appear here.</p>
+        </section>
+
+        <div class="intelligence-grid">
+          <article class="panel weekly-review-card">
+            <div class="section-title"><div><span class="eyebrow">WEEKLY MOMENTUM</span><h3>Normalized to your goals</h3></div><span id="weeklyReviewTrend" class="trend-chip">0%</span></div>
+            <div class="weekly-review-stats" id="weeklyReviewStats"></div>
+            <p class="weekly-review-insight" id="weeklyReviewInsight">Complete a few actions and SPARK will surface a useful pattern.</p>
+          </article>
+
+          <article class="panel goals-card">
+            <div class="section-title"><div><span class="eyebrow">YOUR GOALS</span><h3>Weekly targets</h3></div><span id="goalsOverall">0%</span></div>
+            <div class="goal-list">
+              <label><span>⚡ Quick Wins</span><input id="goalWins" type="number" min="1" max="50" inputmode="numeric"><small id="goalWinsProgress">0/7</small></label>
+              <label><span>◎ Focus Sprints</span><input id="goalFocus" type="number" min="1" max="30" inputmode="numeric"><small id="goalFocusProgress">0/5</small></label>
+              <label><span>🍃 Reset minutes</span><input id="goalReset" type="number" min="1" max="120" inputmode="numeric"><small id="goalResetProgress">0/5</small></label>
+              <label><span>🙂 Mood check-ins</span><input id="goalMood" type="number" min="1" max="7" inputmode="numeric"><small id="goalMoodProgress">0/5</small></label>
+            </div>
+            <button id="saveGoals" class="primary intelligence-action">Save goals</button>
+          </article>
+
+          <article class="panel personal-bests-card">
+            <div class="section-title"><div><span class="eyebrow">PERSONAL BESTS</span><h3>Your records</h3></div><span>🏆</span></div>
+            <div class="personal-bests-grid" id="personalBestsGrid"></div>
+          </article>
+
+          <article class="panel activity-card">
+            <div class="section-title"><div><span class="eyebrow">ACTIVITY HISTORY</span><h3>Recent momentum</h3></div><button id="undoLastAction" class="undo-button" disabled>↶ Undo last action</button></div>
+            <div id="activityHistory" class="activity-history"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="view shell-screen achievements-shell" id="view-achievements" aria-label="Achievements" aria-hidden="true">
+        <div class="page-top"><button class="back nav-link" data-view="progress" aria-label="Back to progress">←</button><div><span class="eyebrow">MILESTONES</span><h2>Achievements</h2></div><div class="achievement-filters" role="group" aria-label="Filter achievements"><button class="active" data-filter="all" aria-pressed="true">All</button><button data-filter="unlocked" aria-pressed="false">Unlocked</button><button data-filter="locked" aria-pressed="false">Locked</button></div></div>
+        <div class="achievement-list" id="achievementList"></div>
+      </section>
+
+      <!-- REWARDS -->
+      <section class="view shell-screen rewards-shell" id="view-rewards" aria-label="Challenge Pass" aria-hidden="true">
+        <div class="page-top rewards-page-top"><button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button><div><span class="eyebrow">CHALLENGE PASS</span><h2>Daily + Weekly Momentum</h2></div><div class="wallet-pill"><span>🪙</span><b id="rewardCoins">0</b><small>coins</small></div></div>
+        <div class="rewards-hero panel">
+          <div><span class="eyebrow"><i></i> TODAY</span><h3>Three missions. One clean win.</h3><p>Finish small actions, claim rewards, build your weekly chest.</p></div>
+          <div class="daily-ring" id="dailyRing" role="progressbar" aria-label="Daily mission progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><b id="dailyRingValue">0/3</b><small>claimed</small></div>
+        </div>
+        <div class="reward-tabs-row">
+          <div class="reward-tabs" role="tablist" aria-label="Challenge period">
+            <button id="rewardTabDaily" class="reward-tab active" data-reward-tab="daily" role="tab" aria-selected="true" aria-controls="rewardDailyPanel" tabindex="0">Today</button>
+            <button id="rewardTabWeekly" class="reward-tab" data-reward-tab="weekly" role="tab" aria-selected="false" aria-controls="rewardWeeklyPanel" tabindex="-1">Weekly</button>
+          </div>
+          <button class="reward-tab nav-link store-tab-link" data-view="store" aria-label="Open Reward Store">Store <span aria-hidden="true">🛍️</span></button>
+        </div>
+        <div id="rewardDailyPanel" class="reward-tab-panel active" role="tabpanel" aria-labelledby="rewardTabDaily">
+          <article class="panel missions-panel">
+            <div class="section-title"><div><span class="eyebrow">DAILY MISSIONS</span><h3>Today’s quests</h3></div><span class="mission-reset" id="missionResetCountdown">resets tonight</span></div>
+            <div id="dailyMissionList" class="daily-mission-list"></div>
+            <div class="daily-bonus-grid">
+              <button type="button" id="dailyBonusCard" class="daily-bonus-card bonus-claim-card" disabled><span>🎁</span><div><b>Daily chest</b><small id="dailyBonusHint">Claim all 3 missions</small></div><strong id="dailyBonusProgress">0/3</strong></button>
+              <div id="balancedDayCard" class="daily-bonus-card perfect-day-card"><span>🌟</span><div><b>Balanced Day</b><small>Win + Focus + Reset + Mood</small></div><strong id="balancedDayProgress">0/4</strong></div>
+            </div>
+          </article>
+        </div>
+        <div id="rewardWeeklyPanel" class="reward-tab-panel" role="tabpanel" aria-labelledby="rewardTabWeekly" hidden>
+          <article class="panel missions-panel weekly-panel">
+            <div class="section-title"><div><span class="eyebrow">WEEKLY CHALLENGES</span><h3>This week’s momentum</h3></div><span class="mission-reset" id="weeklyResetCountdown">resets Monday</span></div>
+            <div id="weeklyMissionList" class="daily-mission-list weekly-mission-list"></div>
+            <button type="button" id="weeklyBonusCard" class="daily-bonus-card weekly-bonus-card bonus-claim-card" disabled><span>🏆</span><div><b>Weekly chest</b><small id="weeklyBonusHint">Claim every weekly challenge</small></div><strong id="weeklyBonusProgress">0/4</strong></button>
+          </article>
+        </div>
+        <div class="challenge-footer">
+          <button class="challenge-secondary nav-link" data-view="progress"><span>↗</span><b>Progress</b><small>See your weekly momentum</small></button>
+          <button class="challenge-secondary nav-link" data-view="achievements"><span>🏆</span><b>Achievements</b><small>See unlocked milestones</small></button>
+        </div>
+      </section>
+
+      <!-- STORE -->
+      <section class="view shell-screen store-shell" id="view-store" aria-label="Reward Store" aria-hidden="true">
+        <div class="page-top store-page-top"><button class="back nav-link" data-view="rewards" aria-label="Back to rewards">←</button><div><span class="eyebrow">REWARD STORE</span><h2>Spend your momentum</h2></div><div class="wallet-pill"><span>🪙</span><b id="storeCoins">0</b><small>coins</small></div></div>
+        <div class="store-hero panel">
+          <div><span class="eyebrow"><i></i> YOUR COLLECTION</span><h3>Earn it. Unlock it. Make SPARK yours.</h3><p>No paywall — everything here is unlocked only with coins you earn inside SPARK.</p></div>
+          <div class="collection-count"><b id="collectionCount">0</b><small>owned</small></div>
+        </div>
+        <div class="store-filters" role="group" aria-label="Filter store categories">
+          <button class="store-filter active" data-store-filter="all" aria-pressed="true">All</button>
+          <button class="store-filter" data-store-filter="theme" aria-pressed="false">Themes</button>
+          <button class="store-filter" data-store-filter="scenery" aria-pressed="false">Scenery</button>
+          <button class="store-filter" data-store-filter="badge" aria-pressed="false">Badges</button>
+          <button class="store-filter" data-store-filter="frame" aria-pressed="false">Frames</button>
+        </div>
+        <div id="storeGrid" class="store-grid"></div>
+        <article class="panel equipped-panel">
+          <div><span class="eyebrow">EQUIPPED</span><h3>Your current loadout</h3></div>
+          <div id="equippedLoadout" class="equipped-loadout"></div>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view shell-screen settings-shell" id="view-settings" aria-label="Settings" aria-hidden="true">
+        <div class="page-top"><button class="back nav-link" data-view="dashboard" aria-label="Back to dashboard"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-back"></use></svg></button><div><span class="eyebrow">PERSONALIZE</span><h2>Settings</h2></div></div>
+        <article class="panel settings-card">
+          <h3>Theme</h3>
+          <div class="theme-row" role="group" aria-label="Theme">
+            <button class="theme-swatch active" data-theme="aurora"><span class="swatch aurora"></span><small>Aurora</small></button>
+            <button class="theme-swatch" data-theme="sunset"><span class="swatch sunset"></span><small>Sunset</small></button>
+            <button class="theme-swatch" data-theme="forest"><span class="swatch forest"></span><small>Forest</small></button>
+            <button class="theme-swatch" data-theme="ocean"><span class="swatch ocean"></span><small>Ocean</small></button>
+          </div>
+          <div class="setting-row"><div><b>Sound Effects</b><small>Soft feedback when you make progress</small></div><label class="switch"><input id="settingSound" type="checkbox" checked aria-label="Sound effects"><span></span></label></div>
+          <div class="setting-row"><div><b>Motivational Quotes</b><small>Show positive prompts around the app</small></div><label class="switch"><input id="settingQuotes" type="checkbox" checked aria-label="Motivational quotes"><span></span></label></div>
+          <div class="setting-row"><div><b>In-app nudges</b><small>Gentle reminders while SPARK is open</small></div><label class="switch"><input id="settingNotifications" type="checkbox" checked aria-label="In-app nudges"><span></span></label></div>
+          <div class="setting-row"><div><b>Motion Effects</b><small>Parallax, atmosphere and interface transitions</small></div><label class="switch"><input id="settingMotion" type="checkbox" checked aria-label="Motion effects"><span></span></label></div>
+          <div class="setting-row"><div><b>Gentle Mode</b><small>Hide score pressure and reward prompts across the app. Your progress is preserved.</small></div><label class="switch"><input id="settingGentleMode" type="checkbox" aria-label="Gentle mode: hide scores and streaks"><span></span></label></div>
+          <div class="setting-row"><div><b>Celebrations</b><small>Confetti and reward celebration effects</small></div><label class="switch"><input id="settingCelebrations" type="checkbox" checked aria-label="Celebrations"><span></span></label></div>
+          <div class="setting-row"><div><b>Guided Recommendations</b><small>Rules use time, energy and goals; your ratings gently tune suggestions after enough feedback</small></div><label class="switch"><input id="settingAdaptive" type="checkbox" checked aria-label="Guided recommendations"><span></span></label></div>
+          <button class="settings-action nav-link" data-view="explore"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-grid"></use></svg></span><div><b>Explore tools</b><small>Mindfulness, grounding, focus and reflection in one place</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action nav-link" data-view="insights"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><div><b>Recommendation Lab</b><small>Normalized weekly score, goals, feedback pattern and recommendation rules</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action" id="customizeDashboardSettings"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-settings"></use></svg></span><div><b>Customize Dashboard</b><small>Reorder or hide Dashboard sections</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action" id="restartOnboarding"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-ground"></use></svg></span><div><b>SPARK Onboarding</b><small>Replay the guided setup</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action" type="button" data-spark-tool="sources"><span aria-hidden="true">ⓘ</span><div><b>Privacy &amp; evidence</b><small>Local storage, deletion and the limits of these tools</small></div></button>
+          <div class="backup-settings-card" aria-label="Data protection status">
+            <div class="backup-settings-icon" id="backupSettingsShield" data-level="none" aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-check"></use></svg></div>
+            <div><b>Data & Backup</b><small id="backupSettingsSummary">Checking protection…</small></div>
+            <button id="openRecoveryCenter" class="backup-manage-button">Manage</button>
+          </div>
+          <section class="spark-v432-storage" aria-labelledby="sparkV432StorageTitle">
+            <div class="spark-v432-storage-heading">
+              <span aria-hidden="true">▣</span>
+              <div><h3 id="sparkV432StorageTitle">Protect local data</h3><p>Your journal and progress are stored in this browser. Some browsers can clear site data when storage is low.</p></div>
+            </div>
+            <p id="sparkV432StorageStatus" role="status" aria-live="polite">Checking browser storage protection…</p>
+            <button type="button" id="sparkV432StorageRequest" hidden>Request storage protection</button>
+            <div class="spark-v433-capacity"><button type="button" id="sparkV433StorageCheck">Check available storage</button><p id="sparkV433StorageCapacity" role="status" aria-live="polite">Storage capacity is checked only when you request it.</p></div>
+            <small>Optional. Even protected browser storage can be deleted manually, when resetting the device or changing browsers. Keep a separate backup file.</small>
+          </section>
+          <button class="settings-action backup-now-action" id="backupNow"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-download"></use></svg></span><div><b>Back Up Now</b><small>Save a portable .sparkbackup recovery file</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action danger" id="resetAll"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-refresh"></use></svg></span><div><b>Reset Progress</b><small>Reset your journal, settings and activity. A recovery copy remains.</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <button class="settings-action" id="aboutSpark"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>About SPARK</b><small>V47 · Version, privacy, data storage and app philosophy</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
+          <div class="about-spark"><span>“Customize your journey.”</span></div>
+
+        </article>
+      </section>
+      <footer class="spark-signature"><span>Everyday wellbeing for adults · No medical or crisis care</span><button type="button" data-spark-tool="sources">Privacy &amp; sources</button><button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button><span class="spark-signature-mark" aria-hidden="true">✦</span><span>Created by <strong>tommyy.fit</strong></span></footer>
+    </main>
+
+    <div class="v24-mobile-context" id="v24MobileContext" aria-live="polite">
+      <button id="v24MobileContextAction" type="button"><span id="v24MobileContextIcon">⚡</span><b id="v24MobileContextLabel">Quick Win</b><small id="v24MobileContextHint">Start one clean action</small></button>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="nav-link" data-view="dashboard"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-home"></use></svg></span><small>Today</small></button>
+      <button class="nav-link" data-view="explore"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-grid"></use></svg></span><small>Explore</small></button>
+      <button class="nav-link" data-view="progress"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chart"></use></svg></span><small>Progress</small></button>
+      <button class="nav-link" data-view="settings"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-settings"></use></svg></span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <dialog id="supportDialog" class="spark-tool-dialog" aria-labelledby="supportTitle">
+    <div class="spark-dialog-top"><span class="spark-toolkit-kicker">CRISIS CONTACTS</span><form method="dialog"><button aria-label="Close support">×</button></form></div>
+    <h2 id="supportTitle" tabindex="-1" autofocus>Get help now</h2>
+    <p>If you might hurt yourself or someone else, or cannot stay safe, call local emergency services now. Move away from anything you might use to hurt yourself and ask someone you trust to stay with you.</p>
+    <div class="help-actions"><a href="tel:112">112 · EU emergency</a><a href="tel:155">155 · Czech ambulance</a></div>
+    <h3 lang="cs">Krizová pomoc v Česku</h3>
+    <p lang="cs">Pokud jsi v ohrožení, volej 155 nebo 112. Zkus nezůstávat o samotě. Můžeš říct „Není mi dobře. Můžeš teď se mnou zůstat?“</p>
+    <div class="help-actions" lang="cs"><a href="tel:116123">116 123 · Dospělí</a><a href="tel:116111">116 111 · Děti a studenti do 26 let</a></div>
+    <p>Free crisis lines in Czechia · <a href="https://linkapsychickepomoci.cz/" target="_blank" rel="noopener noreferrer">Adults</a> · <a href="https://www.linkabezpeci.cz/" target="_blank" rel="noopener noreferrer">Children and students</a></p>
+    <h3>Elsewhere</h3><p>Use your local emergency number. For other support, <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">find a helpline by country</a>.</p>
+    <p>If low mood, worry or loss of interest persists or affects daily life, contact a doctor or mental health professional. SPARK cannot provide treatment or emergency care. Nobody monitors this app.</p>
+  </dialog>
+
+  <dialog id="sparkJournal" class="spark-tool-dialog" aria-labelledby="sparkJournalTitle">
+    <div class="spark-dialog-top"><span class="spark-toolkit-kicker">LOCAL JOURNAL</span><button type="button" id="journalClose" aria-label="Close journal">×</button></div>
+    <button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button>
+    <h2 id="sparkJournalTitle" tabindex="-1">Your journal</h2>
+    <p>Saved notes are unencrypted in this browser, recovery copies and any exports. Anyone using this profile may see them. Nobody monitors your entries.</p>
+    <form id="journalForm"><label for="journalText">A moment for yourself</label><p class="journal-prompt">What would you like to make space for today?</p><textarea autocomplete="off" spellcheck="false" id="journalText" maxlength="2000" rows="5" required placeholder="Your thoughts, in your own words…"></textarea>
+      <label for="journalMood">How are you feeling? <small>Optional</small></label><select id="journalMood"><option value="">Prefer not to say</option><option value="calm">Calm</option><option value="okay">Okay</option><option value="tired">Tired</option><option value="stressed">Stressed</option><option value="other">Something else</option></select>
+      <p class="journal-privacy">Drafts can survive a reload in this tab. Clear the draft before leaving a shared device.</p>
+      <div class="journal-actions"><button type="submit" id="journalSave">Save entry</button><button type="button" id="journalCancel" hidden>Cancel editing</button><button type="button" id="journalDiscard">Clear draft</button><button type="button" id="journalExport">Export journal JSON</button></div>
+    </form>
+    <p id="journalStatus" role="status" aria-live="polite"></p>
+    <h3>Previous entries</h3><p id="journalEmpty">No entries yet. Your first note can be as short as one sentence.</p><ul id="journalList" class="journal-list"></ul>
+  </dialog>
+
+  <dialog id="mindfulDialog" class="spark-tool-dialog mindful-dialog" aria-labelledby="mindfulTitle">
+    <div class="spark-dialog-top"><button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button><button type="button" id="mindfulClose" aria-label="Close mindfulness practice">×</button></div>
+    <h2 id="mindfulTitle" tabindex="-1">A moment to notice</h2>
+    <p class="spark-tool-intro">Choose somewhere safe to pause. Keep your eyes open if you like. Skip this while driving.</p>
+    <fieldset class="mindful-duration mindful-modes" id="mindfulModes"><legend>Choose how to practice</legend>
+      <label><input type="radio" name="mindfulMode" value="senses" checked><span>◌ Senses</span></label>
+      <label><input type="radio" name="mindfulMode" value="breath"><span>≈ Natural breath</span></label>
+      <label><input type="radio" name="mindfulMode" value="body"><span>◇ Body scan</span></label>
+      <label><input type="radio" name="mindfulMode" value="kind"><span>♡ Self-kindness</span></label>
+      <label><input type="radio" name="mindfulMode" value="sounds"><span>♪ Sounds</span></label>
+      <label><input type="radio" name="mindfulMode" value="open"><span>◉ Open awareness</span></label>
+      <label><input type="radio" name="mindfulMode" value="silent"><span>○ Self-guided</span></label>
+    </fieldset>
+    <fieldset class="mindful-duration" id="mindfulDurations"><legend>Choose a duration</legend><label><input type="radio" name="mindfulDuration" value="60" checked><span>1 min</span></label><label><input type="radio" name="mindfulDuration" value="180"><span>3 min</span></label><label><input type="radio" name="mindfulDuration" value="300"><span>5 min</span></label><label><input type="radio" name="mindfulDuration" value="600"><span>10 min</span></label><label><input type="radio" name="mindfulDuration" value="900"><span>15 min</span></label></fieldset>
+    <section class="mindful-stage" aria-labelledby="mindfulPromptTitle"><div class="mindful-timer-face"><svg class="mindful-timer-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="mindful-ring-track" cx="60" cy="60" r="53"></circle><circle class="mindful-ring-progress" id="mindfulRingProgress" cx="60" cy="60" r="53" pathLength="100"></circle></svg><div class="mindful-time" id="mindfulTime" role="timer" aria-live="off" aria-label="1 minute remaining">01:00</div></div><p class="mindful-phase" id="mindfulPhase">READY WHEN YOU ARE</p><h3 id="mindfulPromptTitle" aria-live="polite">Choose an anchor</h3><p id="mindfulPrompt">Notice sounds, the feeling of your feet, or your natural breath. Choose what feels comfortable.</p><div class="mindful-track" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mindfulProgress"></span></div></section>
+    <div class="sound-strip">
+      <label for="pauseSound">Soundscape</label>
+      <select id="pauseSound"><option value="off">Silence</option><option value="shore">Lake shore</option><option value="rain">Soft rain</option></select>
+      <label for="pauseVolume">Volume</label><input id="pauseVolume" type="range" min="0" max="100" value="30">
+    </div>
+    <p id="mindfulStatus" class="spark-tool-note" role="status" aria-live="polite"></p>
+    <section id="mindfulFeedback" class="spark-v41-feedback" hidden aria-label="Optional practice reflection">
+      <p>Compared with when you started, how do you feel? <small>Optional · never saved</small></p>
+      <div role="group" aria-label="How you feel after the practice">
+        <button type="button" data-mindful-feedback="lighter" aria-pressed="false">A little lighter</button>
+        <button type="button" data-mindful-feedback="same" aria-pressed="false">About the same</button>
+        <button type="button" data-mindful-feedback="harder" aria-pressed="false">More unsettled</button>
+      </div>
+      <p id="mindfulFeedbackResponse" role="status"></p>
+    </section>
+    <div class="spark-tool-actions mindful-actions"><button type="button" id="mindfulReset" class="spark-tool-secondary">Reset</button><button type="button" id="mindfulStart" class="spark-tool-primary">Start practice</button></div>
+    <p class="spark-tool-note">If this feels uncomfortable, stop, open your eyes or focus on your surroundings. This practice is optional and is not treatment. <a href="https://www.nhs.uk/mental-health/self-help/tips-and-support/mindfulness/" target="_blank" rel="noopener noreferrer">About mindfulness · NHS</a></p>
+  </dialog>
+
+  <dialog id="sparkToolDialog" class="spark-tool-dialog" aria-labelledby="sparkToolTitle">
+    <div class="spark-dialog-top"><span class="spark-toolkit-kicker" id="sparkToolEyebrow">SPARK PRACTICE</span><button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button><button type="button" id="sparkToolClose" aria-label="Close practice">×</button></div>
+    <div id="sparkToolContent"></div>
+  </dialog>
+
+  <!-- Quick win modal -->
+  <dialog id="quickWinDialog" class="modal-card scenic-dialog quick-dialog" aria-labelledby="quickDialogTitle">
+    <button class="modal-close" data-close="quickWinDialog" aria-label="Close quick win">×</button>
+    <span class="modal-title" id="quickDialogTitle">Quick Win</span>
+    <div class="quick-card">
+      <div class="quick-lightning">⚡</div>
+      <p class="quick-intro">Choose what feels manageable. You can switch or stop anytime.</p>
+      <div class="quick-categories" role="group" aria-label="Choose a type of quick win"><button type="button" data-quick-category="all" aria-pressed="true">Surprise me</button><button type="button" data-quick-category="move" aria-pressed="false">Move</button><button type="button" data-quick-category="focus" aria-pressed="false">Focus</button><button type="button" data-quick-category="care" aria-pressed="false">Care</button><button type="button" data-quick-category="mine" aria-pressed="false">My wins</button></div>
+      <div class="quick-custom-panel" id="quickCustomPanel" hidden>
+        <form id="quickCustomForm"><label for="quickCustomInput">Add a personal quick win</label><div><input id="quickCustomInput" maxlength="60" placeholder="e.g. Step outside for fresh air" autocomplete="off"><button type="submit">Add</button></div></form>
+        <ul id="quickCustomList" aria-label="Personal quick wins"></ul><p>Saved in your SPARK data and included in backups. Up to 12.</p>
+      </div>
+      <h2 id="quickTitle">Do 10 jumping jacks!</h2>
+      <p id="quickText">Just 60 seconds. You've got this! 💪</p>
+      <div class="countdown-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="quickGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#42b7ff"/><stop offset="52%" stop-color="#8a63ff"/><stop offset="100%" stop-color="#ef5cdb"/></linearGradient></defs><circle cx="70" cy="70" r="58"></circle><circle id="quickRing" class="ring-active" cx="70" cy="70" r="58"></circle></svg><b id="quickTimer" role="timer" aria-live="off">01:00</b></div>
+      <button type="button" class="quick-pause" id="pauseQuick">Pause timer</button>
+      <button class="primary modal-primary" id="completeQuick">I did it! 🎉</button>
+      <button class="tiny-link" id="shuffleQuick">Give me another</button>
+    </div>
+    <blockquote>Small steps count. Rest counts too.</blockquote>
+  </dialog>
+
+  <!-- Mood modal -->
+  <dialog id="moodDialog" class="modal-card mood-modal scenic-dialog mood-dialog" aria-labelledby="moodDialogTitle">
+    <button class="modal-close" data-close="moodDialog" aria-label="Close mood check-in">×</button>
+    <span class="modal-title" id="moodDialogTitle">Mood Check-in</span>
+    <h2>How are you feeling today?</h2>
+    <div class="mood-options">
+      <button data-mood="5" aria-pressed="false"><span>😁</span><small>Amazing</small></button>
+      <button data-mood="4" aria-pressed="false"><span>🙂</span><small>Good</small></button>
+      <button data-mood="3" aria-pressed="false"><span>😐</span><small>Okay</small></button>
+      <button data-mood="2" aria-pressed="false"><span>😣</span><small>Stressed</small></button>
+      <button data-mood="1" aria-pressed="false"><span>😔</span><small>Sad</small></button>
+    </div>
+    <div class="mood-note-wrap"><label class="sr-only" for="moodNote">Optional mood note</label><textarea autocomplete="off" spellcheck="false" id="moodNote" maxlength="200" placeholder="Add a note (optional)..."></textarea><span id="moodCount" class="mood-count">0/200</span></div>
+    <button class="primary modal-primary" id="saveMood" disabled>Save check-in</button>
+    <button type="button" id="sparkClearMoodNote" class="spark-v42-clear-note" hidden>Clear saved note</button>
+    <button type="button" class="support-link" data-support><svg class="spark-icon" aria-hidden="true"><use href="#spark-icon-heart"></use></svg> Get help</button>
+    <p class="spark-v42-note-privacy">Mood notes are stored on this device. Older recovery copies and downloaded backups may still contain earlier notes.</p>
+    <p class="mood-response" id="moodResponse" role="status" aria-live="polite">It's okay to feel whatever you feel.</p>
+  </dialog>
+
+  <!-- Tiny Actions -->
+  <dialog id="tinyActionsDialog" class="modal-card info-dialog tiny-actions-dialog" aria-labelledby="tinyActionsTitle">
+    <button class="modal-close" data-close="tinyActionsDialog" aria-label="Close Tiny Actions">×</button>
+    <div class="info-dialog-head"><span class="eyebrow">IMPLEMENTATION INTENTIONS</span><h2 id="tinyActionsTitle">My Tiny Actions</h2><p>Make the cue concrete: <b>After X → I will Y.</b> Keep Y small enough to start immediately.</p></div>
+    <form id="tinyActionForm" class="tiny-action-form">
+      <label><span>After I…</span><input id="tinyCue" maxlength="80" required placeholder="sit at my desk"></label>
+      <label><span>I will…</span><input id="tinyAction" maxlength="120" required placeholder="open the client project for 5 minutes"></label>
+      <button class="primary" type="submit">Save Tiny Action</button>
+    </form>
+    <div id="tinyActionList" class="tiny-action-list"></div>
+  </dialog>
+
+  <!-- Recommendation feedback -->
+  <dialog id="feedbackDialog" class="modal-card feedback-dialog" aria-labelledby="feedbackTitle">
+    <button class="modal-close" data-close="feedbackDialog" aria-label="Close recommendation feedback">×</button>
+    <span class="eyebrow">OPTIONAL FEEDBACK</span><h2 id="feedbackTitle">Did this help?</h2>
+    <p id="feedbackActionLabel">Your rating gently tunes future recommendations after enough examples.</p>
+    <div class="feedback-options" role="group" aria-label="Did this action help?">
+      <button type="button" data-feedback="1"><span>👍</span><b>Yes</b></button>
+      <button type="button" data-feedback="0"><span>➖</span><b>Neutral</b></button>
+      <button type="button" data-feedback="-1"><span>👎</span><b>Not really</b></button>
+    </div>
+    <button id="skipFeedback" class="tiny-link" type="button">Skip</button>
+  </dialog>
+
+  <!-- Features -->
+  <dialog id="featuresDialog" class="modal-card info-dialog features-dialog" aria-labelledby="featuresDialogTitle">
+    <button class="modal-close" data-close="featuresDialog" aria-label="Close Features">×</button>
+    <div class="info-dialog-head">
+      <span class="eyebrow">WHAT SPARK DOES</span>
+      <h2 id="featuresDialogTitle">Features that turn small actions into momentum</h2>
+      <p>Every feature is local-first and designed to get you moving instead of keeping you inside the app.</p>
+    </div>
+    <div class="feature-dialog-grid">
+      <button class="feature-dialog-card" data-feature-action="quick"><span>⚡</span><div><b>Quick Wins</b><small>60-second actions for immediate momentum.</small></div><em>Try one →</em></button>
+      <button class="feature-dialog-card" data-feature-view="focus"><span>◎</span><div><b>Focus Sprint</b><small>Choose 5, 15, 25 or 45 minutes with optional soundscapes.</small></div><em>Open →</em></button>
+      <button class="feature-dialog-card" data-feature-view="reset"><span>🍃</span><div><b>Breathing Reset</b><small>30 seconds to 5 minutes at about 6 slow breaths per minute.</small></div><em>Open →</em></button>
+      <button class="feature-dialog-card" data-feature-action="mood"><span>🙂</span><div><b>Mood Check-in</b><small>Track how you feel without farming rewards from edits.</small></div><em>Check in →</em></button>
+      <button class="feature-dialog-card" data-feature-view="rewards"><span>🎯</span><div><b>Challenge Pass</b><small>Daily and weekly missions with explicit reward claims.</small></div><em>Open →</em></button>
+      <button class="feature-dialog-card" data-feature-view="progress"><span>↗</span><div><b>Progress & Guidance</b><small>Streaks, normalized goals, transparent rules, feedback learning and history.</small></div><em>Open →</em></button>
+      <button class="feature-dialog-card" data-v24-feature="command"><span>⌘</span><div><b>Command Palette</b><small>Jump anywhere and launch actions without hunting through screens.</small></div><em>Open →</em></button>
+      <button class="feature-dialog-card" data-v24-feature="calendar"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-grid"></use></svg></span><div><b>Stats Calendar</b><small>See your momentum pattern across the month.</small></div><em>Open →</em></button>
+    </div>
+    <div class="info-dialog-foot">
+      <button class="primary" id="featuresGetStarted">Open Dashboard</button>
+      <span>No account is needed. Your notes stay in this browser unless you export them.</span>
+    </div>
+  </dialog>
+
+  <!-- About -->
+  <dialog id="aboutDialog" class="modal-card info-dialog about-dialog" aria-labelledby="aboutDialogTitle">
+    <button class="modal-close" data-close="aboutDialog" aria-label="Close About SPARK">×</button>
+    <div class="info-dialog-head about-dialog-head">
+      <div class="about-mark" aria-hidden="true">⚡</div>
+      <span class="eyebrow">SPARK V47</span>
+      <h2 id="aboutDialogTitle">A moment for yourself.</h2>
+      <p>SPARK brings mindfulness, small meaningful actions, focused work, recovery and personal progress into one calm workspace.</p>
+    </div>
+    <div class="about-info-grid">
+      <article><span>🧠</span><div><b>Transparent guidance</b><small>Auto uses explicit rules for time, energy and goals. Optional ratings can gently tune close recommendations after enough feedback.</small></div></article>
+      <article><span>🔒</span><div><b>Your goals stay stable</b><small>Changing a mode or energy level never rewrites Daily or Weekly missions.</small></div></article>
+      <article><span>💾</span><div><b>Local-first data</b><small>Primary progress is stored in your browser, with recovery snapshots and portable backups.</small></div></article>
+      <article><span>🎨</span><div><b>Personalizable</b><small>Built-in and earned themes, scenery, badges and profile frames.</small></div></article>
+    </div>
+    <div class="about-version-row"><span>Version</span><b>V47 · Your Space</b></div>
+    <p class="spark-tool-note"><strong>New in V47</strong> · Optional nature sounds, small steps for low-energy days and direct links to human support.</p>
+    <div class="info-dialog-foot about-dialog-actions">
+      <button class="secondary" id="aboutOpenRecovery">Data &amp; Backup</button>
+      <button class="primary" id="aboutOpenDashboard">Open Dashboard</button>
+    </div>
+  </dialog>
+
+  <!-- V24 Command Palette -->
+  <dialog id="v24CommandDialog" class="modal-card v24-command-dialog" aria-labelledby="v24CommandTitle">
+    <button class="modal-close" data-close="v24CommandDialog" aria-label="Close command palette">×</button>
+    <div class="v24-command-head"><span class="eyebrow">COMMAND PALETTE</span><h2 id="v24CommandTitle">What do you want to do?</h2><p>Search or use the keyboard. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anytime.</p></div>
+    <label class="v24-command-search"><span>⌕</span><input id="v24CommandSearch" autocomplete="off" placeholder="Search actions, views or settings…" aria-label="Search commands"><kbd>Esc</kbd></label>
+    <div id="v24CommandList" class="v24-command-list" role="listbox" aria-label="Available commands"></div>
+  </dialog>
+
+  <!-- V24 Dashboard Customizer -->
+  <dialog id="v24DashboardDialog" class="modal-card v24-dashboard-dialog" aria-labelledby="v24DashboardDialogTitle">
+    <button class="modal-close" data-close="v24DashboardDialog" aria-label="Close dashboard customizer">×</button>
+    <div class="v24-command-head"><span class="eyebrow">CUSTOM DASHBOARD</span><h2 id="v24DashboardDialogTitle">Make Today yours</h2><p>Choose what appears and move sections into the order that feels best.</p></div>
+    <div id="v24DashboardEditor" class="v24-dashboard-editor"></div>
+    <div class="v24-dialog-actions"><button class="secondary" id="v24DashboardReset" type="button">Reset layout</button><button class="primary" id="v24DashboardDone" type="button">Done</button></div>
+  </dialog>
+
+  <!-- V24 Onboarding -->
+  <dialog id="v24OnboardingDialog" class="modal-card v24-onboarding-dialog" aria-labelledby="v24OnboardingTitle">
+    <div class="v24-onboarding-progress"><i id="v24OnboardingProgress"></i></div>
+    <div id="v24OnboardingSlides">
+      <section class="v24-onboarding-slide active" data-step="0"><span class="v24-onboarding-icon">✦</span><small>WELCOME TO SPARK V47</small><h2 id="v24OnboardingTitle">Your next move should feel obvious.</h2><p>SPARK V47 helps you start with one useful action, protects your local data, and keeps deeper tools optional.</p></section>
+      <section class="v24-onboarding-slide" data-step="1"><span class="v24-onboarding-icon">🎨</span><small>YOUR ATMOSPHERE</small><h2>Pick a starting world.</h2><p>You can change this anytime. Themes now shape the full canvas, glass, accents and atmosphere.</p><div class="v24-onboarding-themes"><button data-v24-onboard-theme="aurora">Aurora</button><button data-v24-onboard-theme="sunset">Sunset</button><button data-v24-onboard-theme="forest">Forest</button><button data-v24-onboard-theme="ocean">Ocean</button></div></section>
+      <section class="v24-onboarding-slide" data-step="2"><span class="v24-onboarding-icon">⚡</span><small>YOUR ENERGY</small><h2>Tell SPARK how today feels.</h2><p>This changes recommendations, never your missions.</p><div class="v24-onboarding-energy"><button data-v24-onboard-energy="low">Low</button><button data-v24-onboard-energy="normal">Normal</button><button data-v24-onboard-energy="high">High</button></div></section>
+      <section class="v24-onboarding-slide" data-step="3"><span class="v24-onboarding-icon">✓</span><small>READY</small><h2>Start with one clean move.</h2><p>Your Daily Plan, Command Palette and customizable Dashboard are ready.</p></section>
+    </div>
+    <div class="v24-dialog-actions"><button class="secondary" id="v24OnboardingBack" type="button">Back</button><button class="primary" id="v24OnboardingNext" type="button">Continue</button></div>
+  </dialog>
+
+  <!-- Recovery Center -->
+  <dialog id="recoveryCenterDialog" class="modal-card recovery-dialog" aria-labelledby="recoveryCenterTitle">
+    <button class="modal-close" data-close="recoveryCenterDialog" aria-label="Close data and backup">×</button>
+    <div class="recovery-heading">
+      <span class="eyebrow">SYSTEM HEALTH</span>
+      <h2 id="recoveryCenterTitle">Data &amp; backup</h2>
+      <p>Check storage, integrity, transactions and timer health, or recover your progress from local and portable backups.</p>
+    </div>
+
+    <p role="status" id="recoveryNotice"></p>
+    <div class="backup-health-grid">
+      <article class="backup-health-card">
+        <span class="backup-health-icon">1</span>
+        <div><small>PRIMARY SAVE</small><b id="backupPrimaryStatus">Checking…</b><p id="backupPrimaryDetail">localStorage</p></div>
+      </article>
+      <article class="backup-health-card">
+        <span class="backup-health-icon">2</span>
+        <div><small>AUTO RECOVERY</small><b id="backupAutoStatus">Checking…</b><p id="backupAutoDetail">IndexedDB snapshots</p></div>
+      </article>
+      <article class="backup-health-card">
+        <span class="backup-health-icon">↗</span>
+        <div><small>EXTERNAL FILE</small><b id="backupExternalStatus">Checking…</b><p id="backupExternalDetail">Portable recovery file</p></div>
+      </article>
+      <article class="backup-health-card smart-health-card">
+        <span class="backup-health-icon">✦</span>
+        <div><small>SMART INTEGRITY</small><b id="smartIntegrityStatus">Checking…</b><p id="smartIntegrityDetail">State validation and repair</p></div>
+      </article>
+      <article class="backup-health-card reliability-health-card">
+        <span class="backup-health-icon">⚙</span>
+        <div><small>RELIABILITY ENGINE</small><b id="reliabilityHealthStatus">Checking…</b><p id="reliabilityHealthDetail">Transactions, timers and duplicate guards</p></div>
+      </article>
+    </div>
+
+    <div class="recovery-actions">
+      <button class="primary recovery-primary" id="recoveryExport">Save backup file</button>
+      <button class="secondary recovery-secondary" id="recoveryImport">Import backup</button>
+      <button class="secondary recovery-secondary" id="createSnapshotNow">Create local snapshot</button>
+      <button class="secondary recovery-secondary" id="runIntegrityCheck">Run integrity check</button>
+      <button class="secondary recovery-secondary" id="runFullDiagnostics">Run full diagnostics</button>
+      <input id="backupFileInput" type="file" accept=".sparkbackup,application/json" aria-label="Choose SPARK backup file" hidden />
+    </div>
+
+    <section class="system-diagnostics" aria-labelledby="systemDiagnosticsTitle">
+      <div class="snapshot-title-row"><div><span class="eyebrow">SYSTEM HEALTH</span><h3 id="systemDiagnosticsTitle">Runtime diagnostics</h3></div><span id="systemHealthScore" class="health-score">—</span></div>
+      <div id="systemDiagnosticsGrid" class="system-diagnostics-grid"></div>
+    </section>
+
+    <section class="snapshot-section" aria-labelledby="snapshotHistoryTitle">
+      <div class="snapshot-title-row">
+        <div><span class="eyebrow">ROLLING HISTORY</span><h3 id="snapshotHistoryTitle">Local snapshots</h3></div>
+        <button class="tiny-link danger-link" id="clearSnapshots">Clear history</button>
+      </div>
+      <div id="snapshotList" class="snapshot-list" aria-live="polite"></div>
+    </section>
+
+    <p class="recovery-footnote">Local snapshots protect against a damaged primary save. A <b>.sparkbackup</b> file also protects you if browser/site data or the whole device is lost.</p>
+  </dialog>
+
+  <!-- Usage-based external backup reminder -->
+  <dialog id="backupReminderDialog" class="modal-card backup-reminder-dialog" aria-labelledby="backupReminderTitle">
+    <div class="backup-reminder-shield" aria-hidden="true">🛡️</div>
+    <span class="eyebrow" id="backupReminderKicker">BACKUP RECOMMENDED</span>
+    <h2 id="backupReminderTitle">You have progress worth protecting</h2>
+    <p id="backupReminderBody">Save one portable recovery file so browser data is not your only copy.</p>
+    <div class="backup-reminder-facts">
+      <span>localStorage <b>✓</b></span>
+      <span>IndexedDB <b>✓</b></span>
+      <span>External file <b>→</b></span>
+    </div>
+    <button class="primary backup-reminder-primary" id="backupReminderExport">Save a backup</button>
+    <button class="tiny-link backup-reminder-later" id="backupReminderLater">Remind me later</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="dist/app.v47.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* SPARK V43.3: quiet, optional storage health inspection */
+.spark-v433-capacity {display:grid;gap:.5rem;margin-top:.75rem;}
+.spark-v433-capacity button {justify-self:start;min-height:44px;padding:.55rem .85rem;border-radius:12px;border:1px solid var(--border,rgba(128,128,128,.35));background:transparent;color:inherit;cursor:pointer;}
+.spark-v433-capacity button:focus-visible {outline:3px solid currentColor;outline-offset:3px;}
+.spark-v433-capacity button:disabled {opacity:.65;cursor:wait;}
+.spark-v433-capacity p {margin:0;line-height:1.5;font-size:.875rem;}

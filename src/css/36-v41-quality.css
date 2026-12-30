@@ -1,0 +1,12 @@
+/* SPARK V41: optional, non-stored feedback, touch and reduced-motion refinements. */
+.spark-v41-feedback {padding:14px 16px;margin:14px 0;border:1px solid rgba(190,210,235,.24);border-radius:14px;background:rgba(12,23,39,.5);}
+.spark-v41-feedback p {margin:0 0 10px;line-height:1.5;}
+.spark-v41-feedback p small {font-size:.78em;opacity:.8;}
+.spark-v41-feedback [role="group"] {display:flex;gap:8px;flex-wrap:wrap;}
+.spark-v41-feedback button {min-height:44px;padding:9px 14px;border-radius:11px;background:rgba(230,244,255,.12);border:1px solid rgba(235,248,255,.36);color:inherit;cursor:pointer;font:inherit;}
+.spark-v41-feedback button:hover {background:rgba(230,244,255,.2);}
+.spark-v41-feedback button:focus-visible {outline:3px solid #a9d8ff;outline-offset:3px;}
+.spark-v41-feedback button:disabled {cursor:default;opacity:.65;}
+.spark-v41-feedback [role="status"] {margin-top:10px;min-height:0;}
+@media(max-width:360px){.spark-v41-feedback [role="group"] button {flex:1 1 43%;}}
+@media(prefers-reduced-motion:reduce){.spark-v41-feedback *{animation:none!important;transition:none!important;}}

@@ -1,0 +1,122 @@
+/* Release navigation and accessible, low-distraction reading surfaces */
+body.v25-premium-liquid .app-frame { background:var(--space-bg)!important; }
+body.v25-premium-liquid #topbar .avatar {
+  display:grid!important; place-items:center; background:var(--space-elevated)!important;
+  color:var(--space-text); border:1px solid var(--space-line)!important; box-shadow:none!important;
+}
+body.v25-premium-liquid #topbar .avatar::before { display:none!important; }
+body.v25-premium-liquid .support-link, body.v25-premium-liquid .today-journal {
+  background:var(--space-elevated); color:var(--space-accent); border:1px solid var(--space-line);
+  min-height:44px; width:auto; padding:0 15px; border-radius:14px; cursor:pointer;
+  font:600 14px/1.3 system-ui,sans-serif; display:inline-flex; align-items:center;
+  justify-content:center; gap:7px; white-space:nowrap;
+}
+body.v25-premium-liquid .support-link .spark-icon { width:17px; height:17px; }
+body.v25-premium-liquid .support-link:hover,body.v25-premium-liquid .today-journal:hover { border-color:var(--space-accent); }
+body.v25-premium-liquid #view-dashboard .dashboard-head { margin:0 0 22px!important; min-height:0!important; }
+#todayDate { display:block; font-size:14px; color:var(--space-muted); margin-top:5px; }
+body.v25-premium-liquid #view-dashboard .dashboard-head-actions { display:flex; gap:8px; align-items:center; }
+body.v25-premium-liquid #openDashboardCustomizer { background:var(--space-elevated)!important; border-color:var(--space-line)!important; }
+body.v25-premium-liquid #openDashboardCustomizer small { font-size:13px!important; color:var(--space-text); }
+body.v25-premium-liquid .spark-signature { flex-wrap:wrap; text-align:center; font-size:13px; }
+.spark-signature [data-spark-tool] { background:none; color:var(--space-accent); text-decoration:underline; text-underline-offset:4px; padding:12px; }
+body.v25-premium-liquid .spark-tool-dialog { color-scheme:dark; }
+body.v25-premium-liquid .spark-tool-dialog p { line-height:1.55; }
+body.v25-premium-liquid .spark-tool-dialog :is(textarea, select) { font-size:16px; }
+body.v25-premium-liquid .spark-tool-dialog a { color:var(--space-accent); text-underline-offset:3px; }
+#supportDialog .help-actions { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 24px; }
+body #supportDialog .help-actions a {
+  background:var(--space-accent); color:#152622; text-decoration:none; padding:14px;
+  border-radius:12px; font-size:15px; font-weight:700; flex:auto; text-align:center;
+}
+#supportDialog h3 { margin-top:22px; }
+#supportDialog p { font-size:16px; color:var(--space-text); }
+#supportDialog form { margin:0; }
+#sparkToolDialog .spark-dialog-top { gap:8px; }
+#sparkToolDialog .support-link { margin-left:auto; }
+#sparkToolDialog .spark-toolkit-kicker { min-width:0; overflow-wrap:anywhere; }
+body #sparkToolClose { flex:none; }
+.sound-strip {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto minmax(60px,.8fr);
+  align-items:center; gap:10px; font-weight:600; font-size:14px; margin:14px 0;
+}
+.sound-strip select { padding:8px; min-height:44px; color:var(--space-text); background:var(--space-elevated); border:1px solid #769089; border-radius:10px; }
+.sound-strip input { margin:0; width:100%; min-width:0; height:36px; accent-color:var(--space-accent); }
+#mindfulDialog[data-session="finished"] .sound-strip { display:none; }
+#journalList p { white-space:pre-wrap; overflow-wrap:anywhere; }
+body.v25-premium-liquid.spark-gentle-mode :is(#v26CompletionCard,.streak-panel,.spark-all-time,[data-view="achievements"],[data-view="rewards"],[data-view="store"]) { display:none!important; }
+body.v25-premium-liquid .view.active.motion-enter { animation:none!important; }
+body.v25-premium-liquid :is(a,button,summary,input,select,textarea):focus-visible {
+  outline:3px solid #ffdfa3!important; outline-offset:3px!important;
+}
+@media(min-width:1050px) {
+  body.v25-premium-liquid .pause-room-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  body.v25-premium-liquid .pause-room-grid button { min-height:80px; }
+  body.v25-premium-liquid .pause-room-intro p { max-width:42ch; }
+}
+@media(max-width:1020px) { body.v25-premium-liquid #openCommandPalette { display:none!important; } }
+@media(max-width:820px) {
+  body.v25-premium-liquid #topbar .app-actions { gap:8px!important; }
+  body.v25-premium-liquid #topbar .support-link { padding:0 10px; font-size:13px; }
+  body.v25-premium-liquid #view-dashboard .dashboard-head { margin-bottom:16px!important; }
+  #todayDate { font-size:13px; }
+  body.v25-premium-liquid .spark-signature { padding-bottom:105px; }
+  body.v25-premium-liquid .spark-signature > span:first-child { width:100%; }
+}
+@media(max-width:560px) {
+  .sound-strip { grid-template-columns:auto minmax(0,1fr); gap:5px 12px; }
+  body.v25-premium-liquid #topbar #soundToggle { display:none!important; }
+  body.v25-premium-liquid #sparkToolDialog .support-link { padding:0 10px; }
+  #sparkToolDialog .spark-toolkit-kicker { font-size:10px; letter-spacing:.08em; }
+  body.v25-premium-liquid #view-dashboard .today-journal { padding:0 11px; }
+}
+@media(max-width:365px) {
+  body.v25-premium-liquid .support-link .spark-icon { display:none; }
+  body.v25-premium-liquid .pause-room-intro h3 { font-size:36px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.v25-premium-liquid *, body.v25-premium-liquid *::before, body.v25-premium-liquid *::after {
+    animation:none!important; transition:none!important; scroll-behavior:auto!important;
+  }
+}
+/* A backdrop filter here turns the frame into a containing block for fixed navigation. */
+body.v25-premium-liquid.v30-clean .app-frame { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+body.v25-premium-liquid #view-dashboard .dashboard-head-actions { flex-direction:row!important; flex-wrap:nowrap!important; }
+body.v25-premium-liquid #view-dashboard .dashboard-head { padding-block:0!important; margin-bottom:0!important; }
+body.v25-premium-liquid #view-dashboard .pause-room { margin-top:0!important; }
+body.v25-premium-liquid #v24MobileContext { display:none!important; }
+body.v25-premium-liquid #sparkJournal .spark-dialog-top { margin-inline:0!important; padding-inline:0!important; }
+body.v25-premium-liquid .mobile-nav { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+@media(max-width:820px) {
+  html { scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  body.v25-premium-liquid .spark-signature { padding-bottom:20px; }
+  body.v25-premium-liquid #view-dashboard .dashboard-head { margin-bottom:12px!important; }
+  body.v25-premium-liquid #view-dashboard .dashboard-head-actions { width:auto!important; }
+}
+body.v25-premium-liquid[data-view] #topbar {
+  visibility:visible!important; opacity:1!important; pointer-events:auto!important;
+  display:grid!important; transform:none!important;
+}
+body.v25-premium-liquid #view-focus .play-btn { font-variant-emoji:text; }
+body.v25-premium-liquid #view-focus .focus-actions button small,
+body.v25-premium-liquid #view-focus .focus-duration,
+body.v25-premium-liquid #view-reset .duration,
+body.v25-premium-liquid #view-progress .progress-top-actions button,
+body.v25-premium-liquid .mobile-nav button small { font-size:12px!important; }
+body.v25-premium-liquid #view-focus .focus-duration,body.v25-premium-liquid #view-reset .duration { min-height:44px!important; }
+body.v25-premium-liquid #view-focus .focus-duration-row { height:auto!important; }
+#focusAudioToggle { margin:12px auto; padding:10px 16px; border-radius:14px; min-height:44px;
+  background:#10231f; border:1px solid #cde2d2; color:#f5fff6; font-size:14px; }
+#recoveryNotice:not(:empty) { position:sticky; top:0; z-index:4; background:#d5ecc1; color:#142d23; padding:14px; border-radius:12px; }
+@media(max-width:820px) {
+  body.v25-premium-liquid #view-progress .progress-top-actions { display:flex!important; gap:8px; justify-content:flex-start; flex-wrap:wrap; }
+  body.v25-premium-liquid #view-progress .progress-top-actions button { padding:8px 12px!important; }
+  body.v25-premium-liquid #view-focus #focusTimer { margin-top:28px!important; }
+}
+body.v25-premium-liquid.v30-clean .mobile-nav button {
+  color:var(--space-muted)!important; transition:none!important;
+}
+body.v25-premium-liquid.v30-clean .mobile-nav button.active {
+  background:var(--space-accent)!important; color:#142d23!important;
+}
+body.v25-premium-liquid.v30-clean .mobile-nav button :is(span,small,svg) { color:inherit!important; }

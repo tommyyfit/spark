@@ -1,0 +1,16 @@
+/* A calm, direct entry point alongside the existing dashboard and its settings. */
+body.v30-clean .spark-pause { padding: 23px 24px 18px; border: 1px solid rgba(152,211,204,.27); background: linear-gradient(120deg, rgba(16,43,57,.97), rgba(25,37,65,.96)); }
+.spark-pause-heading { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
+.spark-pause-heading > span { color:#a9e9d2; font-size:28px; }
+.spark-pause-kicker { color:#a9e9d2; font-weight:700; letter-spacing:.13em; font-size:10px; }
+.spark-pause h3 { margin:7px 0 5px; color:#f5fbff; font-size:clamp(20px,2.2vw,25px); line-height:1.2; }
+.spark-pause-heading p, .spark-pause-result p { margin:0; color:#cfdeea; font-size:14px; line-height:1.5; }
+.spark-pause-choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.spark-pause-choices button, #sparkPauseGo { min-height:44px; padding:10px 15px; border:1px solid rgba(186,224,222,.32); border-radius:12px; color:#f5fbff; background:rgba(255,255,255,.06); font-size:13px; font-weight:700; cursor:pointer; }
+.spark-pause-choices button[aria-pressed="true"] { background:#c2efdf; color:#12343a; border-color:#c2efdf; }
+.spark-pause-result:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:15px; padding:15px; border-radius:14px; background:rgba(2,14,27,.38); }
+.spark-pause-result b { color:#fff; font-size:14px; }
+.spark-pause-result p { margin-top:4px; }
+#sparkPauseGo { flex-shrink:0; background:#c2efdf; color:#12343a; border-color:#c2efdf; }
+.spark-pause-privacy { margin:12px 0 0; color:#b9d2d8; font-size:12px; line-height:1.4; }
+@media(max-width:600px) { body.v30-clean .spark-pause { padding:19px 16px 16px; } .spark-pause-choices { display:grid; grid-template-columns:1fr; } .spark-pause-choices button { text-align:left; } .spark-pause-result:not([hidden]) { align-items:stretch; flex-direction:column; } }

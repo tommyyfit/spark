@@ -1,0 +1,20 @@
+body.v30-clean .spark-toolkit { padding:23px 24px 18px; border:1px solid rgba(151,186,233,.25); background:linear-gradient(125deg,rgba(17,37,63,.97),rgba(35,32,70,.96)); }
+.spark-toolkit-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.spark-toolkit-kicker { color:#a9e9d2; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.spark-toolkit h3 { margin:7px 0 5px; color:#f5fbff; font-size:clamp(20px,2.2vw,25px); line-height:1.2; }
+.spark-toolkit-head p,.spark-toolkit-foot { margin:0; color:#d0dbea; line-height:1.5; font-size:13px; }
+.spark-help-open,.spark-toolkit-foot button { color:#bfeee4; background:transparent; border:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-size:13px; }
+.spark-help-open { min-height:44px; white-space:nowrap; }
+.spark-toolkit-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 12px; }
+.spark-toolkit-grid button { display:grid; text-align:left; gap:6px; min-height:125px; padding:16px; border:1px solid rgba(191,213,236,.2); border-radius:16px; background:rgba(8,20,40,.44); color:#f6faff; cursor:pointer; }
+.spark-toolkit-grid button:hover { background:rgba(83,124,151,.25); border-color:#a9e9d2; }
+.spark-toolkit-grid button span { color:#a9e9d2; font-size:22px; line-height:1; }
+.spark-toolkit-grid button b { font-size:14px; }.spark-toolkit-grid button small { color:#c6d6e4; line-height:1.4; font-size:12px; }
+.spark-toolkit-foot { font-size:12px; }.spark-toolkit-foot button { font-size:12px; padding:3px; }
+.spark-tool-dialog { width:min(640px,calc(100% - 24px)); max-height:min(85dvh,780px); overflow:auto; margin:auto; padding:24px; border:1px solid rgba(167,216,219,.3); border-radius:22px; background:#112438; color:#f6fbff; box-shadow:0 30px 90px #0009; }
+.spark-tool-dialog::backdrop { background:rgba(2,8,18,.8); }
+.spark-dialog-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }.spark-dialog-top button { width:44px; height:44px; border-radius:50%; border:1px solid #a7c3ce55; color:#fff; background:#ffffff0d; font-size:26px; cursor:pointer; }
+.spark-tool-dialog h2 { margin:12px 0 8px; font-size:clamp(23px,4vw,30px); line-height:1.2; }.spark-tool-intro,.spark-tool-note { color:#cddde8; line-height:1.6; font-size:14px; }.spark-tool-count { margin:20px 0 8px; color:#b4d9d3; font-size:11px; letter-spacing:.1em; font-weight:800; }
+.spark-tool-step { margin-top:18px; padding:20px; background:#09182799; border:1px solid #b5dbde30; border-radius:16px; }.spark-tool-step h3 { margin:0 0 8px; font-size:18px; }.spark-tool-step p { color:#dce9ef; line-height:1.6; font-size:15px; }.spark-tool-step label { display:grid; gap:8px; color:#dce9ef; font-size:13px; }.spark-tool-step textarea { resize:vertical; width:100%; padding:12px; border:1px solid #bdd4dc66; border-radius:10px; background:#071625; color:white; font:inherit; }.spark-tool-dialog a { color:#a8ead9; text-decoration:underline; line-height:1.7; }.spark-tool-dialog li { margin-bottom:8px; }
+.spark-tool-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }.spark-tool-actions button { min-height:46px; padding:10px 16px; border-radius:12px; font-size:14px; font-weight:700; cursor:pointer; }.spark-tool-primary { border:1px solid #b6eddb; background:#b6eddb; color:#12343a; }.spark-tool-secondary { border:1px solid #b8d5d877; background:transparent; color:white; }.spark-tool-note { font-size:12px; }.spark-breath-safety { max-width:430px; margin:10px auto; color:#e1eced; font-size:12px; line-height:1.5; }
+@media(max-width:600px) { body.v30-clean .spark-toolkit { padding:19px 16px 16px; }.spark-toolkit-head { flex-direction:column; gap:4px; }.spark-toolkit-grid { grid-template-columns:1fr; }.spark-toolkit-grid button { min-height:0; grid-template-columns:32px 1fr; gap:3px 10px; align-items:center; }.spark-toolkit-grid button span { grid-row:span 2; }.spark-tool-dialog { padding:18px; }.spark-tool-actions button { flex:1; } }

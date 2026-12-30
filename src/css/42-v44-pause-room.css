@@ -1,0 +1,181 @@
+/* The Pause Room: a quiet, useful first screen. */
+.pause-room {
+  --pause-ink:#f3f8f2;
+  --pause-muted:#c7d8d0;
+  --pause-accent:#d5ecc1;
+  --pause-line:#37534c;
+  color:var(--pause-ink);
+  background:#122724;
+  border:1px solid var(--pause-line);
+  border-radius:25px;
+  overflow:hidden;
+}
+.pause-room-hero {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:center;
+  min-height:310px;
+  background:#182f2b;
+}
+.pause-room-hero > img {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:66%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 62%;
+  z-index:-2;
+}
+.pause-room-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,#172e29 23%,#172e29e8 41%,#172e2955 72%,#172e2910);
+}
+.pause-room-intro { padding:34px clamp(24px,5vw,56px); max-width:580px; }
+.pause-room-kicker { color:var(--pause-accent); font-size:11px; font-weight:800; letter-spacing:.17em; }
+.pause-room-intro h3 {
+  margin:10px 0 13px;
+  color:var(--pause-ink);
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:clamp(42px,6vw,76px);
+  letter-spacing:-.05em;
+  line-height:.96;
+}
+.pause-room-intro p { color:#e4ede3; font-size:15px; max-width:33ch; line-height:1.52; margin:0 0 20px; }
+.pause-room button, .pause-room-more summary { touch-action:manipulation; }
+.pause-room-start {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:49px;
+  padding:10px 17px;
+  border:1px solid var(--pause-accent);
+  border-radius:13px;
+  background:var(--pause-accent);
+  box-shadow:0 3px 12px #0c201b38;
+  color:#18352c;
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+.pause-room-choices { padding:21px 25px 14px; }
+.pause-room-choices h4 { font-size:18px; margin:0 0 13px; }
+.pause-room-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.pause-room-grid button {
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) 17px;
+  align-items:center;
+  gap:10px;
+  min-height:66px;
+  padding:8px 11px;
+  color:var(--pause-ink);
+  background:#1a342f;
+  border:1px solid var(--pause-line);
+  border-radius:13px;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+@media (hover:hover) {
+  .pause-room-start:hover { background:#e3f2d6; }
+  .pause-room-grid button:hover { background:#25443c; border-color:#56786b; }
+  .pause-room-foot button:hover { text-decoration:underline; text-underline-offset:3px; }
+}
+.pause-room-grid button:active { background:#294b41; }
+.pause-room-grid button > svg { color:#a8c2b4; }
+.pause-room-grid b { display:block; font-size:14px; line-height:1.3; }
+.pause-room-grid small { display:block; color:var(--pause-muted); font-size:13px; line-height:1.42; margin-top:3px; }
+.pause-room-icon {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  color:var(--pause-accent);
+  background:#2b493e;
+}
+.pause-room-icon svg { width:21px; height:21px; }
+.pause-room-grid [data-pause-practice="breath"] .pause-room-icon { color:#bce9df; background:#295049; }
+.pause-room-grid [data-pause-practice="body"] .pause-room-icon { color:#d7ddf5; background:#374456; }
+.pause-room-grid [data-pause-practice="kind"] .pause-room-icon { color:#f0d6da; background:#513e48; }
+.pause-room-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 10px; margin-top:13px; padding-top:3px; border-top:1px solid var(--pause-line); }
+.pause-room-foot small { font-size:12px; color:var(--pause-muted); }
+.pause-room-foot button { min-height:44px; padding:0; background:none; border:0; color:var(--pause-accent); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.pause-room-more { border:1px solid var(--v43-line); border-radius:17px; background:#172a35; }
+.pause-room-more > summary { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 16px; list-style:none; cursor:pointer; }
+.pause-room-more > summary::-webkit-details-marker { display:none; }
+.pause-room-more > summary:focus-visible { outline:2px solid var(--v43-ring); outline-offset:-4px; border-radius:inherit; }
+.pause-room-more > summary b, .pause-room-more > summary small { display:block; }
+.pause-room-more > summary small { color:var(--v43-secondary); font-size:12px; margin-top:3px; }
+.pause-room-more > summary .spark-icon { width:19px; height:19px; color:var(--v43-mint); }
+.pause-room-more[open] > summary .spark-icon { transform:rotate(45deg); }
+.pause-room-more .spark-pause { margin:0 8px 8px; }
+body.v30-clean #view-dashboard .dashboard-head { padding-bottom:0; margin-bottom:12px; }
+body.v30-clean #view-dashboard .dashboard-head h2 { margin-bottom:0; }
+body.v30-clean #view-dashboard .dashboard-head .streak-chip { display:none; }
+
+/* The same guided player serves Today and the practice library. */
+#mindfulDialog { --practice-padding:21px; padding:var(--practice-padding); }
+#mindfulDialog .spark-dialog-top {
+  align-items:center;
+  top:calc(-1 * var(--practice-padding));
+  margin:calc(-1 * var(--practice-padding)) calc(-1 * var(--practice-padding)) 0;
+  padding:12px var(--practice-padding);
+}
+#mindfulClose { min-width:44px; min-height:44px; }
+#mindfulDialog[data-session]:not([data-session="ready"]) :is(.mindful-duration,.spark-tool-intro) { display:none; }
+#mindfulDialog[data-session="finished"] :is(.mindful-timer-face,.mindful-track) { display:none; }
+#mindfulDialog .mindful-stage {
+  background:linear-gradient(180deg,#102d2bc7,#0b1d25f5 76%),url('assets/quiet-lake.webp') center 48% / cover;
+}
+#mindfulDialog .mindful-stage .mindful-phase { font-size:11px; }
+#mindfulDialog .mindful-duration label > span { min-height:44px; display:grid; place-items:center; }
+#mindfulDialog .mindful-actions { margin:12px 0 0; gap:8px; }
+#mindfulDialog .mindful-actions button { min-height:46px; border-radius:12px; }
+#mindfulDialog #mindfulStart { min-width:110px; }
+#mindfulDialog .spark-tool-note { line-height:1.55; }
+#mindfulDialog #mindfulReset[hidden] { display:none; }
+#mindfulDialog #mindfulStatus:empty { display:none; }
+#mindfulDialog #mindfulFeedback button[aria-pressed="true"] { background:#c2efdf; color:#163430; border-color:#c2efdf; }
+#mindfulDialog #mindfulFeedbackResponse:empty { margin:0; }
+
+@media (max-width:620px) {
+  .pause-room { border-radius:19px; }
+  .pause-room-hero { min-height:0; align-items:end; }
+  .pause-room-hero > img { width:100%; object-position:center 40%; }
+  .pause-room-hero::before { background:linear-gradient(90deg,#152b26eb,#152b2673),linear-gradient(0deg,#152b26,#152b260f); }
+  .pause-room-intro { padding:22px 16px 17px; }
+  .pause-room-intro h3 { font-size:clamp(38px,11vw,55px); }
+  .pause-room-intro p { font-size:14px; margin-bottom:15px; }
+  .pause-room-start { width:100%; max-width:310px; }
+  body.v30-clean #view-dashboard .dashboard-head { align-items:center !important; }
+  #openDashboardCustomizer { min-width:44px; min-height:44px; justify-content:center; }
+  .pause-room-choices { padding:15px 10px 7px; }
+  .pause-room-choices h4 { padding-inline:4px; font-size:16px; }
+  .pause-room-grid { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .pause-room-grid button { min-height:58px; grid-template-columns:33px minmax(0,1fr) 15px; padding:5px 8px; }
+  .pause-room-icon { width:33px; height:33px; }
+  .pause-room-foot { padding-inline:3px; }
+  #mindfulDialog { --practice-padding:15px; scroll-padding-bottom:66px; }
+  #mindfulDialog .mindful-actions {
+    position:sticky;
+    bottom:-15px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+    padding:9px 0 max(7px, env(safe-area-inset-bottom));
+    background:#112438;
+  }
+  #mindfulDialog[data-session="ready"] .mindful-actions { grid-template-columns:1fr; }
+  #mindfulDialog .mindful-stage { padding:14px 10px; }
+  #mindfulDialog .mindful-duration { margin-top:12px; }
+  #mindfulDialog .mindful-duration label > span { padding-inline:10px; min-width:0; }
+}
+@media (forced-colors:active) {
+  .pause-room-start, .pause-room-grid button, .pause-room-more { border:1px solid ButtonText; }
+}

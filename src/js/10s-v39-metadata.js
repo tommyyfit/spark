@@ -1,0 +1,16 @@
+// The V28/V30 compatibility modules retain their own historical labels; this module owns current public metadata.
+(() => {
+  const label = 'V47 · Your Space';
+  const aboutVersion = document.querySelector('.about-version-row b');
+  if (aboutVersion) aboutVersion.textContent = label;
+  const aboutIntro = document.querySelector('.about-dialog-head p');
+  if (aboutIntro) aboutIntro.textContent = 'SPARK brings mindfulness, small meaningful actions, focused work, recovery and personal progress into one calm workspace.';
+  const aboutEyebrow = document.querySelector('.about-dialog-head .eyebrow');
+  if (aboutEyebrow) aboutEyebrow.textContent = 'SPARK V47';
+  const originalBackupEnvelope = buildBackupEnvelope;
+  buildBackupEnvelope = function(...args) {
+    const backup = originalBackupEnvelope(...args);
+    backup.appVersion = label;
+    return backup;
+  };
+})();

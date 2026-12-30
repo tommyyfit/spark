@@ -1,0 +1,24 @@
+/* SPARK V43.1 — reduce duplicate first-use actions and engagement pressure. */
+/* First-use shortcut visibility is now handled by the V43.2 needs panel. */
+/* Do not hide the explicit clinical/safety scope disclaimer on first use. */
+body.v30-clean #sparkV42Welcome .spark-v42-welcome-note {
+  display: block;
+  color: #d5e6e9;
+  font-size: 13px;
+  line-height: 1.55;
+}
+/* The Today landing is about support, not a daily streak or coins. The
+   underlying optional Rewards and Progress tools stay accessible elsewhere. */
+body.v30-clean #view-dashboard .dashboard-head .streak-chip,
+body.v30-clean .top-actions.app-actions .coin-pill {
+  display: none;
+}
+/* Make the first-use explanation readable without enlarging the whole feed. */
+body.v30-clean #sparkV42Welcome .spark-v42-welcome-copy p {
+  font-size: 14px;
+  line-height: 1.58;
+}
+@media (max-width: 610px) {
+  body.v30-clean #sparkV42Welcome:not([hidden]) { padding: 18px; }
+  body.v30-clean #sparkV42Welcome .spark-v42-welcome-actions button { min-height: 48px; }
+}

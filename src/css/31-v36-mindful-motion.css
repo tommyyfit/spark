@@ -1,0 +1,12 @@
+/* A restrained progress halo: it conveys elapsed time, never dictates breathing. */
+.mindful-timer-face { position:relative; display:grid; place-items:center; width:132px; height:132px; margin:0 auto 8px; }
+.mindful-timer-ring { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
+.mindful-timer-ring circle { fill:none; stroke-width:2.5; }
+.mindful-ring-track { stroke:rgba(186,238,224,.16); }
+.mindful-ring-progress { stroke:#ace9d6; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; }
+body.v30-clean .mindful-timer-face .mindful-time { position:relative; font-size:32px; letter-spacing:-.04em; }
+body.motion-pass .mindful-ring-progress { transition:stroke-dashoffset .28s linear; }
+body.v30-clean .mindful-stage { background:radial-gradient(ellipse at 50% 10%,rgba(79,144,141,.32),rgba(11,29,44,.96) 70%); }
+body.v30-clean .mindful-timer-face::before { content:""; position:absolute; inset:17px; border-radius:50%; background:radial-gradient(circle,rgba(150,231,210,.14),rgba(150,231,210,.025) 68%,transparent 70%); }
+@media (max-width:600px) { .mindful-timer-face { width:110px; height:110px; } body.v30-clean .mindful-timer-face .mindful-time { font-size:28px; } }
+@media (prefers-reduced-motion:reduce) { body.motion-pass .mindful-ring-progress { transition:none; } }

@@ -1,0 +1,31 @@
+// One complete shell per release. A new worker waits until old tabs have closed.
+const CACHE_PREFIX = 'spark-static-';
+const CACHE = CACHE_PREFIX + 'v47-__REVISION__';
+const ROOT = new URL(self.registration.scope);
+const FILES = [
+  './', 'manifest.webmanifest', 'dist/app.v47.js', 'dist/styles.v47.css',
+  'assets/sunset-mountains-live.webp', 'assets/calm-forest-live.webp',
+  'assets/focus-lake-live.webp', 'assets/spark-favicon-64.png',
+  'assets/spark-mark-64.png', 'assets/spark-app-icon-192.png',
+  'assets/spark-app-icon-512.png', 'assets/quiet-lake.webp', 'assets/quiet-lake.gif'
+].map(file => new URL(file, ROOT).href);
+const allowed = new Set(FILES);
+const pages = new Set(['', 'index.html', 'spark', 'spark.html'].map(path => ROOT.pathname + path));
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE)
+    .map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== ROOT.origin) return;
+  const page = request.mode === 'navigate' && pages.has(url.pathname);
+  const target = page ? ROOT.href : url.href;
+  if (!page && (!allowed.has(target) || target === ROOT.href)) return;
+  event.respondWith(caches.open(CACHE).then(cache => cache.match(target))
+    .catch(() => undefined).then(hit => hit || fetch(request)));
+});

@@ -1,0 +1,54 @@
+/* V43.2: one primary needs-based experience, compact optional shortcuts. */
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:14px 0 18px;
+}
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts button {
+  flex:1 1 185px;
+  display:flex;
+  min-height:50px;
+  padding:10px 13px;
+  border-radius:13px;
+  gap:10px;
+  box-shadow:none;
+}
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts button>span:first-child {
+  width:30px;height:30px;min-width:30px;border-radius:9px;font-size:17px;
+}
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts b {font-size:14px;letter-spacing:0;font-weight:700}
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts small {font-size:12px;margin-top:2px;line-height:1.3}
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts button>span:last-child:not(:first-child) {font-size:17px}
+body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcut-browse {background:rgba(26,47,60,.76)}
+/* First launch has its own grounding CTA. Never show the duplicate in the needs panel. */
+body.v30-clean #view-dashboard #sparkV42Welcome:not([hidden]) ~ .spark-pause .spark-v43-shortcuts {display:none}
+/* A user-controlled request for best-effort -> persistent storage, where available. */
+body.v30-clean .spark-v432-storage {
+  border:1px solid rgba(172,224,211,.30); border-radius:17px;
+  background:rgba(18,40,51,.86); padding:17px; margin:13px 0;
+  color:#edf8f7; display:grid;gap:10px;
+}
+body.v30-clean .spark-v432-storage-heading {display:flex;gap:12px;align-items:flex-start}
+body.v30-clean .spark-v432-storage-heading>span {
+  flex:none;width:38px;height:38px;display:grid;place-items:center;
+  background:rgba(180,242,217,.14);border-radius:11px;font-size:20px;color:#b7edda;
+}
+body.v30-clean .spark-v432-storage h3 {font-size:17px;line-height:1.3;margin:0 0 4px}
+body.v30-clean .spark-v432-storage p {font-size:13px;line-height:1.55;color:#d4e6e8;margin:0}
+body.v30-clean .spark-v432-storage small {font-size:12px;line-height:1.55;color:#bfd5d9}
+body.v30-clean #sparkV432StorageStatus {padding:11px 13px;border-radius:11px;background:rgba(180,242,217,.09)}
+body.v30-clean #sparkV432StorageRequest {
+  background:#b9f0d7;color:#13352f;border:1px solid #b9f0d7;
+  min-height:44px;padding:10px 16px;border-radius:11px;font:inherit;
+  font-weight:700;font-size:14px;cursor:pointer;justify-self:start;
+}
+body.v30-clean #sparkV432StorageRequest:focus-visible {outline:3px solid #a4f5de;outline-offset:3px}
+body.v30-clean #sparkV432StorageRequest:disabled {opacity:.6;cursor:wait}
+@media(max-width:520px){
+  body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts button{flex:1 1 100%;min-height:48px}
+  body.v30-clean .spark-v432-storage{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.v30-clean #view-dashboard .spark-pause .spark-v43-shortcuts button {transition:none!important;transform:none!important}
+}
