@@ -1,0 +1,106 @@
+/* SPARK 0.5.0 | Today & Explore. Editorial spread and practice index.
+   All decoration stays in paint; controls, DOM order and state remain native. */
+:is(#view-dashboard,#view-explore){--edition-serif:Georgia,'Times New Roman',serif;--edition-paper:#f7f1df;--edition-forest:#18352e;--edition-ember:#efbd8f;--edition-tint:color-mix(in srgb,var(--space-accent) 9%,var(--space-surface));}
+body.v30-clean #view-dashboard .dashboard-head {align-items:center!important; margin:0 0 clamp(16px,2.4vw,30px)!important;}
+#view-dashboard #greeting,#view-explore .page-top h2 {font:400 clamp(2.15rem,4.2vw,3.8rem)/1.07 var(--edition-serif)!important;letter-spacing:-.043em!important;color:var(--space-text)!important;text-wrap:balance;}
+#view-dashboard #todayDate {color:var(--space-muted);font-size:.875rem;letter-spacing:.025em;margin-top:.4em;}
+#view-dashboard .daily-layout {align-items:stretch;grid-template-columns:minmax(0,2.12fr) minmax(238px,.88fr);gap:clamp(14px,2.1vw,28px);}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-hero {background:var(--edition-forest);border-radius:clamp(19px,2.6vw,34px);overflow:hidden;isolation:isolate;min-height:clamp(320px,29vw,420px);box-shadow:0 12px 30px -20px #000a;}
+#view-dashboard .pause-room-hero > img {width:70%;height:100%;object-position:58% 64%;filter:saturate(.8);}
+#view-dashboard .pause-room-hero::before {background:linear-gradient(90deg,#112c25 15%,#132f29fa 33%,#16352be6 45%,#10292180 65%,#10292116 87%),linear-gradient(0deg,#0e211e66,transparent 58%);}
+#view-dashboard .pause-room-hero::after {content:"";position:absolute;pointer-events:none;z-index:-1;inset:10% 5% auto auto;animation:none;background:none;mix-blend-mode:normal;width:17%;aspect-ratio:1;border:1px solid #fff4d664;border-radius:50%;box-shadow:0 0 0 13px #fff3d416,0 0 0 28px #fff3d40b;}
+#view-dashboard .pause-room-intro {max-width:100%;padding:clamp(27px,4.3vw,60px);text-align:left;}
+#view-dashboard .pause-room-kicker {display:inline-flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.16em;color:#ffe0b9;}
+#view-dashboard .pause-room-kicker::before {content:"";width:25px;height:2px;background:#eeb883;border-radius:2px;}
+#view-dashboard .pause-room-intro h3 {font:400 clamp(2.7rem,5.25vw,5.15rem)/1.025 var(--edition-serif)!important;letter-spacing:-.05em;color:var(--edition-paper)!important;max-width:15ch;text-wrap:balance;margin:.23em 0 .24em;}
+#view-dashboard .pause-room-intro p {font-size:clamp(.94rem,1.3vw,1.06rem);line-height:1.55;max-width:31ch;margin:0 0 1.4em;color:#edf1e8;}
+#view-dashboard .pause-room-start {width:fit-content;max-width:100%;min-height:47px;border:1px solid var(--edition-paper)!important;background:var(--edition-paper)!important;color:#17342c!important;border-radius:999px;padding:.65rem 1.35rem;box-shadow:none;font-weight:700;}
+#view-dashboard .daily-tools {grid-template-rows:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--space-line);border-radius:clamp(18px,2.3vw,28px);background:var(--space-surface);padding:4px clamp(11px,1.4vw,21px);}
+#view-dashboard .daily-tools button {display:grid;grid-template-columns:clamp(42px,4.8vw,66px) minmax(0,1fr) 16px;gap:clamp(9px,1.15vw,18px);align-items:center;padding:clamp(10px,1.4vw,19px) 2px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;text-align:left;color:var(--space-text);}
+#view-dashboard .daily-tools button + button {border-block-start:1px solid var(--space-line);}
+#view-dashboard .daily-tools img {display:block;width:100%;height:auto;aspect-ratio:1/1;min-height:0;max-height:none;object-fit:cover;border-radius:50% 50% 50% 23%;margin:0;}
+#view-dashboard .daily-tools b {font:400 clamp(1.3rem,2.15vw,1.8rem)/1.12 var(--edition-serif);letter-spacing:-.035em;margin:0 0 .18em;}
+#view-dashboard .daily-tools small {display:block;line-height:1.3;font-size:.8rem;color:var(--space-muted);}
+#view-dashboard .daily-tools button > svg {color:var(--space-accent);width:16px;}
+body.v30-clean #view-dashboard .pause-room-choices {padding:clamp(28px,4vw,52px) 0 0!important;}
+#view-dashboard .today-pick-head {align-items:baseline;margin:0 0 15px;}
+#view-dashboard .pause-room-choices h4,#view-explore #sparkToolkitTitle,#view-explore #sparkOtherToolsTitle {font:400 clamp(1.65rem,3vw,2.45rem)/1.16 var(--edition-serif)!important;letter-spacing:-.042em!important;color:var(--space-text)!important;margin:0;}
+#view-dashboard .pause-room-grid {gap:0 clamp(18px,3vw,42px);}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button {border:0;border-top:1px solid var(--space-line);border-radius:0;background:transparent;color:var(--space-text);padding:15px 3px;grid-template-columns:41px minmax(0,1fr) 16px;gap:14px;min-height:79px;}
+body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button:nth-last-child(-n+2){border-bottom:1px solid var(--space-line);}
+#view-dashboard .pause-room-grid button .pause-room-icon {width:40px;height:40px;border-radius:13px;background:var(--edition-tint);color:var(--space-accent);}
+#view-dashboard .pause-room-grid small {font-size:.86rem;line-height:1.45;}
+#view-dashboard .pause-room-grid b {font-weight:680;letter-spacing:-.017em;line-height:1.35;}
+#view-dashboard .pause-room-foot {padding:0 2px;margin-top:8px;}
+#view-dashboard .pause-room-foot small {color:var(--space-muted);font-size:.82rem;}
+#view-dashboard :is(.pause-room-more,#sparkV43More) {border-radius:18px!important;}
+#view-dashboard :is(.pause-room-more,#sparkV43More)>summary {padding:14px clamp(14px,2vw,24px);}
+#view-explore .spark-toolkit.panel {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
+#view-explore #sparkToolkitTitle {margin:0 0 15px;}
+#view-explore #mindfulOpen {position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:clamp(44px,6vw,80px) minmax(0,1fr) 27px;align-items:center;gap:clamp(13px,2.2vw,30px);min-height:clamp(130px,13vw,194px);padding:clamp(17px,3.1vw,40px);margin:0 0 clamp(16px,2vw,27px);border:1px solid #587467!important;border-radius:clamp(18px,2.5vw,30px)!important;background:linear-gradient(110deg,#183b32,#254b40 60%,#37544a)!important;color:#f8f2e3!important;text-align:left;}
+#view-explore #mindfulOpen::after {content:"";position:absolute;z-index:-1;pointer-events:none;right:clamp(50px,9vw,140px);top:53%;transform:translateY(-50%);height:140%;aspect-ratio:1;border:1px solid #e3c9a244;border-radius:50%;box-shadow:0 0 0 20px #e3c9a212,0 0 0 44px #e3c9a20c;}
+#view-explore #mindfulOpen > span:first-child {display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;background:#ffffff0b;border:1px solid #afc8ad77;border-radius:50%;color:#ffe0b9;}
+#view-explore #mindfulOpen > span:first-child svg {width:45%;height:45%;}
+#view-explore #mindfulOpen b {font:400 clamp(1.6rem,3.85vw,3rem)/1.1 var(--edition-serif)!important;letter-spacing:-.04em;color:#f9f2e5;}
+#view-explore #mindfulOpen small {margin-top:.45em;color:#dbe7db;font-size:.88rem;line-height:1.45;}
+#view-explore #mindfulOpen > span:last-child {color:#f3dcc3;}
+#view-explore .spark-toolkit-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);}
+#view-explore .spark-toolkit-grid button {position:relative;min-width:0;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto 1fr;gap:0;align-items:start;align-content:start;text-align:start;padding:clamp(16px,2vw,27px)!important;min-height:155px!important;border-radius:19px!important;border:1px solid var(--space-line)!important;background:var(--space-surface)!important;color:var(--space-text)!important;}
+#view-explore .spark-toolkit-grid button > span {grid-column:1;grid-row:auto;width:36px;height:36px;display:grid;place-items:center;margin:0 0 14px;border:0;border-radius:12px;background:var(--edition-tint)!important;color:var(--space-accent)!important;}
+#view-explore .spark-toolkit-grid b {font-size:clamp(1.01rem,1.4vw,1.22rem);line-height:1.27;letter-spacing:-.025em;}
+#view-explore .spark-toolkit-grid small {margin-top:5px;color:var(--space-muted)!important;line-height:1.46;font-size:.85rem!important;}
+#view-explore .spark-toolkit-foot {text-align:start;margin:15px 2px 0;color:var(--space-muted);line-height:1.6;}
+#view-explore .spark-toolkit-foot button {color:var(--space-accent);min-height:44px;text-underline-offset:.2em;}
+#view-explore .spark-other-heading {padding-top:clamp(15px,2.5vw,32px);border-top:1px solid var(--space-line);}
+#view-explore .spark-v43-paths {gap:0 22px;}
+#view-explore .spark-v43-path {border:0!important;border-top:1px solid var(--space-line)!important;border-radius:0!important;background:transparent!important;min-height:80px;padding:14px 4px;}
+#view-explore .spark-v43-path b {color:var(--space-text);}
+#view-explore .spark-v43-path small {color:var(--space-muted)!important;}
+@media (min-width:621px) and (max-width:940px){
+ #view-dashboard .daily-layout {grid-template-columns:1fr;}
+ #view-dashboard .daily-tools {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;padding:7px;}
+ #view-dashboard .daily-tools button {grid-template-columns:44px minmax(0,1fr);padding:8px 10px;}
+ #view-dashboard .daily-tools button + button {border-top:0;border-inline-start:1px solid var(--space-line);}
+}
+@media (max-width:700px){#view-explore .spark-toolkit-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:620px){
+ #view-dashboard .daily-layout {grid-template-columns:1fr;gap:9px;}
+ #view-dashboard .pause-room-hero {min-height:265px;}
+ #view-dashboard .pause-room-hero > img {width:100%;object-position:65% 58%;}
+ #view-dashboard .pause-room-hero::before {background:linear-gradient(90deg,#112a24ea 5%,#112a24c9 48%,#112a2440 100%),linear-gradient(0deg,#112a24b0,transparent 88%);}
+ #view-dashboard .pause-room-hero::after {top:11%;right:9%;width:18%;}
+ #view-dashboard .pause-room-intro {padding:24px 20px;}
+ #view-dashboard .pause-room-intro h3 {font-size:clamp(2.5rem,9.5vw,3.4rem)!important;}
+ #view-dashboard .daily-tools {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;padding:6px 0;gap:0;border-radius:19px;}
+ #view-dashboard .daily-tools button {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-content:start;text-align:center;padding:7px 4px;gap:6px;}
+ #view-dashboard .daily-tools button + button {border-top:0;border-inline-start:1px solid var(--space-line);}
+ #view-dashboard .daily-tools img {width:39px;}
+ #view-dashboard .daily-tools b {font-size:1.24rem;}
+ #view-dashboard .daily-tools small {font-size:.74rem;}
+ body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button {grid-template-columns:38px minmax(0,1fr) 16px;gap:11px;min-height:68px;padding:10px 2px;}
+ body.v25-premium-liquid.v30-clean #view-dashboard .pause-room-grid button:nth-last-child(2) {border-bottom:0;}
+ #view-dashboard .today-pick-head {margin-bottom:9px;align-items:center;}
+ #view-explore #mindfulOpen {grid-template-columns:38px minmax(0,1fr) 16px;gap:11px;}
+}
+@media (max-width:480px){
+ #view-explore .spark-toolkit-grid {grid-template-columns:1fr;gap:0;}
+ #view-explore .spark-toolkit-grid button {grid-template-columns:38px minmax(0,1fr)!important;grid-template-rows:auto auto;column-gap:13px;row-gap:0;min-height:76px!important;align-content:center;padding:12px 3px!important;border:0!important;border-top:1px solid var(--space-line)!important;border-radius:0!important;background:transparent!important;}
+ #view-explore .spark-toolkit-grid button > span {grid-row:1/3;align-self:center;margin:0;}
+ #view-explore .spark-toolkit-grid button:last-child {border-bottom:1px solid var(--space-line)!important;}
+ #view-explore .spark-toolkit-grid button > :is(b,small) {grid-column:2;}
+}
+@media (hover:hover) {
+ #view-dashboard .daily-tools button:hover b,#view-dashboard .pause-room-grid button:hover b,#view-explore .spark-v43-path:hover b {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;}
+ #view-dashboard .pause-room-grid button:hover,#view-explore .spark-toolkit-grid button:hover {background:var(--edition-tint)!important;}
+ #view-dashboard .pause-room-start:hover {background:white!important;}
+}
+@media (forced-colors:active){
+ #view-dashboard .pause-room-hero::after,#view-explore #mindfulOpen::after {display:none;}
+ #view-dashboard .pause-room-hero,#view-explore #mindfulOpen,#view-dashboard .pause-room-start {background:Canvas!important;border:1px solid CanvasText!important;}
+ #view-dashboard .pause-room-start,#view-explore #mindfulOpen {color:ButtonText!important;}
+}
+
+/* Index rows stay on their baseline even when the previous design lifted whole cards. */
+@media (hover:hover) {
+ body.v25-premium-liquid.v30-clean #view-dashboard :is(.pause-room-grid,.daily-tools) button:hover,#view-explore .spark-v43-path:hover {transform:none;box-shadow:none!important;}
+}

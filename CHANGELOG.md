@@ -1,5 +1,14 @@
 # Release history
 
+## 0.5.0 — 2026-12-30
+
+- New Ember editorial visual system: calmer materials, readable typography, more coherent desktop and mobile navigation, and a redesigned welcome screen.
+- Today and Explore: new editorial hero, quick-access rail, and a clearer index of existing practices.
+- Focus and Breathing Reset: more spacious session layouts, refined timer visuals, and clearer controls.
+- Journal, check-in, help, and practice dialogs: more readable, consistent surfaces; existing privacy and support information retained.
+- Progress, Settings, suggestions and optional rewards: clearer headings, stats, controls and responsive layouts.
+- Design-only release. Existing HTML, JavaScript, storage, backup, service worker source and app assets unchanged. No new integrations or permissions.
+
 ## 0.4.9 — 2026-12-30
 
 - Today: optional suggestion based on selected energy and the current-day check-in, with a shortcut to the existing tool. No new tracking or automatic action.

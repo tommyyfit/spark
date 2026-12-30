@@ -1,0 +1,210 @@
+/* SPARK 0.5.0 · The weekly journal, preference ledger and optional collections.
+   These surfaces deliberately do not define view, dialog, gentle-mode or hidden visibility. */
+:is(#view-progress,#view-settings,#view-insights,#view-achievements,#view-rewards,#view-store,#recoveryCenterDialog,#backupReminderDialog) {
+  --p50-rule:color-mix(in srgb,var(--space-line) 75%,var(--space-surface));
+  --p50-paper:color-mix(in srgb,var(--space-surface) 86%,var(--space-elevated));
+  --p50-copper:color-mix(in srgb,#dfac86 65%,var(--space-accent));
+  --p50-radius:clamp(16px,2.1vw,28px);
+}
+:is(#view-progress,#view-insights,#view-rewards,#view-store) .panel :is(h3,h4), #view-settings .settings-card h3 {
+  color:var(--space-text); text-wrap:balance;
+}
+:is(#view-progress,#view-insights,#view-rewards,#view-store) .panel h3 {
+  font-size:clamp(1.14rem,2vw,1.56rem); font-weight:580; letter-spacing:-.032em; line-height:1.17;
+}
+:is(#view-progress,#view-insights,#view-achievements,#view-rewards,#view-store) :is(.wallet-pill,.adaptive-confidence,.difficulty-badge,.trend-chip,.intelligence-health-pill,.v30-memory-lock) {
+  background:var(--space-elevated)!important; color:var(--space-accent)!important;
+  border:1px solid var(--p50-rule)!important; box-shadow:none!important; border-radius:999px; font-variant-numeric:tabular-nums;
+}
+:is(#view-progress,#view-store,#view-rewards,#view-insights) .panel {border-radius:var(--p50-radius)!important}
+body.v25-premium-liquid #view-progress .spark-week,
+body.v25-premium-liquid #view-insights .intelligence-mode-card,
+body.v25-premium-liquid #view-rewards .rewards-hero,
+body.v25-premium-liquid #view-store .store-hero {
+  padding:clamp(22px,3.8vw,48px)!important;
+  border:1px solid var(--space-line)!important;
+  background:
+    radial-gradient(ellipse 52% 85% at 100% 0%,color-mix(in srgb,var(--space-accent) 9%,transparent),transparent 90%),
+    linear-gradient(125deg,var(--p50-paper),var(--space-surface) 66%)!important;
+}
+body.v25-premium-liquid #view-progress #sparkWeekTitle,
+body.v25-premium-liquid #view-rewards .rewards-hero h3,
+body.v25-premium-liquid #view-store .store-hero h3 {
+  margin:.16em 0 .22em; color:var(--space-text)!important;
+  font:500 clamp(31px,4vw,51px)/1.07 Georgia,'Times New Roman',serif!important; letter-spacing:-.045em!important;
+}
+#view-progress :is(#sparkWeekDates,.week-reflection .journal-eyebrow) {
+  color:var(--p50-copper)!important; font-size:12px!important; font-weight:630; letter-spacing:.045em;
+}
+#view-progress #sparkWeekSummary {
+  margin:8px 0 25px; max-width:48ch; font-size:clamp(15px,1.5vw,17px)!important; line-height:1.6; color:var(--space-muted);
+}
+#view-progress .spark-week-metrics { gap:0; border-block:1px solid var(--p50-rule); margin-block:10px 24px; }
+body.v25-premium-liquid #view-progress .spark-week-metrics>div {
+  padding:13px 10px 13px 0!important; background:transparent!important; border:0!important; border-radius:0!important; text-align:start;
+}
+#view-progress .spark-week-metrics b { color:var(--space-text); font-size:clamp(24px,3vw,34px); font-weight:550; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+#view-progress .spark-week-metrics small { color:var(--space-muted); line-height:1.4; }
+#view-progress .week-checkin { padding-block-start:13px; border-block-start:1px solid var(--p50-rule); align-items:center; gap:10px; }
+#view-progress .week-checkin h4 {font-size:16px; font-weight:620;}
+#view-progress .spark-week-moods { gap:8px; }
+body.v25-premium-liquid #view-progress .spark-week-moods>div { border-radius:12px!important; padding:9px 13px; }
+#view-progress .spark-week-note { margin:8px 0 0; line-height:1.5; }
+body.v25-premium-liquid #view-progress .week-reflection {
+  padding:clamp(16px,2.3vw,26px); margin-block-start:clamp(21px,3.1vw,36px);
+  border:1px solid var(--p50-rule); border-inline-start:3px solid var(--p50-copper);
+  border-radius:4px 17px 17px 4px; background:var(--p50-paper);
+}
+#view-progress #sparkWeekPrompt { max-width:43ch; font:500 clamp(18px,2vw,23px)/1.32 Georgia,serif; }
+#view-progress .spark-all-time {margin-block:18px;border-radius:18px;}
+#view-progress .progress-lower-grid {gap:clamp(12px,2.1vw,25px);}
+#view-progress :is(.progress-top-actions button,.week-reflection button,.week-checkin button,.v24-calendar-meta button),
+#view-settings :is(.backup-manage-button,#sparkV432StorageRequest,#sparkV433StorageCheck) {
+  min-height:44px; padding-inline:14px; border-radius:12px!important; color:var(--space-accent)!important;
+  border:1px solid var(--space-line)!important; background:var(--space-elevated)!important; box-shadow:none!important;
+}
+#view-progress .v24-calendar-meta b,#view-progress .v24-calendar-day {font-variant-numeric:tabular-nums;}
+#view-progress .v24-calendar-day.today {outline:1px solid var(--space-accent);outline-offset:-2px;}
+
+/* A single reading column, not a dashboard of equally loud cards. */
+body.v25-premium-liquid #view-settings .settings-card {
+  width:min(100%,58rem)!important; max-width:none!important; margin:0 auto!important; box-sizing:border-box;
+  padding:clamp(17px,3.5vw,42px)!important; border:1px solid var(--space-line)!important;
+  border-radius:var(--p50-radius)!important; background:var(--p50-paper)!important;
+}
+#view-settings .settings-card > h3 {
+  margin:clamp(26px,3.2vw,42px) 0 9px!important; padding:0!important;
+  font:500 clamp(24px,2.7vw,32px)/1.15 Georgia,serif!important; letter-spacing:-.038em!important;
+}
+#view-settings details.preferences {
+  border:1px solid var(--p50-rule)!important; border-radius:15px; background:var(--space-surface);
+  margin:17px 0; padding:0 clamp(12px,2.5vw,23px); min-width:0;
+}
+#view-settings details.preferences:first-child {margin-block-start:0;}
+#view-settings details.preferences[open] {padding-block-end:13px;border-color:var(--space-line)!important;}
+#view-settings details.preferences summary {
+  position:relative; min-height:56px; padding:16px 27px 16px 0!important; list-style:none; color:var(--space-text)!important;
+  font-size:17px!important; font-weight:600; line-height:1.4; cursor:pointer;
+}
+#view-settings details.preferences summary::-webkit-details-marker {display:none;}
+#view-settings details.preferences summary::after {
+  content:""; position:absolute; inline-size:8px; block-size:8px; inset-inline-end:4px; top:calc(50% - 6px);
+  border:solid var(--space-accent); border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+#view-settings details.preferences[open] summary::after { transform:rotate(225deg);top:calc(50% - 2px); }
+#view-settings .theme-row {gap:8px; grid-template-columns:repeat(4,minmax(0,1fr));}
+#view-settings .theme-swatch {min-width:0; min-height:48px; border-radius:11px!important; }
+#view-settings .theme-swatch.active { outline:2px solid var(--space-accent); outline-offset:-2px;}
+body.v25-premium-liquid #view-settings :is(.setting-row,.settings-action) {
+  min-height:63px; width:100%; min-width:0; padding:12px 4px!important; gap:12px; text-align:start;
+  border:0!important; border-bottom:1px solid var(--p50-rule)!important; border-radius:0!important;
+  background:transparent!important; box-shadow:none!important;
+}
+#view-settings :is(.setting-row,.settings-action)>div {min-width:0;}
+#view-settings :is(.setting-row,.settings-action) b {color:var(--space-text); font-weight:620; line-height:1.3;}
+#view-settings :is(.setting-row,.settings-action) small {display:block; max-width:53ch; margin-top:4px; line-height:1.45; color:var(--space-muted)!important;}
+#view-settings .settings-action>span:first-child:not(:last-child) {color:var(--space-accent); border-radius:10px;}
+#view-settings .settings-action.danger b {color:#efb49d;}
+#view-settings .backup-settings-card,#view-settings .spark-v432-storage {
+  border:1px solid var(--space-line)!important; background:var(--space-surface)!important;
+  border-radius:16px!important; padding:clamp(14px,2vw,21px)!important; margin-block:15px; text-align:start;
+}
+#view-settings .spark-v432-storage :is(p,small) {line-height:1.52;max-width:62ch;}
+#view-settings .spark-v433-capacity {border-block-start:1px solid var(--p50-rule); padding-block-start:13px;}
+#view-settings .switch input:focus-visible+span {outline:2px solid var(--space-accent)!important;outline-offset:3px;}
+
+/* Secondary rooms share the same ink, surfaces, and restrained states. */
+#view-insights :is(.intelligence-hero-grid,.intelligence-grid) {gap:clamp(13px,2vw,23px);}
+#view-insights :is(.adaptive-profile-card,.v30-memory-card,.intelligence-grid>.panel),#view-progress :is(.streak-panel,.chart-panel,.v24-calendar-panel),
+#view-rewards .missions-panel,#view-store .equipped-panel {padding:clamp(17px,2.7vw,31px)!important;min-width:0;}
+#view-insights .panel :is(p,small) {line-height:1.5;}
+#view-insights #insightModeTitle {font:500 clamp(24px,3vw,35px)/1.12 Georgia,serif; letter-spacing:-.035em;}
+#view-insights :is(.energy-check,.adaptive-mode-switcher) {flex-wrap:wrap; gap:6px;max-width:100%;}
+#view-insights :is(.energy-check,.adaptive-mode-switcher)>span {flex-basis:100%;margin-bottom:4px;color:var(--space-muted);}
+#view-insights .adaptive-decision { border-inline-start:2px solid var(--p50-copper);padding-inline-start:12px;}
+#view-insights :is(.v30-memory-heading,.section-title),#view-rewards .section-title {gap:10px; flex-wrap:wrap;}
+#view-insights .goal-list input {max-width:100%; color:var(--space-text); background:var(--space-bg);border:1px solid var(--space-line);border-radius:9px;}
+#view-insights :is(.adaptive-profile-grid,.v30-memory-stats,.weekly-review-stats,.personal-bests-grid)>* {
+  min-width:0; border:1px solid var(--p50-rule)!important; border-radius:12px!important; background:var(--space-elevated)!important;
+}
+#view-insights :is(.adaptive-profile-grid,.v30-memory-stats,.weekly-review-stats,.personal-bests-grid) b {font-variant-numeric:tabular-nums;}
+#view-achievements .achievement-filters,#view-store .store-filters {display:flex;flex-wrap:wrap;gap:6px;}
+#view-store .store-filters,#view-rewards .reward-tabs-row {margin-block:18px;}
+:is(#view-insights,#view-achievements,#view-rewards,#view-store) :is([data-adaptive-mode],[data-energy],[data-filter],[data-store-filter],.reward-tab) {
+  min-height:44px; padding-inline:13px; border:1px solid var(--space-line)!important; border-radius:12px!important;
+  color:var(--space-muted)!important; background:var(--space-surface)!important; box-shadow:none!important;
+}
+:is(#view-insights,#view-achievements,#view-rewards,#view-store) :is([data-adaptive-mode],[data-energy],[data-filter],[data-store-filter],.reward-tab):is([aria-pressed=true],[aria-selected=true]) {
+  color:var(--space-text)!important; background:var(--space-elevated)!important;
+  border-color:var(--space-accent)!important; box-shadow:inset 0 -2px var(--space-accent)!important;
+}
+#view-achievements .achievement-list {gap:9px;}
+body.v25-premium-liquid #view-achievements .achievement {
+  min-width:0; border:1px solid var(--p50-rule)!important; border-radius:14px!important;
+  background:var(--space-surface)!important; padding:14px clamp(12px,2vw,20px)!important;
+}
+#view-achievements .achievement:not(.locked) {border-inline-start:3px solid var(--p50-copper)!important;}
+#view-achievements .achievement.locked { opacity:1; }
+#view-achievements .achievement small,#view-store .store-copy small,#view-rewards .mission-copy small {color:var(--space-muted)!important;line-height:1.45;}
+#view-store .store-grid {gap:clamp(11px,1.8vw,20px);}
+#view-store .store-item,#view-rewards :is(.daily-mission,.daily-bonus-card,.challenge-secondary) {
+  min-width:0; background:var(--p50-paper)!important; border:1px solid var(--space-line)!important; border-radius:15px!important;box-shadow:none!important;
+}
+#view-store .store-item.equipped,#view-rewards :is(.daily-mission.complete,.daily-bonus-card:not(:disabled).bonus-claim-card) {border-color:var(--space-accent)!important;}
+#view-store .store-preview {border-radius:10px; overflow:hidden;}
+#view-store .store-copy b,#view-rewards .mission-copy b {color:var(--space-text);}
+#view-rewards :is(.mission-track,.rewards-hero p),#view-store .store-hero p {max-width:56ch;}
+#view-rewards :is(.mission-value,.wallet-pill,.daily-ring),#view-store :is(.wallet-pill,.collection-count) {font-variant-numeric:tabular-nums;}
+#view-rewards .daily-ring small,#view-store .collection-count small {font-size:12px;}
+#recoveryCenterDialog .recovery-heading h2,#backupReminderDialog h2 {font:500 clamp(25px,3vw,35px)/1.1 Georgia,serif!important;letter-spacing:-.035em;}
+#recoveryCenterDialog .backup-health-grid {gap:9px;}
+#recoveryCenterDialog :is(.backup-health-card,.snapshot-section,.system-diagnostics) {min-width:0;border:1px solid var(--space-line)!important;background:var(--p50-paper)!important;border-radius:15px;}
+#recoveryCenterDialog .backup-health-card {padding:13px;}
+#recoveryCenterDialog :is(.recovery-actions,.snapshot-title-row) {gap:8px;}
+#recoveryCenterDialog .backup-health-card p {overflow-wrap:anywhere;line-height:1.4;}
+@media (min-width:980px) {
+  #view-insights .intelligence-hero-grid {grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);}
+}
+@media (max-width:640px) {
+  #view-progress .week-reflection {align-items:start;}
+  #view-progress .week-reflection button {flex-basis:auto;}
+  #view-rewards .daily-mission {column-gap:7px;}
+  #view-store .store-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));}
+  #view-insights :is(.intelligence-grid,.intelligence-hero-grid) {grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:375px) {
+  #view-settings .theme-row {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #view-settings .backup-settings-card {flex-wrap:wrap;}
+}
+@media (hover:hover) {
+  #view-settings .settings-action:hover, #view-settings details.preferences summary:hover { background:var(--space-elevated)!important; }
+}
+
+/* Fit the ledger and its title on the same rail; active switches retain a non-colour cue
+   (their thumb moves). The weekly chart uses the column left free in Gentle Mode. */
+body.v25-premium-liquid #view-settings .page-top { max-width:58rem; margin-inline:auto!important; }
+body.v25-premium-liquid #view-settings .switch input:checked+span {
+  background:var(--space-accent)!important; box-shadow:none!important;
+}
+body.v25-premium-liquid #view-settings .switch input:checked+span::before {background:var(--space-bg)!important;}
+body.spark-gentle-mode #view-progress .progress-lower-grid .chart-panel { grid-column:1 / -1; }
+/* Navigation moves focus to the heading. Keep that landmark apparent to keyboard
+   users without framing the entire row/toolbar. Interactive focus is untouched. */
+:is(#view-progress,#view-insights,#view-settings,#view-achievements,#view-rewards,#view-store) .page-top h2[tabindex="-1"] {
+  inline-size:fit-content!important; max-inline-size:100%;
+}
+:is(#view-progress,#view-insights,#view-settings,#view-achievements,#view-rewards,#view-store) .page-top h2[tabindex="-1"]:focus-visible {
+  outline:2px solid var(--space-accent)!important; outline-offset:3px!important; border-radius:3px;
+}
+body.v25-premium-liquid #view-progress :is(.week-day,.bar) small {
+  color:var(--space-muted)!important; font-size:clamp(12px,1.1vw,14px)!important;
+  line-height:1.35; font-weight:550; letter-spacing:0;
+}
+/* The loadout is a small inventory, not a row of truncating thumbnail chips. */
+#view-store #equippedLoadout {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))!important;
+}
+#view-store #equippedLoadout .loadout-slot small {
+  white-space:normal!important; overflow:visible!important; text-overflow:clip!important;
+  overflow-wrap:anywhere; font-size:12px!important; line-height:1.35;
+}

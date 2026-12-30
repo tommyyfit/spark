@@ -1,0 +1,222 @@
+/* Two quiet instruments: a typeset timer and a breathing dial. Existing controls,
+   labels, state transitions and theme choices continue to be owned by the app. */
+body.v25-premium-liquid :is(#view-focus, #view-reset) {
+  --session-copper: color-mix(in srgb, #f3bea0 84%, var(--space-accent));
+  --session-hair: color-mix(in srgb, var(--space-muted) 32%, var(--space-bg));
+  --session-well: color-mix(in srgb, var(--space-surface) 70%, var(--space-bg));
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) .scene-card {
+  position:relative; isolation:isolate; min-height:0!important;
+  overflow:hidden; padding:0!important;
+  border:1px solid var(--space-line)!important; border-radius:clamp(20px,3vw,34px)!important;
+  color:var(--space-text); background:var(--space-surface)!important; box-shadow:none!important;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) .scene-card-inner {
+  position:relative; display:grid!important; align-content:start; align-items:center;
+  grid-template-columns:minmax(0,1fr); justify-items:center; gap:0;
+  min-height:0!important; padding:clamp(18px,4vw,48px)!important; box-sizing:border-box;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) .scene-card-inner > * { min-width:0; max-width:100%; }
+body.v25-premium-liquid :is(#view-focus, #view-reset) .back {
+  position:static!important; inset:auto!important; justify-self:start; margin:0 0 15px!important;
+  width:44px!important;height:44px!important;border-radius:50%!important;
+  background:var(--session-well)!important; border:1px solid var(--session-hair)!important;
+  color:var(--space-text)!important;box-shadow:none!important;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) .page-label {
+  position:static!important; margin:0 0 22px!important;justify-self:start;text-align:start;
+  font:normal 400 clamp(2.25rem,5vw,4.35rem)/1.02 Georgia,'Times New Roman',serif!important;
+  text-wrap:balance;letter-spacing:-.043em!important;color:var(--space-text)!important;text-shadow:none!important;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) :is(.focus-duration-row,.duration-row,.focus-actions) {
+  display:grid; width:min(100%,29rem); grid-template-columns:repeat(4,minmax(0,1fr));
+  justify-self:center;gap:4px;padding:4px;box-sizing:border-box;margin:12px 0!important;
+  border:1px solid var(--session-hair);border-radius:16px;background:var(--session-well);
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) :is(.focus-duration,.duration,.soundscape) {
+  display:grid;place-items:center;min-height:44px;min-width:0;width:100%;margin:0;
+  padding:6px 2px!important;border:1px solid transparent!important;border-radius:11px!important;
+  box-shadow:none!important;text-shadow:none!important;background:transparent!important;
+  color:var(--space-muted)!important;font-size:.85rem!important;font-weight:600!important;letter-spacing:0;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) :is(.focus-duration,.duration,.soundscape)[aria-pressed=true] {
+  background:var(--space-accent)!important;color:var(--space-bg)!important;
+  border-color:currentColor!important;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) :is(button,input):focus-visible {
+  outline:3px solid var(--session-copper)!important;outline-offset:3px!important;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) :is(#focusAudioToggle,#breathCues,#quietLakeToggle,#endBreathing) {
+  min-height:44px;padding:.6rem 1rem;border-radius:12px!important;font:inherit;font-size:.88rem;
+  background:var(--session-well)!important;border:1px solid var(--session-hair)!important;
+  color:var(--space-text)!important;box-shadow:none!important;
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) :is(#focusAudioToggle,#breathCues)[aria-pressed=true] {
+  border-color:var(--space-accent)!important;background:var(--space-elevated)!important;
+}
+body.v25-premium-liquid #view-focus .focus-intention-label,
+body.v25-premium-liquid #view-focus #focusIntention,
+body.v25-premium-liquid #view-focus #focusIntentionNote {
+  width:min(100%,29rem);max-width:100%;box-sizing:border-box;justify-self:center;text-align:start;
+}
+body.v25-premium-liquid #view-focus .focus-intention-label {
+  margin:0 0 .45rem!important;font-size:.92rem;color:var(--space-text)!important;line-height:1.45;
+}
+body.v25-premium-liquid #view-focus .focus-intention-label small { color:var(--space-muted);font-weight:400; }
+body.v25-premium-liquid #view-focus #focusIntention {
+  min-height:46px;padding:10px 13px;border:1px solid var(--session-hair);border-radius:12px;
+  color:var(--space-text);background:var(--space-bg);
+}
+body.v25-premium-liquid #view-focus #focusIntentionNote {
+  margin:.45rem 0 1.3rem!important;color:var(--space-muted)!important;line-height:1.45;
+}
+body.v25-premium-liquid #view-focus #focusTimer {
+  position:relative; margin:0!important;padding:.18em 0 .1em;line-height:1!important;letter-spacing:-.055em!important;
+  font:normal 400 clamp(4.5rem,15.4vw,8.75rem)/1 Georgia,'Times New Roman',serif!important;
+  color:var(--space-text)!important;font-variant-numeric:lining-nums tabular-nums!important;
+  text-shadow:none!important;animation:none!important;
+}
+body.v25-premium-liquid #view-focus #focusStatus,
+body.v25-premium-liquid #view-reset .breath-guide {
+  max-width:min(100%,38ch);margin:0 auto 6px!important;font-size:1rem!important;line-height:1.52;
+  text-wrap:pretty;color:var(--space-muted)!important;text-shadow:none!important;
+}
+body.v25-premium-liquid #view-focus #startFocus {
+  width:66px!important;height:66px!important; margin:9px auto 15px!important;
+  border:1px solid var(--session-copper)!important;border-radius:50%!important;
+  background:var(--session-copper)!important;color:#241e19!important;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--session-copper) 10%,transparent)!important;
+}
+body.v25-premium-liquid #view-focus .focus-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+body.v25-premium-liquid #view-focus .soundscape { gap:3px;padding:6px 4px!important; }
+body.v25-premium-liquid #view-focus .soundscape span,
+body.v25-premium-liquid #view-focus .soundscape small {
+  width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:0;
+  color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;
+}
+body.v25-premium-liquid #view-focus .soundscape small { font-size:.78rem;line-height:1.35; }
+body.v25-premium-liquid #view-focus .soundscape span { font-size:1.08rem;line-height:1.3; }
+body.v25-premium-liquid #view-focus #focusProgressTrack {
+  width:min(100%,29rem);margin:16px auto 5px!important;height:5px!important;
+  background:var(--session-hair)!important;border:0!important;border-radius:12px;
+}
+body.v25-premium-liquid #view-focus #focusProgress { background:var(--session-copper)!important; }
+body.v25-premium-liquid #view-focus #resetFocus {
+  min-height:44px!important;margin:0!important;padding:.45rem .8rem;
+  color:var(--space-muted)!important;font-size:.85rem!important;
+}
+body.v25-premium-liquid #view-focus blockquote {color:var(--space-muted)!important; text-shadow:none!important;}
+body.v25-premium-liquid #view-reset #breathOrb {
+  --disc-edge:var(--space-accent);margin:clamp(28px,5vw,52px) auto!important;
+  background:radial-gradient(ellipse at 38% 27%,color-mix(in srgb,var(--space-accent) 24%,var(--space-surface)),var(--space-elevated) 64%,var(--session-well))!important;
+  box-shadow:inset 0 0 0 1px var(--session-hair),0 0 0 11px color-mix(in srgb,var(--space-accent) 5%,transparent),0 0 0 24px color-mix(in srgb,var(--space-accent) 3%,transparent)!important;
+}
+body.v25-premium-liquid #view-reset #breathPhase {
+  color:var(--space-text)!important;font:normal 400 clamp(1.7rem,5vw,2.1rem)/1.12 Georgia,serif!important;
+}
+body.v25-premium-liquid #view-reset #breathHint {color:var(--space-muted);line-height:1.45;}
+body.v25-premium-liquid #view-reset .breath-controls {margin:5px 0!important;}
+body.v25-premium-liquid #view-reset #startBreathing {
+  color:#241e19!important;background:var(--session-copper)!important;
+  border:1px solid transparent!important;border-radius:12px!important;box-shadow:none!important;
+}
+body.v25-premium-liquid #view-reset :is(#breathCount,#breathCueHelp,.spark-breath-safety) {
+  max-width:min(100%,43ch);color:var(--space-muted)!important;line-height:1.5;text-shadow:none!important;
+}
+body.v25-premium-liquid #view-reset #breathCount {margin:3px 0 14px!important;font-variant-numeric:tabular-nums;font-size:.95rem;}
+body.v25-premium-liquid #view-reset #breathCueHelp {margin:7px 0 0!important;}
+body.v25-premium-liquid #view-reset .spark-breath-safety {
+  margin:21px 0 0!important;padding:.7rem 0 .7rem .85rem;
+  border:0!important;border-left:2px solid var(--session-copper)!important;border-radius:0!important;
+  text-align:start;background:none!important;font-size:.84rem!important;
+}
+body.v25-premium-liquid #view-reset .quiet-lake {
+  width:min(100%,54rem);margin:24px auto 0!important;
+  background:var(--session-well);border:1px solid var(--session-hair);border-radius:18px;
+}
+body.v25-premium-liquid #view-reset .quiet-lake figcaption {color:var(--space-text);}
+body.v25-premium-liquid #view-reset .quiet-lake figcaption :is(small,#quietLakeStatus) {color:var(--space-muted);}
+@media(min-width:850px){
+  body.v25-premium-liquid :is(#view-focus, #view-reset) .scene-card-inner {
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(32px,6.6vw,86px);
+    max-width:1150px;margin-inline:auto;align-content:center;
+  }
+  body.v25-premium-liquid :is(#view-focus, #view-reset) .scene-card-inner::before {
+    content:"";position:absolute;inset:23px 48% 23px auto;width:1px;background:var(--session-hair);pointer-events:none;
+  }
+  body.v25-premium-liquid :is(#view-focus, #view-reset) .back {grid-area:1/1; margin-bottom:22px!important;}
+  body.v25-premium-liquid :is(#view-focus, #view-reset) .page-label {grid-area:2/1; margin-bottom:12px!important;}
+  body.v25-premium-liquid #view-focus #focusTimer {grid-area:3/1/7/2;align-self:center;justify-self:start;}
+  body.v25-premium-liquid #view-focus #focusStatus {grid-area:7/1; text-align:start;justify-self:start;margin:0!important;}
+  body.v25-premium-liquid #view-focus #startFocus {grid-area:8/1;justify-self:start;margin:16px 0!important;}
+  body.v25-premium-liquid #view-focus #focusProgressTrack {grid-area:9/1;justify-self:start;margin:10px 0!important;}
+  body.v25-premium-liquid #view-focus #resetFocus {grid-area:10/1;justify-self:start;}
+  body.v25-premium-liquid #view-focus .focus-intention-label {grid-area:2/2;align-self:end;}
+  body.v25-premium-liquid #view-focus #focusIntention {grid-area:3/2;}
+  body.v25-premium-liquid #view-focus #focusIntentionNote {grid-area:4/2;}
+  body.v25-premium-liquid #view-focus .focus-duration-row {grid-area:5/2;}
+  body.v25-premium-liquid #view-focus #focusAudioToggle {grid-area:7/2;}
+  body.v25-premium-liquid #view-focus .focus-actions {grid-area:8/2;}
+  body.v25-premium-liquid #view-focus blockquote {grid-column:1/-1;}
+  body.v25-premium-liquid #view-reset .breath-guide {grid-area:3/1;justify-self:start;text-align:start;margin:0!important;}
+  body.v25-premium-liquid #view-reset #breathOrb {grid-area:4/1/11/2;}
+  body.v25-premium-liquid #view-reset .duration-row {grid-area:3/2;}
+  body.v25-premium-liquid #view-reset .breath-controls {grid-area:4/2;}
+  body.v25-premium-liquid #view-reset #breathCount {grid-area:5/2;}
+  body.v25-premium-liquid #view-reset #breathCues {grid-area:7/2;}
+  body.v25-premium-liquid #view-reset #breathCueHelp {grid-area:8/2;}
+  body.v25-premium-liquid #view-reset .spark-breath-safety {grid-area:10/2;}
+  body.v25-premium-liquid #view-reset .quiet-lake {grid-column:1/-1;}
+  body.v25-premium-liquid #view-reset .quiet-lake {display:grid;grid-template-columns:1fr 1fr;}
+  body.v25-premium-liquid #view-reset .quiet-lake-media {height:100%;min-height:100px;aspect-ratio:auto;}
+  body.v25-premium-liquid #view-reset .quiet-lake figcaption {padding:16px 20px;}
+}
+@media (max-width:420px) {
+  body.v25-premium-liquid :is(#view-focus, #view-reset) .scene-card-inner {padding-inline:14px!important;}
+  body.v25-premium-liquid :is(#view-focus, #view-reset) :is(.focus-duration-row,.duration-row) {gap:2px;}
+}
+/* The optional ambient-mode group is mounted by the existing focus flow. */
+body.v25-premium-liquid #view-focus #v26AmbientPanel {
+  width:min(100%,29rem);box-sizing:border-box;margin:7px auto!important;padding:12px;
+  color:var(--space-text);background:var(--session-well)!important;
+  border:1px solid var(--session-hair)!important;border-radius:16px!important;box-shadow:none!important;
+}
+body.v25-premium-liquid #view-focus #v26AmbientPanel > span,
+body.v25-premium-liquid #view-focus #v26AmbientPanel .v27-ambient-note {color:var(--space-muted);}
+body.v25-premium-liquid #view-focus .v26-ambient-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+body.v25-premium-liquid #view-focus .v26-ambient-options button {
+  min-height:44px;width:100%;margin:0;padding:5px!important;
+  border:1px solid var(--session-hair);border-radius:9px;color:var(--space-muted);background:var(--space-surface);
+}
+body.v25-premium-liquid #view-focus .v26-ambient-options button.active {
+  color:var(--space-text);border-color:var(--space-accent);background:var(--space-elevated);
+}
+@media(min-width:850px) {
+  body.v25-premium-liquid #view-focus #v26AmbientPanel {grid-area:9/2/12/3;}
+}
+body.v25-premium-liquid :is(#view-focus, #view-reset) button:disabled {
+  cursor:not-allowed;opacity:.65;
+}
+@media(forced-colors:active) {
+  body.v25-premium-liquid :is(#view-focus, #view-reset) :is(.duration,.focus-duration,.soundscape)[aria-pressed=true] {
+    border:2px solid Highlight!important;
+  }
+}
+/* A restrained landscape in the focus chamber, never behind settings or inputs.
+   Keep the intentionally sparse "Minimal" focus environment and pure black quiet. */
+@media(min-width:850px) {
+  body.v25-premium-liquid:not([data-environment="pure-black"]) #view-focus:not([data-v26-ambient="minimal"]) .scene-card-inner::after {
+    content:"";position:absolute;z-index:-1;pointer-events:none;inset:23px 48% 23px 0;
+    background:linear-gradient(180deg,var(--space-surface) 0%,transparent 25%,transparent 62%,var(--space-surface) 98%),
+      linear-gradient(90deg,color-mix(in srgb,var(--space-surface) 81%,transparent),color-mix(in srgb,var(--space-surface) 55%,transparent)),
+      url('assets/focus-lake-live.webp') 54% center /cover no-repeat;
+  }
+}
+body.v25-premium-liquid #view-focus #startFocus:not(:disabled):not(.is-running) {
+  display:inline-grid;place-items:center;font-size:0!important;
+}
+body.v25-premium-liquid #view-focus #startFocus:not(:disabled):not(.is-running)::after {
+  content:"";position:static;width:0;height:0;margin-inline-start:4px;
+  border:solid transparent;border-width:9px 0 9px 15px;border-inline-start-color:currentColor;
+  background:none;box-shadow:none;
+}
