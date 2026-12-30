@@ -2,7 +2,7 @@
 
 ## Current state
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
-- Stable production: 0.5.6, main `98c1634b2cffb563728384921f66bf189a1996ce`.
+- Stable production: 0.5.7, main `1a22e1ad271a34e4ec31019c483ef052b971a9da`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
 - Cycle 1: COMPLETE. Completed cycles: 1.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
@@ -27,3 +27,5 @@
 - 12:58 CET: User asked for What's New outside cycle. Separate candidate 0.5.7 branch baddy/spark-whats-new commit 1a22e1ad271a34e4ec31019c483ef052b971a9da, 11 files read back exactly, 89/89 Node + Chromium at 320/390/1360, cross-app + actual 0.5.6→0.5.7 update/offline retained journal and release history. Pending specific production approval (user picker). Main remains 0.5.6 unless separate approved deployment is verified. Next cycle 13:09 unaffected; check main and this checkpoint before assigning version. Do not mix pending changes silently or deploy conflicting version numbers.
 
 - 13:04 CET: User explicitly approved separate release 0.5.7 (What's New). Main fast-forwarded to exact approved 1a22e1ad271a34e4ec31019c483ef052b971a9da, Pages run 52746080555 queued. This is OUTSIDE the hourly cycles; completed development cycles remain 1. Sync sprint branch to exact candidate tree changes, retaining checkpoint. Next cycle 13:09: verify deployment, then continue Premium Design from 0.5.7; do not reuse version 0.5.7, choose next semantic version based on actual progress. Build history now generated from CHANGELOG; VERSION must match top heading. Keep previous versions and update notes on each release. Roadmap scope and 0.7.0 target unchanged; no forced numbering.
+
+- 13:05 CET: 0.5.7 approved standalone release LIVE. Pages CI 52746080555 success; public HTTPS 200 and five assets (HTML, JS, CSS, SW, manifest) byte-identical to source build c289f44688cb5b89; HTML contains actual release-history dialog and current version. Previous actual Chromium tests succeeded for exact candidate 89/89 Node, 320/390/1360, update and offline with journal preserved. Activity updated. Next cycle 13:09, premium design, use version 0.5.8 or later only upon appropriate verified scope; no artificial version bump. Include this out-of-cycle release as a milestone in final visual journal; not a new numbered cycle.
