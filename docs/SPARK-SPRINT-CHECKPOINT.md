@@ -4,7 +4,7 @@
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
 - Stable production: 0.5.7, main `1a22e1ad271a34e4ec31019c483ef052b971a9da`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
-- Cycle 1: COMPLETE. Completed cycles: 1.
+- Cycle 1: COMPLETE. Cycle 2: IN_PROGRESS (13:09 scheduled trigger; work started 13:12 CET). Completed cycles: 1.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
 - Confirmed baseline: 84/84 tests passed and actual 0.5.4→0.5.5 live upgrade preserved synthetic journal and theme; desktop/mobile interactivity and offline tested.
 - Next priority: inspect shared UI, accessibility/focus, navigation and everyday tooling for systemic polish, then implement and integrate independent nonconflicting fixes.
@@ -31,3 +31,5 @@
 - 13:05 CET: 0.5.7 approved standalone release LIVE. Pages CI 52746080555 success; public HTTPS 200 and five assets (HTML, JS, CSS, SW, manifest) byte-identical to source build c289f44688cb5b89; HTML contains actual release-history dialog and current version. Previous actual Chromium tests succeeded for exact candidate 89/89 Node, 320/390/1360, update and offline with journal preserved. Activity updated. Next cycle 13:09, premium design, use version 0.5.8 or later only upon appropriate verified scope; no artificial version bump. Include this out-of-cycle release as a milestone in final visual journal; not a new numbered cycle.
 
 - 13:07 CET: Tomáš explicitly rejected the bordered rectangular What's New version control in the 0.5.7 footer. Cycle 2 must prioritize redesigning that specific footer control into an unobtrusive, elegant text/link treatment (no conspicuous box), keeping readable version, hit target, keyboard focus, Settings entry and actual release history. Review visually on desktop/mobile and across themes; document before/after in cycle PDF. Do not lose accessibility to remove the rectangle. Keep the 13:09 schedule and complete premium-design work as planned.
+
+- 13:12 CET: Cycle 2 opened from verified main 0.5.7 (1a22e1a); six native Astra Ultra agents resumed independently: footer premium design (user feedback); Settings navigation; Today/Explore visual hierarchy; performance/motion; privacy recovery accessibility; integration QA. Each receives isolated patch scope. Root integrates and tests. No release yet. Shared base 0.5.7 rebuilt exact revision c289f44688cb5b89. Next target 0.5.8 only once stable.
