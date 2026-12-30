@@ -1,18 +1,18 @@
 # SPARK
 
-**Version 0.6.2** · [Release history](CHANGELOG.md).
+**Version 0.7.0** · [Release history](CHANGELOG.md).
 
 ![SPARK — Take a moment for yourself](assets/share.jpg)
 
 Take a one-minute pause, settle into a focus session or write a private note. SPARK runs in your browser without an account. After the first successful load, you can reopen it offline if your browser retains the site data.
 
-**Today** opens breathing, focus and journal tools in one tap. **Explore** offers short practices for grounding, worry and low energy. **Progress** lets you revisit your check-ins. Sound is optional, and Gentle Mode hides scores and streaks by default.
+**Today** opens breathing, focus and journal tools in one tap. **Explore** offers short practices for grounding, worry and low energy. **Progress** lets you revisit your check-ins. Sound is optional, and Gentle Mode hides scores and streaks by default. Appearance includes a light Daylight environment and six accent palettes, alongside the original dark environments.
 
 SPARK is for everyday wellbeing in adults. It does not diagnose or treat illness. Nobody monitors your entries. If you are in immediate danger, call local emergency services (112 in the EU). [Support and research](docs/SAFETY.md)
 
 ## Your data
 
-Notes and check-ins stay in your browser profile. Local copies are unencrypted. A full backup can be protected with a password; plain backups and journal/history exports are readable by anyone who has the file. Use a device you trust. [Storage, recovery and deletion](docs/SAFETY.md#data-and-deletion)
+Notes and check-ins stay in your browser profile. Local copies are unencrypted. A full backup can be protected with a password; plain backups and journal/history exports are readable by anyone who has the file. Use a device you trust. GitHub project Pages share an origin with other projects hosted under the same hostname; a dedicated origin is a stronger isolation boundary. [Storage, recovery and deletion](docs/SAFETY.md#data-and-deletion)
 
 Before changing devices, browsers or domains, download a full backup from **Settings**. Restore it under **Data & Backup → Restore & manage** and check your entries before removing the original. A journal export alone cannot restore the app.
 
@@ -44,6 +44,7 @@ python3 tests/settings_054.py
 python3 tests/creator_footer_v054.py
 python3 tests/today_surface_v054.py
 python3 tests/motion_v054.py
+python3 tests/document_policy_c8.py
 ```
 
 The browser tests use an isolated profile, synthetic notes and the response headers from `_headers`. Keep personal notes and backup files out of public issues.

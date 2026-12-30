@@ -1,0 +1,66 @@
+/* A daylight workspace is an environment, not a seventh hue or an OS override.
+   Existing users keep their current colours. Preserve dark art and immersive
+   sessions as intentional islands; never invert photographs or the entire UI. */
+html:has(body[data-environment="daylight"]) {color-scheme:light;background:#f4f4ed}
+body.v25-premium-liquid.v30-clean[data-environment="daylight"] {
+  --day-pigment:#235e59;
+  --space-bg:#f3f4ee;--space-surface:#fffefa;--space-elevated:#e4ece6;
+  --space-text:#1c302c;--space-muted:#465a54;--space-accent:var(--day-pigment);
+  --space-line:#82968d;
+  --p50-paper:var(--space-surface);--room-ember:var(--day-pigment);
+  --v43-mint:var(--space-accent);--v43-ring:var(--space-accent);--v43-line:var(--space-line);
+  --spark050-ember:var(--space-accent);
+  color:var(--space-text);background:var(--space-bg)!important;color-scheme:light;
+}
+body[data-environment="daylight"][data-effective-theme="sunset"] {--day-pigment:#863f2f!important}
+body[data-environment="daylight"][data-effective-theme="forest"] {--day-pigment:#35602c!important}
+body[data-environment="daylight"][data-effective-theme="ocean"] {--day-pigment:#185b7f!important}
+body[data-environment="daylight"][data-effective-theme="iris"] {--day-pigment:#694984!important}
+body[data-environment="daylight"][data-effective-theme="graphite"] {--day-pigment:#47545b!important}
+@supports (color:color-mix(in srgb,#fff,#111)){
+  body.v25-premium-liquid.v30-clean[data-environment="daylight"] {
+    --space-bg:color-mix(in srgb,var(--day-pigment) 6%,#fffcf5);
+    --space-elevated:color-mix(in srgb,var(--day-pigment) 13%,#fffefa);
+    --space-line:color-mix(in srgb,var(--day-pigment) 55%,#c9cec7);
+  }
+}
+body[data-environment="daylight"] :is(select,input,textarea,dialog) {color-scheme:light}
+/* Older feature-scoped declarations use author !important for their night
+   palettes. One bounded layer reconciles their foregrounds on light surfaces. */
+@layer spark-daylight-ink {
+ body[data-environment="daylight"] :is(.eyebrow,.v26-section-label,#v27EnvironmentIntro,.spark-tool-intro,.spark-tool-note,.recovery-heading p,#view-insights small,#view-insights .adaptive-lock-note,#adaptiveProfileNote,.v30-memory-intro,.v30-memory-insight,#weeklyReviewInsight) {
+   color:var(--space-muted)!important;
+ }
+ body[data-environment="daylight"] :is(.spark-toolkit-kicker,.modal-title,#activityHistory b,#openDashboardCustomizer span,.v26-environment-chip>span) {color:var(--day-pigment)!important}
+ body[data-environment="daylight"] :is(.primary,.spark-tool-primary,#journalSave,#supportDialog .help-actions a,#mindfulDialog .mindful-duration input:checked+span) {
+   color:white!important;background:var(--day-pigment)!important;
+ }
+ body[data-environment="daylight"] #supportDialog .help-actions a :is(b,span,svg) {color:inherit!important}
+ body[data-environment="daylight"] #supportDialog .support-emergency h3 .spark-icon {color:#755138!important}
+ body[data-environment="daylight"] :is(.primary,.spark-tool-primary):disabled {
+   color:var(--space-muted)!important;background:var(--space-elevated)!important;opacity:1!important;
+ }
+ body[data-environment="daylight"] :is(#undoLastAction,#recoveryCenterDialog .secondary,#recoveryCenterDialog .snapshot-restore,#view-insights label:has(input[type=number])) {
+   color:var(--space-text)!important;background:var(--space-elevated)!important;border-color:var(--space-line)!important;
+ }
+ body[data-environment="daylight"] :is(button,a,select,input,summary,textarea):focus-visible {
+   outline:2px solid var(--day-pigment)!important;outline-offset:3px!important;
+ }
+}
+@layer spark-daylight-ink {
+ body[data-environment="daylight"] #undoLastAction:disabled {color:var(--space-muted)!important;opacity:1!important;cursor:not-allowed}
+}
+@layer spark-daylight-ink {
+ body[data-environment="daylight"] .v26-environment-chip[aria-pressed="true"] {
+   position:relative;border-color:var(--day-pigment)!important;
+   box-shadow:inset 0 0 0 1px var(--day-pigment)!important;
+ }
+ /* A drawn tick plus a keyed rim indicate selection without relying on hue. */
+ body[data-environment="daylight"] .v26-environment-chip[aria-pressed="true"]::after {
+   content:"";position:absolute;inset:13px 15px auto auto;width:7px;height:12px;
+   border:solid var(--day-pigment);border-width:0 2px 2px 0;transform:rotate(45deg);
+ }
+ body[data-environment="daylight"] #view-settings .switch input+span {background:#66796e!important;box-shadow:none!important}
+ body[data-environment="daylight"] #view-settings .switch input:checked+span {background:var(--day-pigment)!important}
+ body[data-environment="daylight"] #view-settings .switch input+span::before {background:#fff!important}
+}

@@ -59,10 +59,42 @@ def render_release_history(changelog, current_version):
     return "\n".join(rendered)
 
 
+def apply_document_policy(html, headers):
+    """Also deliver supported safeguards on static hosts that ignore _headers."""
+    sections = headers.splitlines()
+    if not sections or sections[0].strip() != "/*":
+        raise ValueError("Expected the global header policy")
+    # Read only the first (global) route. Never inherit route-specific exceptions.
+    values = {}
+    for line in sections[1:]:
+        if not line.strip():
+            continue
+        if not line[0].isspace():
+            break
+        name, _, value = line.strip().partition(":")
+        if name.lower() in {"content-security-policy", "referrer-policy"}:
+            if name.lower() in values or not value.strip():
+                raise ValueError("Ambiguous global privacy policy")
+            values[name.lower()] = value.strip()
+    csp = values["content-security-policy"]
+    policy = "; ".join(d.strip() for d in csp.split(";") if d.strip()
+                       and d.split()[0].lower() not in {"frame-ancestors", "report-uri", "sandbox"})
+    referrer = values["referrer-policy"]
+    marker = "<!-- spark-document-policy -->"
+    if not policy or referrer != "no-referrer" or html.count(marker) != 1:
+        raise ValueError("Missing or unexpected document privacy policy")
+    tags = ('<meta http-equiv="Content-Security-Policy" content="' + escape(policy) + '" />'
+            + '\n  <meta name="referrer" content="' + escape(referrer) + '" />')
+    return html.replace(marker, tags)
+
+
 def build(stage):
     (stage / "dist").mkdir()
-    for name in ("manifest.webmanifest", "404.html", "_headers", "_redirects"):
+    for name in ("manifest.webmanifest", "_headers", "_redirects"):
         shutil.copyfile(ROOT / name, stage / name)
+    headers = (stage / "_headers").read_text(encoding="utf-8")
+    write_public_text(stage / "404.html", apply_document_policy(
+        (ROOT / "404.html").read_text(encoding="utf-8"), headers))
     (stage / "assets").mkdir()
     for path in (ROOT / "assets").iterdir():
         if path.suffix in {".webp", ".png", ".gif", ".jpg"} and not path.is_symlink():
@@ -72,6 +104,7 @@ def build(stage):
     write_public_text(stage / f"dist/app.v{VERSION}.js", bundle("js").replace("__SPARK_VERSION__", VERSION))
 
     html = (ROOT / "index.html").read_text(encoding='utf-8').replace("__SPARK_VERSION__", VERSION)
+    html = apply_document_policy(html, headers)
     marker = "<!-- spark-release-history -->"
     if html.count(marker) != 1:
         raise ValueError("Expected one release history marker")

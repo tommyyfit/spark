@@ -2,6 +2,7 @@
 
 function v27EnvironmentPalette() {
   return {
+    'daylight':       { meta:'#f4f4ed', label:'Daylight' },
     'deep-space':     { meta:'#050914', label:'Deep Space' },
     'midnight-glass': { meta:'#060a12', label:'Midnight Glass' },
     'arctic':         { meta:'#0a1620', label:'Arctic' },

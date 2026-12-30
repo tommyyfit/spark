@@ -1,5 +1,11 @@
 # Release history
 
+## 0.7.0 — 2026-12-30
+
+- Added Daylight, an optional light environment with coordinated accent palettes and readable, consistent components, while retaining the default dark appearance and saved settings.
+- Applied early document content security and referrer policies on static hosting that does not honor custom response headers. Existing hosting-level headers remain configured.
+- Integrated the sprint improvements across Today, Explore, Progress, Settings, session tools, accessible keyboard navigation, privacy, backups and offline updates.
+
 ## 0.6.2 — 2026-12-30
 
 - Improved command search for keyboard and assistive technology: the active result stays visible, is announced as selected, and arrow navigation no longer rebuilds the result list.
