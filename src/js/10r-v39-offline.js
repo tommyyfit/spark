@@ -11,7 +11,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
     let registration, prompted, dismissed, applying = false, didReload = false, reloadReady = false, timeout;
     const initialController = sw.controller;
     const autoCheckInterval = 5 * 60 * 1000;
-    let inFlight, lastCheck = -Infinity;
+    let inFlight, registering, lastCheck = -Infinity;
+    const offline = 'You are offline. Reconnect to check for updates.';
+    const firstInstall = 'Setting up update checks in this browser…';
+    const failed = 'Could not reach the update service. Select Check for updates to try again.';
     const watched = new WeakSet();
     const readyText = 'A new version is ready. Save unfinished notes and finish your current practice before updating.';
     function show(force = false) {
@@ -37,6 +40,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
       const inspect = () => {
         if (worker.state === 'installed') {
           if (show()) feedback('An update is ready above.');
+        } else if (worker.state === 'activated' && checkStatus.textContent === firstInstall) {
+          feedback('Update checks are ready in this browser.');
         } else if (worker.state === 'redundant' && !registration?.waiting) {
           feedback('The update could not be prepared. Your current version still works. Try again later.');
         }
@@ -54,7 +59,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
         return;
       }
       if (show(manual)) { if (manual) feedback('An update is ready above.'); return; }
-      if (!navigator.onLine) { if (manual) feedback('You are offline. Try again when connected.'); return; }
+      if (!navigator.onLine) { feedback(offline); return; }
       // Returning to the tab should discover a waiting worker immediately (above),
       // without sending a fresh network check every time focus changes.
       const clock = Date.now();
@@ -67,10 +72,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
         }
         await inFlight;
         if (show(manual)) { if (manual) feedback('An update is ready above.'); }
-        else if (registration.installing) { if (manual) feedback('Preparing the update…'); watch(registration.installing); }
-        else if (manual) feedback('No new update found.');
+        else if (registration.installing) {
+          if (manual || reconnected) feedback(sw.controller ? 'Preparing the update…' : firstInstall);
+          watch(registration.installing);
+        } else if (manual || reconnected) feedback('No new update found.');
       } catch {
-        if (manual) feedback('Could not check for updates. Your current version still works. Try again later.');
+        if (manual || reconnected) feedback(navigator.onLine ? failed : offline);
       } finally { if (manual) check.disabled = false; }
     }
     later.addEventListener('click', () => { dismissed = registration?.waiting; notice.hidden = true; feedback('Update postponed. You can reopen it from Settings.'); });
@@ -108,18 +115,46 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
 
       }
     });
-    check.addEventListener('click', () => checkForUpdate(true));
-    addEventListener('load', async () => {
+    function connect() {
+      if (!registering) {
+        registering = sw.register('./sw.js', {updateViaCache:'none'}).then(reg => {
+          registration = reg;
+          reg.addEventListener('updatefound', () => watch(reg.installing));
+          watch(reg.installing);
+        }).finally(() => { registering = undefined; });
+      }
+      return registering;
+    }
+    async function runCheck(manual = false, reconnected = false) {
+      if (registration) return checkForUpdate(manual, reconnected);
+      if (!navigator.onLine) { feedback(offline); return; }
+      if (manual) { check.disabled = true; feedback('Checking for updates…'); }
       try {
-        registration = await sw.register('./sw.js', {updateViaCache:'none'});
-        check.hidden = false;
-        registration.addEventListener('updatefound', () => watch(registration.installing));
-        watch(registration.installing);
-        show();
-        await checkForUpdate();
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
-        addEventListener('online', () => checkForUpdate(false, true));
-      } catch { /* Offline support is optional; the ordinary app still runs. */ }
-    }, {once:true});
+        await connect();
+        await checkForUpdate(manual, reconnected);
+      } catch {
+        feedback(navigator.onLine ? failed : offline);
+      } finally { if (manual) check.disabled = false; }
+    }
+    check.hidden = false;
+    check.addEventListener('click', () => runCheck(true));
+    addEventListener('load', () => runCheck(), {once:true});
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && registration) checkForUpdate();
+    });
+    addEventListener('offline', () => {
+      if (!reloadReady && !applying && !registration?.waiting) feedback(offline);
+    });
+    addEventListener('online', () => {
+      if (checkStatus.textContent === offline) {
+        checkStatus.textContent = '';
+        checkStatus.hidden = true;
+      }
+      runCheck(false, true);
+    });
   })();
+} else {
+  const updateStatus = document.getElementById('sparkCheckUpdateStatus');
+  updateStatus.hidden = false;
+  updateStatus.textContent = 'In-app update checks are unavailable in this browser. You can still use SPARK.';
 }

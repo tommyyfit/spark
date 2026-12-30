@@ -1,0 +1,44 @@
+/* Only the read-only information room, never the active guided exercises. */
+#sparkToolDialog:has(.spark-privacy-summary) #sparkToolContent {
+  --privacy-rule:var(--space-line);
+}
+body.v25-premium-liquid.v30-clean #sparkToolDialog:has(.spark-privacy-summary) .spark-dialog-top {
+  position:sticky; top:calc(-1 * var(--room-pad) + 1px); z-index:3;
+  margin-block-start:calc(-1 * var(--room-pad) + 1px);
+  padding-block:12px 9px;
+  background:var(--space-surface)!important;
+}
+#sparkToolDialog .spark-privacy-summary, #sparkToolDialog .spark-privacy-block {
+  margin-block-start:clamp(20px,3vw,28px);
+}
+#sparkToolDialog .spark-privacy-summary {
+  padding:clamp(12px,2.3vw,20px); border:1px solid var(--privacy-rule);
+  border-radius:16px; background:var(--space-elevated);
+}
+#sparkToolDialog :is(.spark-privacy-summary,.spark-privacy-block) h3 {
+  color:var(--space-text); font:650 1.08rem/1.3 system-ui,sans-serif; margin:0 0 10px;
+}
+#sparkToolDialog .spark-privacy-summary dl,
+#sparkToolDialog .spark-privacy-summary dd {margin:0}
+#sparkToolDialog .spark-privacy-summary dl>div {
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,2fr);
+  align-items:baseline; gap:4px 16px; padding:11px 0;
+  border-block-start:1px solid var(--privacy-rule);
+}
+#sparkToolDialog .spark-privacy-summary dl>div:last-child {padding-bottom:0}
+#sparkToolDialog .spark-privacy-summary dt {
+  color:var(--space-text); font-weight:650; font-size:.9rem;
+}
+#sparkToolDialog .spark-privacy-summary dd,
+#sparkToolDialog .spark-privacy-block :is(p,li) {
+  font-size:.94rem; line-height:1.55; color:var(--space-muted);
+}
+#sparkToolDialog .spark-privacy-block {border-block-start:1px solid var(--privacy-rule);padding-top:16px}
+#sparkToolDialog .spark-privacy-block p {margin:8px 0}
+#sparkToolDialog .spark-privacy-block ul {margin:12px 0 0; padding-inline-start:1.25rem}
+#sparkToolDialog .spark-privacy-block li+li {margin-top:5px}
+#sparkToolDialog .spark-privacy-block a {color:var(--space-accent); text-decoration:underline; text-underline-offset:3px}
+#sparkToolDialog .spark-privacy-block a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:540px) {
+  #sparkToolDialog .spark-privacy-summary dl>div {grid-template-columns:1fr;gap:2px;padding-block:9px}
+}

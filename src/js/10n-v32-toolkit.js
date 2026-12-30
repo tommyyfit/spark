@@ -126,19 +126,35 @@
     content.append(bottom);
   }
   function showSources() {
-    eyebrow.textContent='SOURCES & PRIVACY'; heading('What these practices are based on','These are general wellbeing exercises, not clinical treatment or a diagnostic test. Their presence in SPARK does not mean this specific app has been clinically evaluated.');
-    const privacy = el('section','','spark-tool-step');
-    privacy.append(el('h3','What stays here'),
-      el('p','Practice writing and reflections are temporary. Closing the exercise clears them. Journal drafts and focus intentions use tab storage and can survive a reload.'),
-      el('p','Saved entries, mood notes, activity and preferences stay unencrypted in this browser profile, including local recovery copies. Anyone with access to the profile may read them. Avoid shared devices.'),
-      el('p','To erase local copies, close other SPARK tabs and clear all site data for this address in your browser, including local storage and IndexedDB. This also removes offline access until you visit again. Delete downloads and copies separately. Full backup files can be password-protected; ordinary journal and history exports are readable without a password.'),
-      el('p','SPARK includes no advertising or analytics. The host processes technical requests including IP addresses. Following a link opens a separate service with its own privacy policy.'));
-    const notice = document.querySelector('meta[name="operator-privacy"]')?.content;
-    if (notice) privacy.append(link('Site operator, privacy notice and contact', notice));
-    content.append(privacy);
-    const panel=el('div','','spark-tool-step');
+    eyebrow.textContent='ABOUT SPARK';
+    heading('Privacy & sources','Your saved notes stay in this browser profile. They are not encrypted here. Someone who uses the same profile may be able to read them.');
+    const privacy=el('section','','spark-privacy-summary');
+    privacy.append(el('h3','Where your writing goes'));
+    const facts=el('dl');
+    for (const [label,text] of [
+      ['In a practice','Writing in a guided exercise disappears when you close it.'],
+      ['In this tab','A journal draft or focus intention can survive a reload.'],
+      ['In this browser','Saved entries, mood notes, activity and settings stay here, along with local recovery copies.'],
+      ['In a download','A full backup can be protected with a password. Journal and history exports are readable without one.']
+    ]) {
+      const row=el('div'); row.append(el('dt',label),el('dd',text)); facts.append(row);
+    }
+    privacy.append(facts); content.append(privacy);
+    const notes=el('section','','spark-privacy-block');
+    notes.append(el('h3','If you want to erase your data'),
+      el('p','Close other SPARK tabs first. In your browser settings, clear all site data for this address, including local storage and IndexedDB. This can affect other apps on the same web address. SPARK will not open offline again until you revisit it online.'),
+      el('p','Clearing the browser does not erase downloaded files or copies stored elsewhere. Delete those separately if you want to remove them.'));
+    content.append(notes);
+    const online=el('section','','spark-privacy-block');
+    online.append(el('h3','When you visit a site'),
+      el('p','SPARK includes no advertising or analytics. Its host handles technical requests, including IP addresses. External links open another service with its own privacy policy.'));
+    const notice=document.querySelector('meta[name="operator-privacy"]')?.content;
+    if (notice) online.append(link('Site operator, privacy notice and contact',notice));
+    content.append(online);
+    const panel=el('section','','spark-privacy-block');
     panel.append(el('h3','What the research says'),
-      el('p','Some breathing exercises may reduce perceived stress. Research on structured behavioural activation involves much more than a short activity prompt. We have no clinical evidence that SPARK treats depression.'),
+      el('p','SPARK offers general wellbeing exercises, not a diagnosis or treatment. The sources below describe the practices. They are not clinical evidence that this app treats depression or any other condition.'),
+      el('p','Some breathing exercises may reduce perceived stress. Research on structured behavioural activation involves much more than a short activity prompt.'),
       el('p','Mindfulness can feel uncomfortable. Stop if you feel worse. Try noticing an object in the room or talking to someone you trust. Speak with a clinician if distress persists.'));
     const list=el('ul'); [
       ['Breathwork and stress · Fincham et al.','https://pubmed.ncbi.nlm.nih.gov/36624160/'],

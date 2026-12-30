@@ -88,13 +88,15 @@ function stateSummary(value = state) {
 }
 
 function formatBackupTime(timestamp) {
-  if (!timestamp) return 'Never';
+  if (timestamp == null) return 'Unknown time';
+  const instant = new Date(timestamp);
+  if (!Number.isFinite(instant.getTime())) return 'Unknown time';
   try {
     return new Intl.DateTimeFormat(undefined, {
-      month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-    }).format(new Date(timestamp));
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    }).format(instant);
   } catch {
-    return new Date(timestamp).toLocaleString();
+    return instant.toLocaleString();
   }
 }
 
@@ -259,9 +261,8 @@ function resetBackupUsageBaseline({ externalBackedUp = false } = {}) {
 function backupHealthLabel(localOk, concurrent = false) {
   if (concurrent) return 'Another tab has a newer save · Review before saving';
   if (!localOk) return 'Browser save needs attention';
-  if (!backupMeta.lastExternalBackupAt) return 'Saved in this browser · No backup file exported yet';
   if (backupRequirement() === 'warning') return 'Saved in this browser · New backup recommended';
-  return 'Saved in this browser · Last backup exported';
+  return 'Saved in this browser';
 }
 
 async function updateBackupStatus() {
@@ -279,10 +280,20 @@ async function updateBackupStatus() {
     summary.textContent = backupHealthLabel(localOk, concurrent);
   }
 
+  // The baseline is recorded after an export OR a restore from file. It
+  // cannot prove there is still a downloaded file or identify its creation date.
+  const recordedAt = Number(backupMeta.lastExternalBackupAt);
+  const knownFile = Number.isFinite(recordedAt) && recordedAt > 0 && !Number.isNaN(new Date(recordedAt).getTime());
+  const fileActivity = knownFile ? formatBackupTime(recordedAt) : null;
+  const fileSummary = $('#backupSettingsFile');
+  if (fileSummary) fileSummary.textContent = fileActivity
+    ? `Last file export or restore: ${fileActivity}`
+    : 'No backup file recorded for this save.';
+
   const shield = $('#backupSettingsShield');
   if (shield) {
     const level = localOk ? backupRequirement() : 'warning';
-    shield.querySelector('use').setAttribute('href', level !== 'none' ? '#spark-icon-alert' : backupMeta.lastExternalBackupAt ? '#spark-icon-check' : '#spark-icon-download');
+    shield.querySelector('use').setAttribute('href', level !== 'none' ? '#spark-icon-alert' : knownFile ? '#spark-icon-check' : '#spark-icon-download');
     shield.dataset.level = level;
   }
 
@@ -294,17 +305,17 @@ async function updateBackupStatus() {
   }
 
   if ($('#backupAutoStatus')) {
-    $('#backupAutoStatus').textContent = latest ? `${validSnapshots.length} ${validSnapshots.length === 1 ? 'snapshot' : 'snapshots'}` : 'No snapshot yet';
+    $('#backupAutoStatus').textContent = latest ? `${validSnapshots.length} ${validSnapshots.length === 1 ? 'snapshot' : 'snapshots'}` : 'No verified snapshot';
     $('#backupAutoDetail').textContent = latest
-      ? `Latest: ${formatBackupTime(latest.createdAt)} · ${Math.round(latest.bytes / 1024)} KB`
-      : 'Local recovery copies are created automatically when available.';
+      ? `Latest: ${formatBackupTime(latest.createdAt)}. Only in this browser.`
+      : 'No local recovery point could be verified.';
   }
 
   if ($('#backupExternalStatus')) {
-    $('#backupExternalStatus').textContent = backupMeta.lastExternalBackupAt ? 'Export recorded' : 'Not exported yet';
-    $('#backupExternalDetail').textContent = backupMeta.lastExternalBackupAt
-      ? `Last export: ${formatBackupTime(backupMeta.lastExternalBackupAt)}. Keep the file somewhere safe.`
-      : 'Save a separate backup file to recover if browser data or this device is lost.';
+    $('#backupExternalStatus').textContent = fileActivity ? 'File activity recorded' : 'No file recorded';
+    $('#backupExternalDetail').textContent = fileActivity
+      ? `Last export or restore: ${fileActivity}. Check your folder to confirm you still have the file.`
+      : 'Save a file to a separate location. A local snapshot does not create one.';
   }
 
   if (typeof updateSmartIntegrityUI === 'function') updateSmartIntegrityUI();
@@ -315,7 +326,7 @@ function renderSnapshotList(snapshots) {
   const list = $('#snapshotList');
   if (!list) return;
   if (!snapshots.length) {
-    list.innerHTML = '<div class="snapshot-empty"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-gem"></use></svg></span><p><b>No snapshots yet</b><small>Your first local recovery point will appear automatically.</small></p></div>';
+    list.innerHTML = '<div class="snapshot-empty"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-gem"></use></svg></span><p><b>No snapshots available</b><small>Local recovery points appear here when the browser can save and read them.</small></p></div>';
     return;
   }
 

@@ -8,11 +8,11 @@ const label=js.slice(js.indexOf('function backupHealthLabel('),js.indexOf('async
 test('Browser save and separate export are distinguished without claiming file existence',()=>{
  const ctx={backupMeta:{lastExternalBackupAt:null},backupRequirement:()=> 'none'};
  vm.runInNewContext(label,ctx);
- assert.match(ctx.backupHealthLabel(true),/Saved in this browser.*No backup file exported yet/);
+ assert.equal(ctx.backupHealthLabel(true),'Saved in this browser');
  assert.equal(ctx.backupHealthLabel(false),'Browser save needs attention');
  assert.match(ctx.backupHealthLabel(false,true),/Another tab has a newer save/);
  ctx.backupMeta.lastExternalBackupAt=1234;
- assert.match(ctx.backupHealthLabel(true),/Last backup exported/);
+ assert.equal(ctx.backupHealthLabel(true),'Saved in this browser');
  ctx.backupRequirement=()=> 'warning';assert.match(ctx.backupHealthLabel(true),/New backup recommended/);
 });
 test('Recovery actions are primary, diagnostics optional, and all existing controls remain unique',()=>{

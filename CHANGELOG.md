@@ -1,5 +1,13 @@
 # Release history
 
+## 0.6.1 — 2026-12-30
+
+- Reorganized Privacy & sources into clear explanations of temporary exercises, tab drafts, local saved data and downloads. Kept all six original research references and existing safety guidance.
+- Corrected browser storage estimates when the reported data is missing or inconsistent and clarified the limits of optional browser storage protection.
+- Distinguished current local saves, local recovery copies and recorded external file activity without claiming that a backup file still exists. Clarified backup dates and recovery actions.
+- Made in-app update checks recover from a failed service-worker registration without hiding the action or requiring a reload; added clear offline and unsupported-browser states.
+- Brought the four existing Sound & motion controls together with larger labelled targets, clear on/off states and system reduced-motion explanations. Existing preferences, data and backup format are preserved.
+
 ## 0.6.0 — 2026-12-30
 
 - Reworked Progress layout for both Gentle and full display, with a more coherent weekly overview and calendar on wide screens and reachable actions on phones.

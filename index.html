@@ -643,8 +643,24 @@
           </section>
           <section class="settings-group settings-feedback" aria-labelledby="setting-title-feedback">
             <h3 id="setting-title-feedback" tabindex="-1"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-volume"></use></svg>Sound &amp; motion</h3>
-          <div class="setting-row"><div><b>Sound Effects</b><small>Soft feedback when you make progress</small></div><label class="switch"><input id="settingSound" type="checkbox" checked aria-label="Sound effects"><span></span></label></div>
-          <div class="setting-row"><div><b>Motion Effects</b><small>Parallax, atmosphere and interface transitions</small></div><label class="switch"><input id="settingMotion" type="checkbox" checked aria-label="Motion effects"><span></span></label></div>
+            <div class="spark-prefs spark-feedback-choices">
+              <div class="spark-feedback-choice">
+                <label class="spark-pref-copy" for="settingSound"><b id="feedbackNameSound">App sound</b><small id="feedbackHintSound">Allow sounds during activities, including focus sessions.</small></label>
+                <label class="switch"><input id="settingSound" type="checkbox" aria-labelledby="feedbackNameSound" aria-describedby="feedbackHintSound"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+              </div>
+              <div class="spark-feedback-choice">
+                <label class="spark-pref-copy" for="settingSoundDesign"><b id="feedbackNameSoundDesign">Interface sounds</b><small id="feedbackHintSoundDesign">Add soft tones to button presses when app sound is on.</small></label>
+                <label class="switch"><input id="settingSoundDesign" type="checkbox" aria-labelledby="feedbackNameSoundDesign" aria-describedby="feedbackHintSoundDesign"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+              </div>
+              <div class="spark-feedback-choice">
+                <label class="spark-pref-copy" for="settingHaptics"><b id="feedbackNameHaptics">Vibration</b><small id="feedbackHintHaptics">Feel a short tap on supported devices.</small></label>
+                <label class="switch"><input id="settingHaptics" type="checkbox" aria-labelledby="feedbackNameHaptics" aria-describedby="feedbackHintHaptics"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+              </div>
+              <div class="spark-feedback-choice">
+                <label class="spark-pref-copy" for="settingMotion"><b id="feedbackNameMotion">Motion effects</b><small id="feedbackHintMotion"><span class="spark-motion-usual">Allow extra animation, such as the lake in Breathing.</span><span class="spark-motion-reduced">Your device requests reduced motion. Extra animation stays off.</span></small></label>
+                <label class="switch"><input id="settingMotion" type="checkbox" checked aria-labelledby="feedbackNameMotion" aria-describedby="feedbackHintMotion"><span></span><i class="spark-pref-state" aria-hidden="true"></i></label>
+              </div>
+            </div>
           </section>
           </div>
           <div class="settings-column">
@@ -686,7 +702,7 @@
             <h3 id="setting-title-data" tabindex="-1"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-save"></use></svg>Privacy &amp; data</h3>
           <div class="backup-settings-card" aria-label="Browser save and backup status">
             <div class="backup-settings-icon" id="backupSettingsShield" data-level="none" aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-check"></use></svg></div>
-            <div><b>Data & Backup</b><small id="backupSettingsSummary">Checking browser save…</small></div>
+            <div class="backup-settings-copy"><b>Data &amp; backup</b><small id="backupSettingsSummary">Checking this browser…</small><small id="backupSettingsFile"></small></div>
             <button id="openRecoveryCenter" class="backup-manage-button">Restore &amp; manage</button>
           </div>
           <button class="settings-action backup-now-action" id="backupNow"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-download"></use></svg></span><div><b>Save backup file</b><small>Save a portable .sparkbackup recovery file</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
@@ -695,12 +711,21 @@
           <section class="spark-v432-storage" aria-labelledby="sparkV432StorageTitle">
             <div class="spark-v432-storage-heading">
               <span aria-hidden="true"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-save"></use></svg></span>
-              <div><h3 id="sparkV432StorageTitle">Protect local data</h3><p>Your journal and progress are stored in this browser. Some browsers can clear site data when storage is low.</p></div>
+              <div><h4 id="sparkV432StorageTitle">Storage in this browser</h4><p>These controls stay on this device. They do not upload your journal or create a backup.</p></div>
             </div>
-            <p id="sparkV432StorageStatus" role="status" aria-live="polite">Checking browser storage protection…</p>
-            <button type="button" id="sparkV432StorageRequest" hidden>Request storage protection</button>
-            <div class="spark-v433-capacity"><button type="button" id="sparkV433StorageCheck">Check available storage</button><p id="sparkV433StorageCapacity" role="status" aria-live="polite">Storage capacity is checked only when you request it.</p></div>
-            <small>Optional. Even protected browser storage can be deleted manually, when resetting the device or changing browsers. Keep a separate backup file.</small>
+            <div class="spark-storage-options">
+              <section class="spark-storage-option" aria-labelledby="sparkStorageProtectionTitle">
+                <h5 id="sparkStorageProtectionTitle">Protection from automatic clearing</h5>
+                <p id="sparkV432StorageStatus" role="status">Checking whether protection is enabled…</p>
+                <button type="button" id="sparkV432StorageRequest" hidden>Request protection</button>
+              </section>
+              <section class="spark-storage-option spark-v433-capacity" aria-labelledby="sparkStorageUsageTitle">
+                <h5 id="sparkStorageUsageTitle">Site storage estimate</h5>
+                <p id="sparkV433StorageCapacity" role="status">Check how much of this site’s browser allowance is used. This is not your device’s free space.</p>
+                <button type="button" id="sparkV433StorageCheck">Check site usage</button>
+              </section>
+            </div>
+            <small>A backup file is still needed if you clear site data, change browsers or lose this device.</small>
           </section>
             </details>
             <details class="settings-more" data-settings-disclosure="reset"><summary>Reset your progress</summary>
@@ -709,7 +734,7 @@
           </section>
           <section class="settings-group settings-app" aria-labelledby="setting-title-app">
             <h3 id="setting-title-app" tabindex="-1"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg>About &amp; updates</h3>
-          <button class="settings-action" id="sparkCheckUpdate" type="button" hidden><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-refresh"></use></svg></span><div><b>Check for updates</b><small>Check for a newer version of SPARK</small></div></button>
+          <button class="settings-action" id="sparkCheckUpdate" type="button" aria-describedby="sparkCheckUpdateStatus" hidden><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-refresh"></use></svg></span><div><b>Check for updates</b><small>Look for a new version without reloading this tab</small></div></button>
           <p id="sparkCheckUpdateStatus" class="spark-update-check-status" role="status" hidden></p>
           <button class="settings-action" type="button" data-release-history aria-haspopup="dialog" aria-controls="sparkReleaseDialog"><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>What's new</b><small>Current version and previous releases</small></div><span aria-hidden="true"><svg class="spark-icon" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action" id="aboutSpark"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>About SPARK</b><small>v__SPARK_VERSION__ · Version, privacy, data storage and app philosophy</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
@@ -1041,7 +1066,7 @@
     <div class="recovery-heading">
       <span class="eyebrow">YOUR DATA</span>
       <h2 id="recoveryCenterTitle">Data &amp; backup</h2>
-      <p>Your data stays in this browser. Save a separate backup file so you can restore it later.</p>
+      <p>Clearing this browser can erase your journal and its local snapshots. Keep a backup file in a folder you can find again.</p>
     </div>
 
     <p role="status" id="recoveryNotice"></p>
@@ -1051,24 +1076,24 @@
       <input id="backupFileInput" type="file" accept=".sparkbackup,application/json" aria-label="Choose SPARK backup file" hidden />
     </div>
 
-    <div class="backup-health-grid">
+    <div class="backup-health-grid" id="recoveryLocations">
       <article class="backup-health-card">
-        <span class="backup-health-icon">1</span>
-        <div><small>BROWSER SAVE</small><b id="backupPrimaryStatus">Checking…</b><p id="backupPrimaryDetail">Saved on this device</p></div>
+        <span class="backup-health-icon" aria-hidden="true"><svg class="spark-icon spark-ui-icon" focusable="false"><use href="#spark-icon-save"></use></svg></span>
+        <div><small>THIS BROWSER</small><b id="backupPrimaryStatus">Checking…</b><p id="backupPrimaryDetail">Saved on this device</p></div>
       </article>
       <article class="backup-health-card">
-        <span class="backup-health-icon">2</span>
-        <div><small>LOCAL RECOVERY</small><b id="backupAutoStatus">Checking…</b><p id="backupAutoDetail">Automatic local copies</p></div>
+        <span class="backup-health-icon" aria-hidden="true"><svg class="spark-icon spark-ui-icon" focusable="false"><use href="#spark-icon-clock"></use></svg></span>
+        <div><small>LOCAL SNAPSHOTS</small><b id="backupAutoStatus">Checking…</b><p id="backupAutoDetail">Automatic local copies</p></div>
       </article>
       <article class="backup-health-card">
-        <span class="backup-health-icon"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-up"></use></svg></span>
-        <div><small>BACKUP FILE</small><b id="backupExternalStatus">Checking…</b><p id="backupExternalDetail">Portable recovery file</p></div>
+        <span class="backup-health-icon"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-download"></use></svg></span>
+        <div><small>SEPARATE FILE</small><b id="backupExternalStatus">Checking…</b><p id="backupExternalDetail">Portable recovery file</p></div>
       </article>
     </div>
 
     <section class="snapshot-section" aria-labelledby="snapshotHistoryTitle">
       <div class="snapshot-title-row">
-        <div><span class="eyebrow">ROLLING HISTORY</span><h3 id="snapshotHistoryTitle">Local snapshots</h3></div>
+        <div><h3 id="snapshotHistoryTitle">Local snapshots</h3><p class="snapshot-help">Restore an earlier point in this browser. You’ll be asked before your current data is replaced.</p></div>
         <div class="snapshot-actions"><button class="secondary recovery-secondary" id="createSnapshotNow">Create local snapshot</button><button class="tiny-link danger-link" id="clearSnapshots">Clear history</button></div>
       </div>
       <div id="snapshotList" class="snapshot-list" aria-live="polite"></div>
