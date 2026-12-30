@@ -1,5 +1,12 @@
 # Release history
 
+## 0.5.1 — 2026-12-30
+
+- Removed competing whole-page entrance animations and deferred scroll transitions. Navigation now keeps the destination and header visible.
+- Desktop uses a full-width header and open web layout, with more compact Today, a dual-column Explore and side-by-side Progress charts. Mobile retains responsive controls with a shorter hero.
+- Retained active breathing, focus, tactile feedback, reduced motion, privacy and storage behavior. Added navigation-frame regression checks.
+- Offline updates bypass stale HTTP-cached HTML and reject mixed-version shells before activating, keeping the previous valid cache intact.
+
 ## 0.5.0 — 2026-12-30
 
 - New Ember editorial visual system: calmer materials, readable typography, more coherent desktop and mobile navigation, and a redesigned welcome screen.

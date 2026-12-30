@@ -57,21 +57,6 @@ function applyMotionStagger(root = document) {
   selectors.forEach(sel => $$(sel, root).forEach((el, i) => el.style.setProperty('--stagger', i)));
 }
 
-function replayMotionEnter(target) {
-  if (!state.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  target.classList.remove('motion-enter');
-  void target.offsetWidth;
-  target.classList.add('motion-enter');
-  setTimeout(() => target.classList.remove('motion-enter'), 320);
-  const topbar = $('#topbar');
-  if (topbar && (currentView === 'home' || currentView === 'dashboard')) {
-    topbar.classList.remove('motion-enter');
-    void topbar.offsetWidth;
-    topbar.classList.add('motion-enter');
-    setTimeout(() => topbar.classList.remove('motion-enter'), 220);
-  }
-}
-
 function desktopNavigationGroupFor(name) {
   if (['focus', 'reset', 'insights', 'rewards', 'store'].includes(name)) return 'explore';
   if (name === 'achievements') return 'progress';
@@ -117,9 +102,9 @@ function showView(name) {
   if (name === 'progress') { renderWeek(); renderChart(); renderGentleWeek(); }
   if (name === 'achievements') renderAchievements(achievementFilter);
   if (name === 'dashboard' && typeof renderSmartNextMove === 'function') renderSmartNextMove();
-  applyMotionStagger(target);
-  replayMotionEnter(target);
-  window.scrollTo({ top: 0, behavior: state.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  // A destination change is not a transition between whole pages. Keep the
+  // chrome and destination painted, and reset the scroll position immediately.
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 $$('.nav-link').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));

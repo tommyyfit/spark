@@ -41,10 +41,10 @@ function updateViewAccessibility(name) {
     const heading = target.querySelector('h1,h2,.page-label');
     if (heading) {
       if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-      requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+      requestAnimationFrame(() => { if (currentView === name) heading.focus({ preventScroll: true }); });
     } else {
       target.setAttribute('tabindex', '-1');
-      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      requestAnimationFrame(() => { if (currentView === name) target.focus({ preventScroll: true }); });
     }
   }
 }

@@ -180,11 +180,47 @@ def check(browser, url, folder):
     context.close()
 
 
+def check_navigation_visibility(browser, url):
+    """Navigation must not make the destination or persistent chrome disappear."""
+    for width, height in [(390, 844), (1440, 900), (1920, 1080)]:
+        context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='no-preference')
+        page = context.new_page()
+        page.goto(url)
+        assert page.evaluate('state.motion === true'), 'test requires motion enabled'
+        nav = '.mobile-nav' if width <= 820 else '#topbar'
+        for destination in ('explore', 'progress', 'dashboard', 'explore', 'dashboard'):
+            page.locator(f'{nav} [data-view={destination}]').filter(visible=True).first.click()
+            frames = page.evaluate("""
+                () => new Promise(resolve => {
+                    const samples = [];
+                    const started = performance.now();
+                    function sample(now) {
+                        const view = document.querySelector('.view.active');
+                        const header = document.querySelector('#topbar');
+                        const v = getComputedStyle(view), h = getComputedStyle(header);
+                        samples.push([view.id, v.opacity, h.opacity, v.animationName, h.animationName,
+                                      document.querySelectorAll('.view.active').length]);
+                        if (now - started < 650) requestAnimationFrame(sample);
+                        else resolve(samples);
+                    }
+                    requestAnimationFrame(sample);
+                })
+            """)
+            assert frames and all(x == [f'view-{destination}', '1', '1', 'none', 'none', 1] for x in frames), frames
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if width > 820:
+            header = page.locator('#topbar').bounding_box()
+            assert header['x'] == 0 and header['width'] >= width - 18, header
+        context.close()
+    print('PASS stable navigation across desktop and mobile with motion enabled')
+
+
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(OUT))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as pw, tempfile.TemporaryDirectory() as folder:
             browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
             check(browser, f'http://127.0.0.1:{server.server_port}/', folder)
+            check_navigation_visibility(browser, f'http://127.0.0.1:{server.server_port}/')
             browser.close()
         server.shutdown()

@@ -474,8 +474,6 @@ body.v25-premium-liquid .v24-side-rail button.active{background:linear-gradient(
 /* ---- Premium interaction effects ------------------------------------ */
 .premium-ripple{position:absolute;pointer-events:none;border-radius:50%;width:12px;height:12px;z-index:99;background:radial-gradient(circle,rgba(255,255,255,.48),rgba(255,255,255,.08) 58%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:pgRipple .62s ease-out forwards}
 @keyframes pgRipple{0%{opacity:.72;transform:translate(-50%,-50%) scale(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(11)}}
-body.v25-premium-liquid .premium-enter{animation:pgViewIn .52s var(--pg-ease) both!important}
-@keyframes pgViewIn{0%{opacity:0;transform:translate3d(0,16px,0) scale(.993);filter:blur(3px)}62%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 body.v25-premium-liquid .premium-press{transform:scale(.975)!important;transition-duration:.08s!important}
 
 /* Subtle hover lens: only enabled by JS on fine pointers. */
@@ -543,7 +541,6 @@ body.v25-premium-liquid .toast{
 @media(prefers-reduced-motion:reduce){
   body.v25-premium-liquid::after{animation:none!important}
   .premium-ripple{display:none!important}
-  body.v25-premium-liquid .premium-enter{animation:none!important}
 }
 @media(prefers-reduced-transparency:reduce){
   body.v25-premium-liquid :where(.panel,.topbar,.mobile-nav,.modal-card,.settings-card,.store-item,.metric,.achievement){

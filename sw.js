@@ -16,7 +16,22 @@ const FILES = [
 const allowed = new Set(FILES);
 const pages = new Set(['', 'index.html', 'spark', 'spark.html'].map(path => ROOT.pathname + path));
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      // Static hosts may cache index.html between releases. Bypass that
+      // HTTP cache and reject a mismatched shell before taking control.
+      await cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})));
+      const shell = await cache.match(ROOT.href);
+      const html = shell && await shell.text();
+      if (!html || !html.includes('name="application-version" content="__SPARK_VERSION__"')) {
+        throw new Error('SPARK release shell does not match the offline worker');
+      }
+    } catch (error) {
+      await caches.delete(CACHE);
+      throw error;
+    }
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys

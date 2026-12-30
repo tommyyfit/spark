@@ -1,6 +1,6 @@
 // SPARK V25 — Premium Liquid Glass interaction layer.
 // Visual-only enhancements: local glass lens, spring press feedback,
-// click ripple and view entrance. No state, reward or behavior logic lives here.
+// click ripple. Navigation is intentionally not animated as a whole. No state, reward or behavior logic lives here.
 (function premiumLiquidGlass(){
   const body = document.body;
   if (!body) return;
@@ -62,33 +62,21 @@
     ripple.addEventListener('animationend', () => ripple.remove(), { once:true });
   }, { passive:true });
 
-  // Animate only when the active screen truly changes. The guard is critical:
-  // premium-enter itself changes className and must never retrigger the observer.
-  let lastAnimatedView = null;
-  const animateActiveView = view => {
-    if (!view?.classList?.contains('active') || view === lastAnimatedView) return;
-    lastAnimatedView = view;
-    attachLenses(view);
-    if (!canAnimate()) return;
-    view.classList.remove('premium-enter');
-    requestAnimationFrame(() => {
-      view.classList.add('premium-enter');
-      setTimeout(() => view.classList.remove('premium-enter'), 620);
-    });
-  };
-  animateActiveView(document.querySelector('.view.active'));
-
+  // Do not fade the new destination from opacity zero on the next frame.
+  // That produced a visible flash after every navigation. Only attach lenses
+  // to inserted controls; no class observer or view animation is required.
   const main = document.querySelector('#appMain');
   if (main && 'MutationObserver' in window) {
     const observer = new MutationObserver(records => {
-      let classChanged = false;
       for (const record of records) {
-        if (record.type === 'attributes' && record.attributeName === 'class') classChanged = true;
-        if (record.type === 'childList') record.addedNodes.forEach(node => node.nodeType === 1 && attachLenses(node));
+        record.addedNodes.forEach(node => {
+          if (node.nodeType !== 1) return;
+          if (node.matches?.(lensSelector)) node.classList.add('premium-lens');
+          attachLenses(node);
+        });
       }
-      if (classChanged) animateActiveView(main.querySelector('.view.active'));
     });
-    observer.observe(main,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+    observer.observe(main, {subtree:true, childList:true});
   }
 
   // Theme-aware browser chrome on supported mobile browsers.

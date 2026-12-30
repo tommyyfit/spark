@@ -5,20 +5,20 @@ import vm from 'node:vm';
 
 const version=fs.readFileSync(new URL('../VERSION',import.meta.url),'utf8').trim();
 const source=fs.readFileSync(new URL('../out/sw.js',import.meta.url),'utf8');
-function harness(scope = 'https://example.test/app/', stores = new Map()){
+function harness(scope = 'https://example.test/app/', stores = new Map(), shellVersion = version){
  const handlers={};const cachesOpened=new Map();const urls=[];const deletes=[];
- const network=[];
+ const network=[];const modes=[];
  const mkCache=()=>{const entries=new Map();return {
-   addAll:async paths=>{urls.push(...paths);for(const path of paths) entries.set(path,{source:'cache',path})},
+   addAll:async requests=>{for(const req of requests){const path=req.url;urls.push(path);modes.push(req.cache); entries.set(path,{source:'cache',path,text:async()=>'<meta name="application-version" content="'+shellVersion+'" />'})}},
    match:async path=>entries.get(path)
  }};
  const cacheApi={open:async name=>{if(!stores.has(name))stores.set(name,mkCache());cachesOpened.set(name,stores.get(name));return stores.get(name)},
    keys:async()=>Array.from(stores.keys()),
    delete:async name=>{deletes.push(name);return stores.delete(name)},match:async()=>undefined};
  const self={registration:{scope}, skipWaiting:async()=>{},clients:{claim:async()=>{}},addEventListener:(type,cb)=>{handlers[type]=cb}};
- const context={URL,self,caches:cacheApi,addEventListener:(type,cb)=>{handlers[type]=cb},fetch:async req=>{network.push(req.url);return {source:'network'}}};
+ const context={URL,Request,self,caches:cacheApi,addEventListener:(type,cb)=>{handlers[type]=cb},fetch:async req=>{network.push(req.url);return {source:'network'}}};
  vm.runInNewContext(source,context,{timeout:500});
- return {handlers,urls,deletes,stores,network,cachesOpened};
+ return {handlers,urls,deletes,stores,network,cachesOpened,modes};
 }
 test('V42 service worker pre-caches only static, public assets',async()=>{
  const h=harness();let task;
@@ -26,6 +26,7 @@ test('V42 service worker pre-caches only static, public assets',async()=>{
  assert.ok(h.urls.some(x=>x.endsWith('/app/')));
  assert.ok(h.urls.some(x=>x.endsWith(`/app/dist/app.v${version}.js`)));
  assert.ok(h.urls.every(x=>!x.includes('/api/') && !x.includes('backup') && !x.includes('signin')));
+ assert.ok(h.modes.every(mode=>mode==='reload'));
 });
 test('V42 worker never handles private /api/cloud or cross-origin requests',()=>{
  const h=harness();const respondWith=[];
@@ -66,4 +67,14 @@ test('same-version installations keep independent, offline shells and never dele
      assert.equal((await result).path,scope);assert.equal(apps[i].network.length,0);
    }
  }
+});
+
+test('mismatched cached HTML cannot replace an existing valid offline release',async()=>{
+ const stores=new Map([['spark-shell:%2Fapp%2F:v-old',{}],['unrelated-cache',{}]]);
+ const h=harness('https://example.test/app/',stores,'0.0.0');
+ let task;h.handlers.install({waitUntil:value=>task=value});
+ await assert.rejects(task,/release shell does not match/);
+ assert.equal(h.deletes.length,1);
+ assert.ok(stores.has('spark-shell:%2Fapp%2F:v-old'));
+ assert.ok(stores.has('unrelated-cache'));
 });
