@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source=fs.readFileSync(new URL('../src/js/10n-v32-toolkit.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../src/js/00b-dialog-dismissal.js',import.meta.url),'utf8')+'\n'+fs.readFileSync(new URL('../src/js/10n-v32-toolkit.js',import.meta.url),'utf8');
 
 function mount() {
   let focused;

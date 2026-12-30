@@ -1,6 +1,6 @@
 # SPARK
 
-**Version 0.5.4** · [Release history](CHANGELOG.md).
+**Version 0.5.5** · [Release history](CHANGELOG.md).
 
 ![SPARK — Take a moment for yourself](assets/share.jpg)
 

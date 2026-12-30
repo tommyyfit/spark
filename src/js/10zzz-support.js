@@ -1,5 +1,6 @@
 (() => {
   const support = document.getElementById('supportDialog');
+  sparkEnableLightDismiss(support);
   for (const button of document.querySelectorAll('[data-support]')) {
     button.addEventListener('click', () => {
       // Keep other dialogs and unsaved writing in place underneath support.

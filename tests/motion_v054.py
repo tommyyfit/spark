@@ -57,11 +57,11 @@ def check(browser, url, *, touch=False, reduce=False):
         row.hover()
         page.wait_for_timeout(270)
         assert before == label.bounding_box(), (before, label.bounding_box())
-        assert css(row,'transform') == 'none' and css(row,'box-shadow') == 'none'
-        assert css(row,'opacity','::before') == '1'
+        assert css(row,'transform') == 'none' and 'inset' in css(row,'box-shadow')
+        assert css(row,'opacity','::before') == '0'
         assert (css(arrow,'transform')=='none') == reduce, css(arrow,'transform')
         if not reduce:
-            assert css(arrow,'transform').endswith('2, 0)'), css(arrow,'transform')
+            assert css(arrow,'transform').endswith('3, 0)'), css(arrow,'transform')
             shot = os.getenv('SPARK_MOTION_SCREENSHOT')
             if shot: page.screenshot(path=shot)
         # Native field change applies the user's actual persisted preference.

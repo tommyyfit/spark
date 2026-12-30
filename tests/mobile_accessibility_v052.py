@@ -120,13 +120,11 @@ def check_sources_backdrop(browser, url):
     page.mouse.up()
     expect(dialog).to_be_visible()
 
-    # Deliberate dismissal is retained for the separate support surface.
+    # The support surface now follows the same safe light-dismiss policy.
     dialog.locator('[data-support]').click()
     support=page.locator('#supportDialog')
     expect(support).to_be_visible()
     page.mouse.click(*outside(support))
-    expect(support).to_be_visible()
-    page.keyboard.press('Escape')
     expect(support).not_to_be_visible()
     expect(dialog).to_be_visible()
 
@@ -155,7 +153,7 @@ if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(OUT))) as server:
         Thread(target=server.serve_forever,daemon=True).start()
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+            browser = pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM') or shutil.which('chromium'))
             url = f'http://127.0.0.1:{server.server_port}/'
             for size in [(780,390),(844,390),(932,430)]:
                 check_landscape(browser,url,*size)
@@ -163,4 +161,4 @@ if __name__ == '__main__':
             check_sources_backdrop(browser,url)
             browser.close()
         server.shutdown()
-    print('PASS short touch landscape, modal heading sequence, Escape focus return, reduced motion, active breathing timer, and Sources-only backdrop dismissal')
+    print('PASS short touch landscape, modal heading sequence, Escape focus return, reduced motion, active breathing timer, and shared read-only backdrop dismissal')

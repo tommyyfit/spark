@@ -62,16 +62,8 @@ $('#aboutOpenRecovery')?.addEventListener('click', () => {
   setTimeout(() => $('#openRecoveryCenter')?.click(), 40);
 });
 
-// Clicking the dimmed backdrop closes only these informational dialogs.
-['featuresDialog','aboutDialog'].forEach(id => {
-  const dialog = $(`#${id}`);
-  dialog?.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!inside && dialog.open) dialog.close();
-  });
-});
+// Descriptive surfaces share a single pointer-safe dismissal policy.
+['featuresDialog','aboutDialog'].forEach(id => sparkEnableLightDismiss($(`#${id}`)));
 
 // Landing actions are real controls now; announce what opened instead of silently scrolling a few pixels.
 $('#featuresDialog')?.addEventListener('toggle', () => {});

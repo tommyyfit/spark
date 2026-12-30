@@ -71,9 +71,10 @@ def check(browser, url, folder):
     disclosures = page.locator('#view-settings details.settings-more')
     assert disclosures.count() == 3
     for section in disclosures.all():
-        section.locator('summary').click()
+        initially_open=section.get_attribute('open') is not None
+        if not initially_open: section.locator('summary').click()
         assert section.locator('button:visible').count() >= 1
-        section.locator('summary').click()
+        if not initially_open: section.locator('summary').click()
     assert page.locator('#openRecoveryCenter').is_visible()
     click('.mobile-nav [data-view=dashboard]')
     print('PASS daily shortcuts, check-in and settings groups')

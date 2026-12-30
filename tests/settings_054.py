@@ -19,17 +19,17 @@ def check(browser, url, output=None):
         assert active.evaluate("e=>getComputedStyle(e).outlineStyle")=='solid',width
         for selector in ('.settings-appearance .theme-row','#settingSound','#settingMotion','#settingNotifications','#backupNow','#openRecoveryCenter','#aboutSpark'):
             assert page.locator(selector).evaluate("e => !e.closest('details:not([open])')"),(width,selector)
-        assert page.locator('.settings-more[open]').count()==0
+        assert page.locator('.settings-more[open]').count()==2
         assert page.locator('#sparkCheckUpdate').count()==1
         for name in ('appearance','feedback','daily','data','app'):
             if page.locator('[data-settings-jump='+name+']').is_visible(): page.locator('[data-settings-jump='+name+']').click()
             else: page.select_option('#sparkSettingsJump',name)
             assert page.evaluate('document.activeElement.id')=='setting-title-'+name
             assert page.evaluate('location.hash')=='#/settings'
-        page.locator('.settings-more').filter(has_text='Check available storage').locator('summary').click()
         assert page.locator('#sparkV433StorageCheck').is_visible()
         assert page.locator('#resetAll').is_hidden()
         page.locator('.settings-more').filter(has_text='Check available storage').locator('summary').click()
+        assert page.locator('#sparkV433StorageCheck').is_hidden()
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),width
         outside=page.locator('#view-settings').evaluate("""s=>Array.from(s.querySelectorAll('button,h3,p,.setting-row,.settings-group,summary'))
                .filter(e=>e.getClientRects().length && (e.getBoundingClientRect().right>innerWidth+1 || e.getBoundingClientRect().left < -1)).map(e=>e.id||e.className)""")

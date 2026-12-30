@@ -365,10 +365,8 @@ showView=function(name){
   v24UpdateMobileContext();
 };
 
-// Dialog backdrop close for V24 surfaces.
-['v24CommandDialog','v24DashboardDialog'].forEach(id=>{
-  const d=$(`#${id}`);d?.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});
-});
+// Command search is transient; dashboard layout changes are saved immediately.
+['v24CommandDialog','v24DashboardDialog'].forEach(id => sparkEnableLightDismiss($(`#${id}`)));
 
 // Apply schema and bootstrap V24 UI after the base app has finished booting.
 v24NormalizeDashboardLayout();

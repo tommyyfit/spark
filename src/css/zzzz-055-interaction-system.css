@@ -1,0 +1,135 @@
+/* One response vocabulary for the actual interactive surfaces across the workspace.
+   Reading-only metric panels deliberately have no hover affordance. Never shift the
+   surface, its text, grid, navigation or borders; only color and decorative icons. */
+body.v25-premium-liquid.v30-clean #appMain :is(#view-dashboard,#view-explore,#view-progress,#view-settings) :is(
+  .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,
+  #mindfulOpen,button.action-card,button.smart-next-card,.v24-plan-item,
+  .momentum-missions,.summary-progress,.adaptive-open,.settings-action,
+  .settings-more>summary,.settings-jumps button,.v26-environment-grid button,
+  .pause-room-more>summary,#sparkV43More>summary,.spark-all-time>summary,
+  .v24-calendar-day[tabindex],.progress-top-actions button,.week-checkin button,.v24-calendar-meta button,.backup-manage-button,[data-week-reflection],.history-export button,[data-pause-choice],.today-pick-find
+) {
+  --spark-action-halo:color-mix(in srgb,var(--space-accent) 46%,var(--space-line));
+  --spark-action-tint:color-mix(in srgb,var(--space-accent) 10%,var(--space-surface));
+  transform:none!important;
+  transition:none!important;
+}
+body.v25-premium-liquid.v30-clean #appMain :is(#view-dashboard,#view-explore,#view-settings) :is(
+  .daily-tools button,.spark-v43-path,.settings-action,.settings-more>summary
+) {border-radius:0!important;}
+body.v25-premium-liquid.v30-clean #appMain :is(#view-dashboard,#view-explore,#view-settings) :is(
+  .daily-tools button,.spark-v43-path,.settings-action,.settings-more>summary
+):is(:hover,:focus-visible) {border-radius:11px!important;}
+body.v25-premium-liquid.v30-clean #appMain :is(.daily-tools button,.pause-room-grid button,.spark-v43-path):hover b {
+  text-decoration:none!important;
+}
+body.v25-premium-liquid.v30-clean #view-progress article.metric {
+  transform:none!important;transition:none!important;
+}
+body.v25-premium-liquid.v30-clean #view-progress article.metric:hover {
+  transform:none!important;box-shadow:none!important;
+}
+body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools button {
+  padding-inline:8px;
+}
+body.v25-premium-liquid.v30-clean #view-explore .spark-v43-path::before,
+body.v25-premium-liquid.v30-clean #view-explore .spark-v43-path > em::before {
+  /* Remove the former Explore-only response; the shared surface response replaces it. */
+  opacity:0!important;
+}
+body.v25-premium-liquid.v30-clean #appMain :is(#view-dashboard,#view-explore,#view-progress,#view-settings) :is(
+  .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,
+  #mindfulOpen,button.action-card,button.smart-next-card,.v24-plan-item,
+  .momentum-missions,.summary-progress,.adaptive-open,.settings-action,
+  .settings-more>summary,.settings-jumps button,.v26-environment-grid button,
+  .pause-room-more>summary,#sparkV43More>summary,.spark-all-time>summary,
+  .v24-calendar-day[tabindex],.progress-top-actions button,.week-checkin button,.v24-calendar-meta button,.backup-manage-button,[data-week-reflection],.history-export button,[data-pause-choice],.today-pick-find
+):not(:disabled):not([aria-disabled=true]):focus-visible {
+  outline:2px solid var(--space-accent)!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.v25-premium-liquid.v30-clean #appMain :is(#view-dashboard,#view-explore,#view-progress,#view-settings) :is(
+    .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,
+    button.action-card,button.smart-next-card,.v24-plan-item,.momentum-missions,
+    .summary-progress,.adaptive-open,.settings-action,.settings-more>summary,
+    .settings-jumps button,.v26-environment-grid button,.pause-room-more>summary,
+    #sparkV43More>summary,.spark-all-time>summary,.v24-calendar-day[tabindex],
+    .progress-top-actions button,.week-checkin button,.v24-calendar-meta button,.backup-manage-button,[data-week-reflection],.history-export button,[data-pause-choice],.today-pick-find
+  ):not(:disabled):not([aria-disabled=true]):hover {
+    background-color:var(--spark-action-tint)!important;
+    box-shadow:inset 0 0 0 1px var(--spark-action-halo)!important;
+    transform:none!important;
+  }
+  body.v25-premium-liquid.v30-clean #appMain :is(#view-dashboard,#view-explore,#view-progress,#view-settings) :is(
+    .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,
+    button.action-card,button.smart-next-card,.v24-plan-item,.settings-action,.settings-more>summary,
+    .v26-environment-grid button,.v24-calendar-day[tabindex],.week-checkin button
+  ):focus-visible:hover {box-shadow:none!important;}
+  /* Preserve the guided-practice hero photograph; respond at its edge, not its imagery. */
+  body.v25-premium-liquid.v30-clean #view-explore #mindfulOpen:hover {
+    box-shadow:inset 0 0 0 2px var(--spark-action-halo)!important;
+    border-color:var(--space-accent)!important;
+    transform:none!important;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.v25-premium-liquid.v30-clean.motion-pass #appMain :is(#view-dashboard,#view-explore,#view-progress,#view-settings) :is(
+    .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,
+    #mindfulOpen,button.action-card,button.smart-next-card,.v24-plan-item,
+    .momentum-missions,.summary-progress,.adaptive-open,.settings-action,
+    .settings-more>summary,.settings-jumps button,.v26-environment-grid button,
+    .pause-room-more>summary,#sparkV43More>summary,.spark-all-time>summary,
+    .v24-calendar-day[tabindex],.progress-top-actions button,.week-checkin button,.v24-calendar-meta button,.backup-manage-button,[data-week-reflection],.history-export button,[data-pause-choice],.today-pick-find
+  ) {
+    transition:background-color .22s ease-out,box-shadow .24s cubic-bezier(.22,.72,.24,1),border-color .22s ease-out,color .2s ease-out,border-radius .22s ease-out!important;
+  }
+  body.v25-premium-liquid.v30-clean.motion-pass #appMain :is(
+    .daily-tools .today-tool-mark>svg,.spark-v43-path>span>svg,
+    .spark-toolkit-grid button>span>svg,.pause-room-icon>svg,.action-card .action-icon>svg,
+    .settings-action>span:first-child>svg,.v24-plan-item>span>svg,
+    .daily-tools button>svg:last-child,.spark-v43-path>em>svg,
+    .settings-action>span:last-child>svg,#mindfulOpen>span:last-child>svg,
+    .summary-progress>span>svg
+  ) {transition:transform .28s cubic-bezier(.22,.72,.24,1)!important;}
+  body.v25-premium-liquid.v30-clean.motion-pass #appMain :is(
+    .daily-tools button,.spark-v43-path,.spark-toolkit-grid button,.pause-room-grid button,
+    button.action-card,.settings-action,.v24-plan-item
+  ):not(:disabled):focus-visible :is(.today-tool-mark>svg,.pause-room-icon>svg,.action-icon>svg) {
+    transform:scale(1.075)!important;
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  body.v25-premium-liquid.v30-clean.motion-pass #appMain :is(
+    .daily-tools button:hover .today-tool-mark>svg,.spark-v43-path:hover>span>svg,
+    .spark-toolkit-grid button:hover>span>svg,.pause-room-grid button:hover .pause-room-icon>svg,
+    .action-card:hover .action-icon>svg,.settings-action:hover>span:first-child>svg,.v24-plan-item:hover>span>svg
+  ) {transform:scale(1.075)!important;}
+  body.v25-premium-liquid.v30-clean.motion-pass #appMain :is(
+    .daily-tools button:is(:hover,:focus-visible)>svg:last-child,.spark-v43-path:is(:hover,:focus-visible)>em>svg,
+    .settings-action:is(:hover,:focus-visible)>span:last-child>svg,#mindfulOpen:is(:hover,:focus-visible)>span:last-child>svg,
+    .summary-progress:is(:hover,:focus-visible)>span>svg
+  ) {transform:translateX(3px)!important;}
+}
+@media (max-width:620px) {
+  body.v25-premium-liquid.v30-clean #view-dashboard .daily-tools button {padding-inline:3px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.v25-premium-liquid.v30-clean #appMain :is(
+    .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,#mindfulOpen,
+    button.action-card,button.smart-next-card,.v24-plan-item,.settings-action,.settings-more>summary,
+    .v26-environment-grid button,.v24-calendar-day[tabindex]
+  ),
+  body.v25-premium-liquid.v30-clean #appMain :is(
+    .daily-tools button svg,.pause-room-grid button svg,.spark-v43-path svg,.spark-toolkit-grid button svg,
+    #mindfulOpen svg,.action-card svg,.settings-action svg,.v24-plan-item svg
+  ) {animation:none!important;transition:none!important;transform:none!important;}
+}
+body.v25-premium-liquid.v30-clean:not(.motion-pass) #appMain :is(
+  .daily-tools button,.pause-room-grid button,.spark-v43-path,.spark-toolkit-grid button,#mindfulOpen,
+  button.action-card,button.smart-next-card,.v24-plan-item,.settings-action,.settings-more>summary,
+  .v26-environment-grid button,.v24-calendar-day[tabindex],
+  .daily-tools button svg,.pause-room-grid button svg,.spark-v43-path svg,.spark-toolkit-grid button svg,
+  #mindfulOpen svg,.action-card svg,.settings-action svg,.v24-plan-item svg
+) {animation:none!important;transition:none!important;transform:none!important;}

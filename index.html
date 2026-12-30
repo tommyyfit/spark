@@ -655,7 +655,7 @@
           <div class="setting-row"><div><b>Gentle Mode</b><small>Hide score pressure and reward prompts across the app. Your progress is preserved.</small></div><label class="switch"><input id="settingGentleMode" type="checkbox" aria-label="Gentle mode: hide scores and streaks"><span></span></label></div>
           <div class="setting-row"><div><b>Celebrations</b><small>Confetti and reward celebration effects</small></div><label class="switch"><input id="settingCelebrations" type="checkbox" checked aria-label="Celebrations"><span></span></label></div>
           <div class="setting-row"><div><b>Guided Recommendations</b><small>Rules use time, energy and goals; your ratings gently tune suggestions after enough feedback</small></div><label class="switch"><input id="settingAdaptive" type="checkbox" checked aria-label="Guided recommendations"><span></span></label></div>
-            <details class="settings-more"><summary>Dashboard and guided setup</summary>
+            <details class="settings-more" data-settings-disclosure="setup" open><summary>Dashboard and guided setup</summary>
           <button class="settings-action nav-link" data-view="explore"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-grid"></use></svg></span><div><b>Explore tools</b><small>Mindfulness, grounding, focus and reflection in one place</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action nav-link" data-view="insights"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-spark"></use></svg></span><div><b>Suggestions</b><small>Goals and how suggestions work</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action" id="customizeDashboardSettings"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-settings"></use></svg></span><div><b>Customize Dashboard</b><small>Reorder or hide Dashboard sections</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
@@ -671,7 +671,7 @@
           </div>
           <button class="settings-action backup-now-action" id="backupNow"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-download"></use></svg></span><div><b>Save backup file</b><small>Save a portable .sparkbackup recovery file</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
           <button class="settings-action" type="button" data-spark-tool="sources"><span aria-hidden="true"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-info"></use></svg></span><div><b>Privacy &amp; evidence</b><small>Local storage, deletion and the limits of these tools</small></div></button>
-            <details class="settings-more"><summary>Browser storage options</summary>
+            <details class="settings-more" data-settings-disclosure="storage" open><summary>Browser storage options</summary>
           <section class="spark-v432-storage" aria-labelledby="sparkV432StorageTitle">
             <div class="spark-v432-storage-heading">
               <span aria-hidden="true"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-save"></use></svg></span>
@@ -683,7 +683,7 @@
             <small>Optional. Even protected browser storage can be deleted manually, when resetting the device or changing browsers. Keep a separate backup file.</small>
           </section>
             </details>
-            <details class="settings-more"><summary>Reset your progress</summary>
+            <details class="settings-more" data-settings-disclosure="reset"><summary>Reset your progress</summary>
           <button class="settings-action danger" id="resetAll"><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-refresh"></use></svg></span><div><b>Reset Progress</b><small>Reset your journal, settings and activity. A recovery copy remains.</small></div><span aria-hidden="true"><svg class="spark-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-chevron"></use></svg></span></button>
             </details>
           </section>

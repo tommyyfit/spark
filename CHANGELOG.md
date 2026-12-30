@@ -1,5 +1,11 @@
 # Release history
 
+## 0.5.5 — 2026-12-30
+
+- Unified hover and keyboard-focus feedback for interactive cards and rows across Today, Explore, Progress and Settings; no layout shift, with reduced-motion and Motion Effects controls respected.
+- Settings now initially shows ordinary setup and storage groups expanded; an intentional collapse is remembered for the current browser tab. Reset remains a deliberate action with its original confirmation.
+- Unified safe outside-click dismissal for informational dialogs including Get help, Privacy & sources, About, creator details and day history. Clicking inside, dragging, password/restore dialogs and unsaved writing do not trigger light dismissal.
+
 ## 0.5.4 — 2026-12-30
 
 - Refined six photographic color themes and responsive theme chooser.

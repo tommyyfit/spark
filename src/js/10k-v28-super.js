@@ -67,10 +67,7 @@ function v28EnsureSheet() {
     </dialog>
   `);
   $('#v28SheetClose').addEventListener('click', () => $('#v28DaySheet').close());
-  // Backdrop click closes (the dialog element itself is the click target only outside its content box).
-  $('#v28DaySheet').addEventListener('click', e => {
-    if (e.target === e.currentTarget) e.currentTarget.close();
-  });
+  sparkEnableLightDismiss($('#v28DaySheet')); // Read-only day history.
   // Clear on BOTH events. Chromium may deliver `close` late (batched after `cancel`) when a
   // dialog is dismissed with Escape, so relying on `close` alone can leave the highlight stuck.
   const clearSelection = () => $$('.v24-calendar-day.v28-selected').forEach(el => el.classList.remove('v28-selected'));

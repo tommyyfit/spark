@@ -668,6 +668,7 @@ $('#createSnapshotNow')?.addEventListener('click', async () => {
 $('#clearSnapshots')?.addEventListener('click', clearLocalSnapshots);
 $('#backupReminderExport')?.addEventListener('click', () => exportExternalBackup());
 $('#backupReminderLater')?.addEventListener('click', () => $('#backupReminderDialog')?.close());
+sparkEnableLightDismiss($('#backupReminderDialog'));
 
 
 

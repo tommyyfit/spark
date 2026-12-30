@@ -151,47 +151,13 @@
     panel.append(list); content.append(panel);
     focusHeading();
   }
-  // Light-dismiss only this informational mode of the shared dialog. Native
-  // dialog backdrop events target the dialog itself; its padding does too.
-  let backdropPress=null, backdropReady=false;
-  function resetBackdropPress() { backdropPress=null; backdropReady=false; }
-  function isSourcesBackdrop(event) {
-    if(!dialog.open || active!=='sources' || event.target!==dialog) return false;
-    const rect=dialog.getBoundingClientRect();
-    return event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom;
-  }
-  function movedTooFar(press,event) {
-    return Math.hypot(event.clientX-press.x,event.clientY-press.y)>12;
-  }
-  dialog.addEventListener('pointerdown',event=>{
-    resetBackdropPress();
-    if(event.isPrimary && event.button===0 && isSourcesBackdrop(event)) {
-      backdropPress={id:event.pointerId,x:event.clientX,y:event.clientY};
-    }
-  });
-  dialog.addEventListener('pointermove',event=>{
-    if(backdropPress?.id===event.pointerId && movedTooFar(backdropPress,event)) resetBackdropPress();
-  });
-  dialog.addEventListener('pointercancel',resetBackdropPress);
-  dialog.addEventListener('pointerup',event=>{
-    const press=backdropPress; resetBackdropPress();
-    backdropReady=Boolean(press && press.id===event.pointerId && event.isPrimary && event.button===0 &&
-      !movedTooFar(press,event) && isSourcesBackdrop(event));
-  });
-  dialog.addEventListener('click',event=>{
-    const dismiss=backdropReady && event.detail>0 && isSourcesBackdrop(event);
-    resetBackdropPress();
-    if(!dismiss) return;
-    // Wait for the actual click rather than closing during pointerup: the
-    // click must not leak through to a control underneath the dialog.
-    event.preventDefault(); event.stopPropagation(); dialog.close();
-  });
+  // The shared tool dialog may light-dismiss only in read-only Sources mode.
+  sparkEnableLightDismiss(dialog, () => active === 'sources');
   document.querySelectorAll('[data-spark-tool]').forEach(trigger=>trigger.addEventListener('click',()=>{
-    resetBackdropPress();
     opener=trigger; active=trigger.dataset.sparkTool; step=0; notes=[]; content.replaceChildren();
     if(exercises[active]) render(); else showSources();
     dialog.showModal(); dialog.scrollTop=0; focusHeading();
   }));
   document.getElementById('sparkToolClose')?.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{ if (dialog.open) return; resetBackdropPress(); notes=[]; content.replaceChildren(); opener?.focus({preventScroll:true}); opener=null; });
+  dialog.addEventListener('close',()=>{ if (dialog.open) return; notes=[]; content.replaceChildren(); opener?.focus({preventScroll:true}); opener=null; });
 })();
