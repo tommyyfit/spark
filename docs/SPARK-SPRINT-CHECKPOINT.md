@@ -2,12 +2,12 @@
 
 ## Current state
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
-- Stable production: 0.5.9, main `b2d9d1a9db96a5075c8683b6537d0e367d096e77`.
+- Stable production: 0.5.10, main `93f5c8ba0dd5f5242645f1cea43399a58395993e`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
-- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Cycle 3: COMPLETE. Completed cycles: 3.
+- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Cycle 3: COMPLETE. Cycle 4: COMPLETE. Completed cycles: 4.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
 - Confirmed baseline: 84/84 tests passed and actual 0.5.4→0.5.5 live upgrade preserved synthetic journal and theme; desktop/mobile interactivity and offline tested.
-- Next priority: deepen practical tools (focus/reset/journal) from demonstrated friction, preserve intentional simplicity, offline and release safeguards. Then Progress/Personalization; avoid repeating verified work.
+- Next priority: Progress/Personalization, based on demonstrated friction; preserve intentional simplicity, offline and release safeguards. Avoid repeating verified work.
 - Privacy: local data, offline functionality, existing backup safeguards and no tracking remain mandatory. No unverified release.
 
 ## Cycle log
@@ -43,3 +43,5 @@
 - 14:21 CET: Cycle 3 live release verified main b2d9d1a9db96a5075c8683b6537d0e367d096e77, Pages CI 52758448846 SUCCESS, five public HTTPS assets HTTP 200 byte-identical to build 54177676e18dcedf. PDF Cycle 03 — 6 pages, verified Drive https://drive.google.com/file/d/1l2fH6-oOapD-57UNzdt2ACNrGKVS4yzs/view, 718938 bytes, SHA256 46b97e423cff5532f555f70cc4eb7b62c4e6774fdda497c44b858a4ea81a51b3. Actual before/after screenshots, annotated direct navigation, session controls, functional QA. Browser tests were Chromium, not physical devices or Safari. Preserve the verified 0.5.7 What's New milestone between numbered cycles 1 and 2, not a fictional separate cycle. Next 15:09 CET, focus practical tools, then progression and privacy per roadmap. Do not duplicate cycle or force version. No changes after deadline unless new user request.
 
 - 15:10 CET: Cycle 4 STARTED from verified main 0.5.9 b2d9d1a9db96a5075c8683b6537d0e367d096e77. Six existing native GPT-6.2 Astra Ultra agents resumed on isolated Focus UX, Journal UX, Breathing UX, timer/audio lifecycle, privacy QA and release QA. Root integrates. Actual candidate target 0.5.10 for scoped tools polish (not forced), no production changes yet. Before later cycle verify real agents and this branch/main state. No conflict/force push.
+
+- 15:18 CET: Cycle 4 COMPLETE. Stable 0.5.10 main `93f5c8ba0dd5f5242645f1cea43399a58395993e`, tested build 4638df6038902b7f. Focus reset at 390px moved y1005→468, progress under timer and accessible controls; Breathing safety before action and visible Start/Stop on 320px; Journal Save visible on 320px (y631→497), desktop editor/history side by side, privacy before writing. Focus lifecycle: background overdue pause no false completion; stale callback cannot override new session. Synthetic journal privacy and exports verified, zero external requests or JS errors. Six native Astra Ultra roles finished; 14 files read back exactly on candidate; 89/89 unit tests and eight integrated browser scripts passed. Independent actual 0.5.9→0.5.10 service worker migration, Later/manual, F5, two-tab gate, preserved saved journal and same-tab draft, Ocean theme, offline reopen and old encrypted backup restore passed. GitHub Pages run 52767967138 SUCCESS; five production assets HTTP 200 and byte-identical. Cycle 04 six-page annotated visual PDF verified on Drive: https://drive.google.com/file/d/1hIzf4Iy4x_CxumLtnv-oaAdsUQ4C1-eJ/view (521845 bytes, SHA256 4359561f673367e13e4c1721c61feb22b6d6b25a8efb15124204367a31a4a3a4). Next 16:09 CET: Progress / Personalization, no repeated verified work. Chromium, not physical devices or Safari; no forced numbering.
