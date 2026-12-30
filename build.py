@@ -26,8 +26,8 @@ def build(stage):
         if path.suffix in {".webp", ".png", ".gif", ".jpg"} and not path.is_symlink():
             shutil.copyfile(path, stage / "assets" / path.name)
     css = re.sub(r"""url\(\s*(["']?)assets/""", r"url(\1../assets/", bundle("css"))
-    (stage / "dist/styles.v47.css").write_text(css)
-    (stage / "dist/app.v47.js").write_text(bundle("js"))
+    (stage / "dist/styles.v48.css").write_text(css)
+    (stage / "dist/app.v48.js").write_text(bundle("js"))
 
     html = (ROOT / "index.html").read_text()
     origin = (os.getenv("SITE_URL") or os.getenv("CF_PAGES_URL") or "").rstrip("/")
@@ -50,7 +50,7 @@ def build(stage):
             revision.update(path.relative_to(stage).as_posix().encode())
             revision.update(path.read_bytes())
     (stage / "sw.js").write_text(worker.replace("__REVISION__", revision.hexdigest()[:16]))
-    print("SPARK V47 ·", revision.hexdigest()[:16], "→", OUT)
+    print("SPARK V48 ·", revision.hexdigest()[:16], "→", OUT)
 
 
 if __name__ == "__main__":

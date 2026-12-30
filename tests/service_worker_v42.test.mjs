@@ -19,7 +19,7 @@ test('V42 service worker pre-caches only static, public assets',async()=>{
  const h=harness();let task;
  h.handlers.install({waitUntil:prom=>task=prom});await task;
  assert.ok(h.urls.some(x=>x.endsWith('/app/')));
- assert.ok(h.urls.some(x=>x.endsWith('/app/dist/app.v47.js')));
+ assert.ok(h.urls.some(x=>x.endsWith('/app/dist/app.v48.js')));
  assert.ok(h.urls.every(x=>!x.includes('/api/') && !x.includes('backup') && !x.includes('signin')));
 });
 test('V42 worker never handles private /api/cloud or cross-origin requests',()=>{

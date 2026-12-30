@@ -521,6 +521,7 @@ function openMoodDialog() {
 }
 
 $('#openMood').addEventListener('click', openMoodDialog);
+document.querySelectorAll('[data-checkin]').forEach(button => button.addEventListener('click', openMoodDialog));
 // Privacy choice: clear today's saved text without changing the mood or earned progress.
 // Existing exports and historical recovery points remain separate copies.
 $('#sparkClearMoodNote')?.addEventListener('click', () => {

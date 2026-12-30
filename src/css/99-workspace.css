@@ -1,0 +1,87 @@
+/* Shared workspace and daily shortcuts */
+body.v25-premium-liquid.v30-clean { background:var(--space-bg)!important; }
+body.v30-clean .app-frame .shell-screen::before, body.v30-clean .app-frame .shell-screen::after { display:none!important; }
+body.v25-premium-liquid.v30-clean .app-frame {
+  margin:0 auto!important; width:min(100%,1296px)!important;
+  border:none!important; border-radius:0!important; box-shadow:none!important;
+}
+body.v30-clean #topbar { padding-inline:clamp(16px,4vw,48px)!important; }
+body.v30-clean #topbar .desktop-nav { border:none!important; background:transparent!important; gap:4px; }
+body.v30-clean #topbar .desktop-nav button.active { background:var(--space-elevated)!important; color:var(--space-accent)!important; }
+body.v30-clean #topbar #openCommandPalette { display:none!important; }
+body.v30-clean #view-dashboard { padding-top:24px!important; }
+#view-dashboard #greeting { margin:0!important; font-size:30px!important; }
+#view-dashboard #todayDate { margin-top:3px; }
+body.v30-clean #view-dashboard .dashboard-head { margin:0 0 20px!important; }
+body.v30-clean #view-dashboard .pause-room { background:none; border:none; overflow:visible; border-radius:0; }
+.daily-layout { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(240px,1fr); gap:18px; }
+.daily-tools { display:grid; grid-template-rows:repeat(3,1fr); gap:12px; }
+.daily-tools button {
+  display:grid; grid-template-columns:30% 1fr 22px; align-items:center; gap:16px;
+  min-width:0; padding:0 16px 0 0; color:var(--space-text); text-align:left;
+  border-radius:18px; background:var(--space-surface); border:1px solid var(--space-line);
+  cursor:pointer; overflow:hidden; font:inherit;
+}
+.daily-tools img { width:100%; height:100%; object-fit:cover; min-height:84px; max-height:130px; }
+.daily-tools b { display:block; font-size:19px; margin-bottom:5px; }
+.daily-tools small { color:var(--space-muted); font-size:14px; }
+.daily-tools button:hover { border-color:var(--space-accent); background:var(--space-elevated); }
+#view-dashboard .pause-room-hero { border-radius:22px; min-height:330px; }
+#view-dashboard .pause-room-hero img { width:100%; object-position:58% 64%; }
+#view-dashboard .pause-room-hero::before { background:linear-gradient(90deg,#081d1bee,#081d1ba3 44%,#081d1b08 93%); }
+#view-dashboard .pause-room-intro { padding:34px 40px; }
+#view-dashboard .pause-room-intro h3 { font-size:clamp(46px,4.9vw,66px); line-height:1; margin:14px 0; }
+#view-dashboard .pause-room-intro p { font-size:16px; }
+#view-dashboard .pause-room-start { border-radius:32px; padding-inline:22px; }
+body.v30-clean #view-dashboard .pause-room-choices { padding:30px 0 0!important; }
+#view-dashboard .pause-room-choices h4 { font-size:23px; letter-spacing:-.03em; margin-bottom:16px; padding:0; }
+#view-dashboard .pause-room-grid button { min-height:84px; border-radius:16px; background:var(--space-surface); padding:12px 16px; gap:14px; }
+#view-dashboard .pause-room-grid button:hover { background:var(--space-elevated); }
+#view-dashboard .pause-room-grid b { font-size:16px; }
+#view-dashboard .pause-room-grid small { font-size:14px; color:var(--space-muted); }
+#view-dashboard .pause-room-icon { border-radius:50%; }
+#view-dashboard .pause-room-grid button:nth-child(3) .pause-room-icon { background:#50412c; color:#ffdaa0; }
+#view-dashboard .pause-room-grid button:nth-child(5) .pause-room-icon { background:#37344c; color:#dbccff; }
+#view-dashboard .pause-room-grid button:nth-child(6) .pause-room-icon { background:#523341; color:#ffced8; }
+#view-dashboard .pause-room-foot { border:none; padding:0; min-height:44px; }
+#view-dashboard .pause-room-foot > * { font-size:14px; }
+#view-explore #sparkToolkitTitle { font-size:22px; margin:0 0 18px; }
+#view-explore .spark-toolkit-grid b { font-size:16px; }
+#view-explore .spark-toolkit-grid small { font-size:14px; }
+.week-checkin { display:flex; align-items:center; justify-content:space-between; margin-block:20px 10px; }
+.week-checkin h4 { margin:0; }
+#view-settings .preferences { border-block:1px solid var(--space-line); margin-block:14px; }
+#view-settings .preferences summary { padding:19px 0; font-size:17px; font-weight:650; color:var(--space-accent); cursor:pointer; }
+#view-settings .settings-card > h3 { margin-top:24px; }
+#view-settings .settings-card small { font-size:13px!important; line-height:1.45; color:var(--space-muted); }
+#view-settings .settings-card b { font-size:15px; }
+@media(max-width:940px) {
+  .daily-layout { grid-template-columns:1fr; gap:12px; }
+  .daily-tools { grid-template-columns:repeat(3,1fr); grid-template-rows:auto; gap:10px; }
+  .daily-tools button { grid-template-columns:32% auto; padding:0; gap:10px; }
+  .daily-tools svg { display:none; }
+  .daily-tools img { min-height:72px; max-height:84px; }
+}
+@media(max-width:620px) {
+  #view-dashboard .pause-room-hero { min-height:272px; }
+  #view-dashboard .pause-room-intro { padding:24px 20px; }
+  #view-dashboard .pause-room-intro h3 { font-size:clamp(35px,10.6vw,52px); }
+  #view-dashboard .pause-room-intro p { font-size:14px; }
+  #view-dashboard .pause-room-hero::before { background:linear-gradient(90deg,#071d1bd9,#071d1b54),linear-gradient(0deg,#071d1b80,transparent); }
+  #view-dashboard .pause-room-grid button { min-height:69px; padding:9px 12px; gap:10px; }
+  #view-dashboard .pause-room-grid b { font-size:15px; }
+  #view-dashboard .pause-room-grid small { font-size:13px; }
+  #view-dashboard .pause-room-choices h4 { font-size:20px; }
+  #view-dashboard .pause-room-foot { flex-wrap:wrap; gap:5px; }
+  .daily-tools { gap:8px; }
+  .daily-tools button { display:block; border-radius:13px; text-align:center; padding-bottom:12px; }
+  .daily-tools img { display:block; height:56px; min-height:0; margin-bottom:10px; }
+  .daily-tools b { font-size:15px; margin-bottom:3px; }
+  .daily-tools small { font-size:12px; }
+  .checkin svg { display:none; }
+  body.v30-clean #view-dashboard .dashboard-head { margin-bottom:14px!important; }
+  #view-dashboard #todayDate { font-size:12px; }
+  #view-explore .spark-toolkit-grid { grid-template-columns:1fr; }
+  #view-explore .spark-toolkit-grid button { min-height:76px!important; display:grid; grid-template-columns:42px 1fr; gap:4px 12px; align-content:center; }
+  #view-explore .spark-toolkit-grid button span { grid-row:1/3; align-self:center; }
+}

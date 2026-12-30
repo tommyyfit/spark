@@ -1,44 +1,45 @@
-# SPARK · V47
+# SPARK
 
-![SPARK, a quiet forest lake with the words Take a moment for yourself](assets/share.jpg)
+![SPARK — Take a moment for yourself](assets/share.jpg)
 
-An English-language web app for adults who want a short pause, a manageable next step or a place to write. Start with **Today → Start a 1-minute pause**. You can stop at any point. No account or installation is required.
+Take a one-minute pause, settle into a focus session or write a private note. SPARK runs in your browser without an account. After the first successful load, you can reopen it offline if your browser retains the site data.
 
-**SPARK does not diagnose or treat depression or other conditions.** No one monitors entries. If you feel unable to stay safe, call local emergency services now. In the EU call **112**, or **155** for an ambulance in Czechia. For ongoing difficulties, speak with a qualified professional. [Support and evidence](docs/SAFETY.md)
+**Today** opens breathing, focus and journal tools in one tap. **Explore** offers short practices for grounding, worry and low energy. **Progress** lets you revisit your check-ins. Sound is optional, and Gentle Mode hides scores and streaks by default.
 
-## What is included
+SPARK is for everyday wellbeing in adults. It does not diagnose or treat illness. Nobody monitors your entries. If you are in immediate danger, call local emergency services (112 in the EU). [Support and research](docs/SAFETY.md)
 
-- Seven timed mindfulness modes, breathing, grounding and short guided exercises for low energy, worry and self-kindness.
-- Optional lake and rain soundscapes generated in the browser. Silence is the default. Opening support pauses the practice.
-- Focus sessions, an optional mood check-in, journal editing, activity history and manual backups. The default Gentle Mode hides reward prompts. You can leave a session without entering anything.
-- Offline use after the first successful load on a secure origin, subject to browser storage availability.
+## Your data
 
-**Privacy on shared devices** · The app stores saved notes in the browser profile. Recovery copies and exports are unencrypted. Anyone who can access that profile or file may read them. See [data handling and removal](docs/SAFETY.md#data-and-deletion).
+Notes and check-ins stay in your browser profile. Local copies and exported backups are unencrypted. Use a device you trust. [Storage, recovery and deletion](docs/SAFETY.md#data-and-deletion)
+
+Before changing devices, browsers or domains, download a full backup from **Settings**. Restore it under **Data & Backup → Manage** and check your entries before removing the original. A journal export alone cannot restore the app.
 
 ## Run locally
 
-Use Python 3.10+ and Node.js 22.13+ for checks. The build uses only Python's standard library. Run from the repository root.
+Build with Python 3.10+ using the standard library, then open [localhost](http://127.0.0.1:3000/).
 
 ```sh
 python3 build.py
-node --check out/dist/app.v47.js
-node --check out/sw.js
-node --test tests/*.test.mjs
 python3 -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
 
-Open [the local app](http://127.0.0.1:3000/). Use a test profile and fictional notes. Close all tabs and reopen after rebuilding to activate a waiting offline update.
+Edit the sources in `src/js` and `src/css`. The build joins files in filename order and generates a revision for the offline cache. Close all tabs and reopen after rebuilding to activate a waiting update.
 
-For the Chromium integration suite, install Python Playwright in a virtual environment and use an installed Chromium or run `python -m playwright install chromium`. Run `python tests/browser.py` after building. The test starts its own loopback server and applies the response headers from `_headers`. It uses a fresh browser context, isolated downloads and synthetic entries.
+## Verify
 
-## Deploy on Cloudflare Pages
+Use Node.js 22.13+ and Python Playwright with Chromium installed. Run after building.
 
-Connect the GitHub repository, select **main**, choose **None** for framework, set the build command to `python3 build.py` and output directory to `out`. Publish only that directory on a dedicated HTTPS origin. Set `SITE_URL` to the canonical origin and `PRIVACY_URL` to your public privacy and contact notice. Review the [launch checklist and social copy in Czech](docs/RELEASE-CS.md) before sharing.
+```sh
+node --check out/dist/app.v48.js
+node --check out/sw.js
+node --test tests/*.test.mjs
+python3 tests/browser.py
+```
 
-## Architecture and compatibility
+The browser tests use an isolated profile, synthetic notes and the response headers from `_headers`. Keep personal notes and backup files out of public issues.
 
-The static client in V46 is the basis for this release. The numbered files under `src/js` and `src/css` are concatenated in filename order. Older version numbers in filenames and storage keys are intentional. The generated worker uses a content revision to keep offline releases separate. It caches the public shell and a fixed list of assets.
+## Host on Cloudflare Pages
 
-V47 omits the original Sites/Vinext server, cloud identity and D1 integration. There is no remote restore endpoint. It keeps the local save keys and SPARK_BACKUP v1. Browser data is scoped to the origin and profile. To move, export a full backup on the old site and import it in **Settings → Data & Backup → Manage** on the new one. A journal JSON export alone cannot restore the app. Keep the original file until you verify the restore.
+Connect the repository, select `main` and choose **None** for the framework. Build with `python3 build.py` and publish only `out` at the root of a dedicated HTTPS origin. Set `SITE_URL` to that origin for social previews and `PRIVACY_URL` to your public privacy and contact notice. Both values are public.
 
-The supplied artwork is included with the project. Publication here does not grant a general redistribution license. Do not post personal notes, recovery files or screenshots containing real data in public issues.
+[Cloudflare Pages setup and rollback guide in Czech](docs/RELEASE-CS.md)

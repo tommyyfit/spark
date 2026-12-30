@@ -94,7 +94,7 @@ function v27UpgradeInjectedUI() {
 
   const env = $('#v26EnvironmentChooser');
   if (env && !$('#v27EnvironmentIntro')) {
-    env.querySelector('.v26-section-label')?.insertAdjacentHTML('afterend','<p id="v27EnvironmentIntro" class="v27-environment-intro">Environment changes the whole canvas. Your color theme still controls accents and rewards.</p>');
+    env.querySelector('.v26-section-label')?.insertAdjacentHTML('afterend','<p id="v27EnvironmentIntro" class="v27-environment-intro">Choose a background for your workspace.</p>');
   }
 
   const reviewBtn = $('#v26OpenWeeklyReview');

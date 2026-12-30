@@ -110,8 +110,8 @@ function v26InjectUI() {
         <div class="v26-section-label">Environment</div>
         <div class="v26-environment-grid" role="group" aria-label="Environment">
           <button type="button" class="v26-environment-chip" data-v26-environment="deep-space"><span>✦</span><b>Deep Space</b><small>Cosmic blue glow</small></button>
-          <button type="button" class="v26-environment-chip" data-v26-environment="midnight-glass"><span>◌</span><b>Midnight Glass</b><small>Dark premium glass</small></button>
-          <button type="button" class="v26-environment-chip" data-v26-environment="arctic"><span>❄</span><b>Arctic</b><small>Clean frosted light</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="midnight-glass"><span>◌</span><b>Midnight Glass</b><small>Deep green</small></button>
+          <button type="button" class="v26-environment-chip" data-v26-environment="arctic"><span>❄</span><b>Arctic</b><small>Cool blue</small></button>
           <button type="button" class="v26-environment-chip" data-v26-environment="sunset"><span>☼</span><b>Sunset</b><small>Warm coral haze</small></button>
           <button type="button" class="v26-environment-chip" data-v26-environment="pure-black"><span>■</span><b>Pure Black</b><small>Minimal contrast mode</small></button>
         </div>
@@ -120,7 +120,7 @@ function v26InjectUI() {
     const soundRow = $('#settingSound')?.closest('.setting-row');
     soundRow?.insertAdjacentHTML('afterend', `
       <div class="setting-row v26-setting-row"><div><b>Haptic Feedback</b><small>Light vibration on progress and completion</small></div><label class="switch"><input id="settingHaptics" type="checkbox" checked aria-label="Haptic feedback"><span></span></label></div>
-      <div class="setting-row v26-setting-row"><div><b>Interface Micro Sounds</b><small>Soft taps, success chimes and premium UI tones</small></div><label class="switch"><input id="settingSoundDesign" type="checkbox" checked aria-label="Interface micro sounds"><span></span></label></div>
+      <div class="setting-row v26-setting-row"><div><b>Interface sounds</b><small>Play a tone when you press a button</small></div><label class="switch"><input id="settingSoundDesign" type="checkbox" checked aria-label="Interface micro sounds"><span></span></label></div>
     `);
   }
 
@@ -128,7 +128,7 @@ function v26InjectUI() {
     const host = $('.progress-lower-grid');
     host?.insertAdjacentHTML('afterend', `
       <article id="v26StoryPanel" class="panel v26-story-panel" aria-labelledby="v26StoryTitle">
-        <div class="section-title"><div><span class="eyebrow">STORYTELLING</span><h3 id="v26StoryTitle">Your weekly story</h3></div><button id="v26OpenWeeklyReview" class="ghost tiny" type="button">Weekly Review</button></div>
+        <div class="section-title"><div><span class="eyebrow">REFLECTION</span><h3 id="v26StoryTitle">Your weekly story</h3></div><button id="v26OpenWeeklyReview" class="ghost tiny" type="button">Weekly Review</button></div>
         <div id="v26StoryCards" class="v26-story-cards"></div>
       </article>
     `);

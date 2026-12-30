@@ -5,14 +5,14 @@ body.v25-premium-liquid #topbar .avatar {
   color:var(--space-text); border:1px solid var(--space-line)!important; box-shadow:none!important;
 }
 body.v25-premium-liquid #topbar .avatar::before { display:none!important; }
-body.v25-premium-liquid .support-link, body.v25-premium-liquid .today-journal {
+body.v25-premium-liquid .support-link, body.v25-premium-liquid .checkin {
   background:var(--space-elevated); color:var(--space-accent); border:1px solid var(--space-line);
   min-height:44px; width:auto; padding:0 15px; border-radius:14px; cursor:pointer;
   font:600 14px/1.3 system-ui,sans-serif; display:inline-flex; align-items:center;
   justify-content:center; gap:7px; white-space:nowrap;
 }
 body.v25-premium-liquid .support-link .spark-icon { width:17px; height:17px; }
-body.v25-premium-liquid .support-link:hover,body.v25-premium-liquid .today-journal:hover { border-color:var(--space-accent); }
+body.v25-premium-liquid .support-link:hover,body.v25-premium-liquid .checkin:hover { border-color:var(--space-accent); }
 body.v25-premium-liquid #view-dashboard .dashboard-head { margin:0 0 22px!important; min-height:0!important; }
 #todayDate { display:block; font-size:14px; color:var(--space-muted); margin-top:5px; }
 body.v25-premium-liquid #view-dashboard .dashboard-head-actions { display:flex; gap:8px; align-items:center; }
@@ -68,7 +68,7 @@ body.v25-premium-liquid :is(a,button,summary,input,select,textarea):focus-visibl
   body.v25-premium-liquid #topbar #soundToggle { display:none!important; }
   body.v25-premium-liquid #sparkToolDialog .support-link { padding:0 10px; }
   #sparkToolDialog .spark-toolkit-kicker { font-size:10px; letter-spacing:.08em; }
-  body.v25-premium-liquid #view-dashboard .today-journal { padding:0 11px; }
+  body.v25-premium-liquid #view-dashboard .checkin { padding:0 11px; }
 }
 @media(max-width:365px) {
   body.v25-premium-liquid .support-link .spark-icon { display:none; }

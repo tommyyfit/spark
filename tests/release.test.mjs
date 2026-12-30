@@ -15,7 +15,7 @@ test('Pages build includes only public assets and has local resource references'
   }
   assert.ok(existsSync('out/assets/share.jpg'));
   assert.doesNotMatch(html,/<script[^>]*src="https?:|signin-with-chatgpt/);
-  assert.doesNotMatch(read('dist/app.v47.js'),/\/api\/cloud|sendBeacon\(/);
+  assert.doesNotMatch(read('dist/app.v48.js'),/\/api\/cloud|sendBeacon\(/);
   assert.doesNotMatch(read('sw.js'),/__REVISION__/);
   assert.match(read('_headers'),/script-src 'self';/);
   assert.match(read('_headers'),/frame-ancestors 'none'/);
@@ -23,7 +23,7 @@ test('Pages build includes only public assets and has local resource references'
 });
 
 test('No locked backup reminder and no automatic feedback in gentle mode', () => {
-  const script = read('dist/app.v47.js');
+  const script = read('dist/app.v48.js');
   assert.doesNotMatch(script,/BACKUP REQUIRED|showBackupReminder\('required'\)/);
   assert.match(script,/function v25OpenFeedback\(.*?\) \{\s*if \(state.gentleMode\) return;/);
   assert.match(script,/if \(state.gentleMode \|\| !state.notifications\) return;/);

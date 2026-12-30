@@ -58,6 +58,21 @@ def check(browser, url, folder):
             nav = page.locator('.mobile-nav').bounding_box()
             assert nav and 700 < nav['y'] < 800
         assert page.locator('#topbar [data-support]').is_visible()
+    click('#view-dashboard [data-checkin]')
+    assert page.locator('#moodDialog').is_visible()
+    page.keyboard.press('Escape')
+    for view, control in [('reset', '#startBreathing'), ('focus', '#startFocus')]:
+        click(f'.daily-tools [data-view={view}]')
+        assert page.locator(control).is_visible()
+        click('.mobile-nav [data-view=dashboard]')
+    click('.mobile-nav [data-view=settings]')
+    for section in page.locator('#view-settings details.preferences').all():
+        section.locator('summary').click()
+        assert section.locator('h3, .setting-row').first.is_visible()
+        section.locator('summary').click()
+    assert page.locator('#openRecoveryCenter').is_visible()
+    click('.mobile-nav [data-view=dashboard]')
+    print('PASS daily shortcuts, check-in and settings groups')
     click('#pauseRoomStart')
     assert page.evaluate('tracks === 0')
     page.select_option('#pauseSound', 'shore')
