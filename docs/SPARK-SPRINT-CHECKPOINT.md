@@ -2,12 +2,12 @@
 
 ## Current state
 - Started: 2026-12-30 12:29 Europe/Prague. Deadline: 2026-12-31 12:09 Europe/Prague.
-- Stable production: 0.6.0, main `c08bc2632bfbbb7cc71f6381e366930c51ceb08c`.
+- Stable production: 0.6.1, main `5c7bb1f9219b8f0bdedd47e30d79829922955390`.
 - Work branch: `baddy/spark-sprint-070`; checkpoint is development-only, not a production feature.
-- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Cycle 3: COMPLETE. Cycle 4: COMPLETE. Cycle 5: COMPLETE. Completed cycles: 5.
+- Cycle 1: COMPLETE. Cycle 2: COMPLETE. Cycle 3: COMPLETE. Cycle 4: COMPLETE. Cycle 5: COMPLETE. Cycle 6: COMPLETE. Completed cycles: 6.
 - Verify previous cycle state before beginning a subsequent cycle. No concurrent/conflicting writes; no force push.
 - Confirmed baseline: 84/84 tests passed and actual 0.5.4→0.5.5 live upgrade preserved synthetic journal and theme; desktop/mobile interactivity and offline tested.
-- Next priority: Privacy, Settings and PWA refinements based on demonstrated friction; preserve offline, safeguards and existing data. Avoid repeating verified work.
+- Next priority: Performance and Accessibility, based on demonstrated friction and measured outcomes; preserve all safeguards and existing data. Avoid repeating verified work.
 - Privacy: local data, offline functionality, existing backup safeguards and no tracking remain mandatory. No unverified release.
 
 ## Cycle log
@@ -55,3 +55,5 @@
 - 17:15 CET: Cycle 6 STARTED from verified main 0.6.0 `c08bc2632bfbbb7cc71f6381e366930c51ceb08c`; six native GPT-6.2 Astra Ultra agents on Privacy & Sources, browser storage, backup/recovery truth, update status, Sound & Motion settings, and independent release QA. Isolated copies, root integrates; candidate 0.6.1 only if all release checks pass. No production changes yet.
 
 - 17:20 CET: Cycle 6 frozen candidate 0.6.1 build 56549c4476bffe64. Integrated 21 source/docs/tests, 89/89 unit tests. Independent actual update, offline, two-tab gate, preserved journal/draft/theme/motion, prior encrypted backup restore, unsupported APIs and accessibility passed. Targeted integration and cross-app passed; final backup regression still running. No production change yet.
+
+- 17:23 CET: Cycle 6 COMPLETE. Actual 0.6.1 main `5c7bb1f9219b8f0bdedd47e30d79829922955390`, tested frozen build 56549c4476bffe64. Six native GPT-6.2 Astra Ultra roles completed. Privacy & Sources: four storage scopes, upfront unencrypted-local warning, clear erase/download limits and six original sources retained, sticky accessible close. Storage: null usage formerly shown as 0%, impossible usage>quota rejected, tiny usage shown <1%, unavailable/read-only controls and consent-based persistence clarified. Backup: imported file no longer described as last export, recorded export-or-restore timestamp with year, local snapshots vs external file clearly distinguished, no file-existence claim. PWA: actual HTTP 503 worker registration failure formerly hid update action; now same-tab retry without reload, honest offline, unavailable, first install and reconnect states. Sound & Motion: four existing controls consolidated, 42×24→48×48 native targets, clickable labels and visible On/Off, persisted preferences, system reduced-motion honored without unwanted audio. 21 changed source/docs/tests blobs verified on candidate `5c1f88bf24056e811d46564b214866273272694e`. 89/89 unit + all eight final integrated browser regressions passed, including plain/protected export, wrong password, tampered file, restore, readback snapshot, reload, password not persisted and cross-tab protection. Independent actual 0.6.0→0.6.1 F5/Later/manual/2-tab gate, preserved saved journal + tab draft + Ocean/motion off, offline reload, older encrypted backup in clean profile; unsupported SW/storage and reconnect; dialogue names/focus/keyboard/dismiss/return, no off-origin traffic or JS errors; Chromium 158, not Safari/physical-device; storage permission/eviction scenarios use controlled API fixtures. Pages 52790522319 SUCCESS; five production files HTTP 200 byte-identical. Cycle 06 annotated PDF, 8 pages https://drive.google.com/file/d/1g012ai5QmDbzjXDa-0wXQGanqC95Sozp/view (542523 bytes, SHA256 fbacce70bb58b2aa65f2f1e692d2f91cc99466bd9a05d8d2ec7746fba53fb344 verified Drive). Next 18:09 CET: Performance/Accessibility; avoid repeating verified work, no forced version bump or unsupported claim.
