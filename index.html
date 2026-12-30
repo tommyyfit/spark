@@ -1017,8 +1017,9 @@
   <dialog id="v24CommandDialog" class="modal-card v24-command-dialog" aria-labelledby="v24CommandTitle">
     <button class="modal-close" data-close="v24CommandDialog" aria-label="Close command palette"><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-close"></use></svg></button>
     <div class="v24-command-head"><span class="eyebrow">COMMAND PALETTE</span><h2 id="v24CommandTitle">What do you want to do?</h2><p>Search or use the keyboard. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anytime.</p></div>
-    <label class="v24-command-search"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-search"></use></svg></span><input id="v24CommandSearch" autocomplete="off" placeholder="Search actions, views or settings…" aria-label="Search commands"><kbd>Esc</kbd></label>
+    <label class="v24-command-search"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-search"></use></svg></span><input id="v24CommandSearch" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="v24CommandList" autocomplete="off" placeholder="Search actions, views or settings…" aria-label="Search commands"><kbd>Esc</kbd></label>
     <div id="v24CommandList" class="v24-command-list" role="listbox" aria-label="Available commands"></div>
+    <div id="v24CommandEmpty" role="status" aria-live="polite"></div>
   </dialog>
 
   <!-- V24 Dashboard Customizer -->

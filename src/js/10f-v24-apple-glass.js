@@ -89,20 +89,58 @@ function v24FilteredCommands() {
   return visible.filter(c => `${c.title} ${c.hint} ${c.words}`.toLowerCase().includes(q));
 }
 
-function v24RenderCommandPalette() {
-  const list = $('#v24CommandList');
-  if (!list) return;
-  const commands = v24FilteredCommands();
-  v24CommandIndex = Math.max(0, Math.min(v24CommandIndex, Math.max(0, commands.length - 1)));
-  list.innerHTML = commands.length ? commands.map((c, i) => `
-    <button type="button" class="v24-command-row ${i === v24CommandIndex ? 'selected' : ''}" data-v24-command="${c.key}" role="option" aria-selected="${i === v24CommandIndex}">
-      <span>${sparkUiIcon(c.icon)}</span><div><b>${c.title}</b><small>${c.hint}</small></div><em><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em>
-    </button>`).join('') : '<div class="v24-command-empty"><span><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-search"></use></svg></span><b>No command found</b><small>Try “focus”, “theme”, “backup” or “calendar”.</small></div>';
-  $$('[data-v24-command]', list).forEach(btn => btn.addEventListener('click', () => {
-    $('#v24CommandDialog')?.close();
-    v24LaunchAction(btn.dataset.v24Command);
-  }));
+// Keep real DOM focus on the combobox. Arrow keys move the active option,
+// not keyboard focus, and do not replace the results or their accessibility nodes.
+function v24SelectCommand(index) {
+  const list = $('#v24CommandList'), field = $('#v24CommandSearch');
+  const rows = list.children;
+  if (!rows.length) {
+    v24CommandIndex = -1;
+    field.removeAttribute('aria-activedescendant');
+    return;
+  }
+  const next = Math.max(0, Math.min(index, rows.length - 1));
+  const previous = list.querySelector('[aria-selected="true"]');
+  const row = rows[next];
+  if (previous !== row) {
+    if (previous) { previous.classList.remove('selected'); previous.setAttribute('aria-selected', 'false'); }
+    row.classList.add('selected');
+    row.setAttribute('aria-selected', 'true');
+  }
+  v24CommandIndex = next;
+  field.setAttribute('aria-activedescendant', row.id);
+  // Only scroll the results, never the outer dialog/page or the search field.
+  const region = list.getBoundingClientRect(), selected = row.getBoundingClientRect();
+  if (selected.bottom > region.bottom) list.scrollTop += selected.bottom - region.bottom;
+  else if (selected.top < region.top) list.scrollTop -= region.top - selected.top;
 }
+
+function v24RenderCommandPalette() {
+  const list = $('#v24CommandList'), field = $('#v24CommandSearch');
+  if (!list || !field) return;
+  const commands = v24FilteredCommands();
+  list.innerHTML = commands.map(c => `
+    <button type="button" class="v24-command-row" id="spark-command-${c.key}" data-v24-command="${c.key}" role="option" aria-selected="false" tabindex="-1">
+      <span>${sparkUiIcon(c.icon)}</span><div><b>${c.title}</b><small>${c.hint}</small></div><em><svg class="spark-icon spark-ui-icon" aria-hidden="true" focusable="false"><use href="#spark-icon-right"></use></svg></em>
+    </button>`).join('');
+  list.hidden = !commands.length;
+  field.setAttribute('aria-expanded', String(Boolean(commands.length)));
+  $('#v24CommandEmpty').textContent = commands.length ? '' : 'No command found. Try “focus”, “theme”, “backup” or “calendar”.';
+  v24SelectCommand(0);
+}
+
+$('#v24CommandList')?.addEventListener('click', event => {
+  const row = event.target.closest('[data-v24-command]');
+  if (!row) return;
+  $('#v24CommandDialog')?.close();
+  v24LaunchAction(row.dataset.v24Command);
+});
+$('#v24CommandDialog')?.addEventListener('close', event => {
+  if (event.currentTarget.open) return;
+  const field = $('#v24CommandSearch');
+  field.setAttribute('aria-expanded','false');
+  field.removeAttribute('aria-activedescendant');
+});
 
 function v24OpenCommandPalette() {
   const dialog = $('#v24CommandDialog');
@@ -117,10 +155,13 @@ function v24OpenCommandPalette() {
 $('#openCommandPalette')?.addEventListener('click', v24OpenCommandPalette);
 $('#v24CommandSearch')?.addEventListener('input', () => { v24CommandIndex = 0; v24RenderCommandPalette(); });
 $('#v24CommandSearch')?.addEventListener('keydown', event => {
-  const commands = v24FilteredCommands();
-  if (event.key === 'ArrowDown') { event.preventDefault(); v24CommandIndex = Math.min(commands.length - 1, v24CommandIndex + 1); v24RenderCommandPalette(); }
-  if (event.key === 'ArrowUp') { event.preventDefault(); v24CommandIndex = Math.max(0, v24CommandIndex - 1); v24RenderCommandPalette(); }
-  if (event.key === 'Enter' && commands[v24CommandIndex]) { event.preventDefault(); $('#v24CommandDialog')?.close(); v24LaunchAction(commands[v24CommandIndex].key); }
+  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault(); v24SelectCommand(v24CommandIndex + (event.key === 'ArrowDown' ? 1 : -1));
+  } else if (event.key === 'Enter') {
+    const row = $('#v24CommandList')?.children[v24CommandIndex];
+    if (row) { event.preventDefault(); row.click(); }
+  }
 });
 document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]:not(#v24CommandDialog)')) return;
@@ -176,11 +217,11 @@ $('#refreshDailyPlan')?.addEventListener('click', () => { v24RenderDailyPlan(); 
 
 // ----- Stats Calendar -----
 let v24CalendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-function sparkDayDisplayStatus(current, key) {
+function sparkDayDisplayStatus(current, key, historyDays) {
   const row = current.dailyStats?.[key] || {};
   const scored = ['wins','focusSessions','resetSeconds','moodCheckins'].some(field => Number(row[field]) > 0);
   const mood = current.moodEntries?.[key]?.mood;
-  const recorded = scored || (Number.isInteger(mood) && mood >= 1 && mood <= 5) || Number(row.xp)>0 || Number(current.dailyXp?.[key])>0 || (current.activityHistory || []).some(entry => entry && Number.isFinite(entry.at) && localDateKey(new Date(entry.at)) === key);
+  const recorded = scored || (Number.isInteger(mood) && mood >= 1 && mood <= 5) || Number(row.xp)>0 || Number(current.dailyXp?.[key])>0 || (historyDays ? historyDays.has(key) : (current.activityHistory || []).some(entry => entry && Number.isFinite(entry.at) && localDateKey(new Date(entry.at)) === key));
   return {recorded, scored};
 }
 function v24CalendarScore(key) {
@@ -195,6 +236,13 @@ function v24RenderCalendar() {
   if (!grid) return;
   const y = v24CalendarCursor.getFullYear(), m = v24CalendarCursor.getMonth();
   const first = new Date(y,m,1), days = new Date(y,m+1,0).getDate(), today = localDateKey();
+  // A fresh, render-local index: history can change in place after an action,
+  // restore or rollover. Never persist it or inspect personal note contents.
+  const historyDays = new Set(), from = first.getTime(), until = new Date(y,m+1,1).getTime();
+  for (const entry of state.activityHistory || []) {
+    const at = entry?.at;
+    if (Number.isFinite(at) && at >= from && at < until) historyDays.add(localDateKey(new Date(at)));
+  }
   const offset = (first.getDay()+6)%7, gentle = state.gentleMode === true;
   const monthLabel = $('#v24CalendarMonth');
   if (monthLabel) {
@@ -214,7 +262,7 @@ function v24RenderCalendar() {
     const date = new Date(y,m,d), key = localDateKey(date), score = v24CalendarScore(key);
     const level = score <= 0 ? 0 : score <= 2 ? 1 : score <= 5 ? 2 : score <= 9 ? 3 : 4;
     const xp = Math.max(0,Number(state.dailyStats?.[key]?.xp)||Number(state.dailyXp?.[key])||0);
-    const evidence = sparkDayDisplayStatus(state,key);
+    const evidence = sparkDayDisplayStatus(state,key,historyDays);
     // Keep an actual local record readable even after a timezone or device-clock change.
     const unavailable = key > today && !evidence.recorded, isToday = key === today;
     const displayLevel = gentle ? Number(evidence.recorded) : level;

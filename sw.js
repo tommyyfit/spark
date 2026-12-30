@@ -14,15 +14,49 @@ const FILES = [
   'assets/spark-app-icon-512.png', 'assets/quiet-lake.webp', 'assets/quiet-lake.gif',
   'assets/spark-creator-sun.webp'
 ].map(file => new URL(file, ROOT).href);
+const IMAGE_HASHES = /* spark:release-image-hashes */ {};
+const imageIntegrity = new Map(Object.entries(IMAGE_HASHES).map(([path, digest]) => [new URL(path, ROOT).href, digest]));
 const allowed = new Set(FILES);
 const pages = new Set(['', 'index.html', 'spark', 'spark.html'].map(path => ROOT.pathname + path));
+// Reuse only public image bytes proven identical to this release. Non-image
+// resources always come from the network. Missing/invalid cache entries or
+// unavailable byte checks fall back to a normal integrity-checked fetch.
+async function installShell(cache) {
+  let previous;
+  try {
+    const names = await caches.keys();
+    const name = names.reverse().find(n => n !== CACHE && n.startsWith(CACHE_PREFIX) &&
+      /^v\d+\.\d+\.\d+-[0-9a-f]{16}$/.test(n.slice(CACHE_PREFIX.length)));
+    if (name && self.crypto?.subtle) previous = await caches.open(name);
+  } catch { /* Cache lookup is optional; the full shell remains required. */ }
+
+  const requests = await Promise.all(FILES.map(async url => {
+    const integrity = imageIntegrity.get(url);
+    if (previous && integrity) {
+      try {
+        const response = await previous.match(url);
+        if (response?.ok && response.type === 'basic' && response.url === url &&
+            !response.redirected && response.headers.get('Content-Type')?.toLowerCase().startsWith('image/')) {
+          const bytes = await response.clone().arrayBuffer();
+          const digest = new Uint8Array(await self.crypto.subtle.digest('SHA-256', bytes));
+          if ('sha256-' + btoa(String.fromCharCode(...digest)) === integrity) {
+            await cache.put(url, response);
+            return null;
+          }
+        }
+      } catch { /* A bad or evicted entry must never prevent a network retry. */ }
+    }
+    return new Request(url, {cache:'reload', ...(integrity ? {integrity} : {})});
+  }));
+  await cache.addAll(requests.filter(Boolean));
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     try {
       // Static hosts may cache index.html between releases. Bypass that
       // HTTP cache and reject a mismatched shell before taking control.
-      await cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})));
+      await installShell(cache);
       const shell = await cache.match(ROOT.href);
       const html = shell && await shell.text();
       if (!html || !html.includes('name="application-version" content="__SPARK_VERSION__"')) {

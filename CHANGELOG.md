@@ -1,5 +1,12 @@
 # Release history
 
+## 0.6.2 — 2026-12-30
+
+- Improved command search for keyboard and assistive technology: the active result stays visible, is announced as selected, and arrow navigation no longer rebuilds the result list.
+- Reduced calendar rendering work by indexing recorded days once per visible month and skipping hidden or duplicate calendar passes. The data and calendar appearance are unchanged.
+- Reused unchanged public images during PWA installation only after verifying their release SHA-256 integrity. Missing or changed images are fetched and verified; update consent, atomic shell installation and offline functionality remain intact.
+- Improved text reflow in narrow layouts with enlarged text: practice titles, section headings and theme labels have the space to wrap without clipping.
+
 ## 0.6.1 — 2026-12-30
 
 - Reorganized Privacy & sources into clear explanations of temporary exercises, tab drafts, local saved data and downloads. Kept all six original research references and existing safety guidance.
