@@ -1,0 +1,25 @@
+.now-picker{margin:16px 0;padding:20px;border:1px solid var(--space-line);border-radius:22px;background:var(--space-surface);color:var(--space-text)}
+.now-picker h4{margin:0 0 6px;font-size:1.25rem}
+.now-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+body .now-picker .now-chips button{min-height:48px;padding:8px 12px;border:1px solid var(--space-line);border-radius:999px;background:transparent;color:var(--space-text);font-weight:600;cursor:pointer;transition:none}
+
+body .now-picker .now-chips button[aria-pressed="true"]{background:var(--space-accent);border-color:var(--space-accent);color:var(--space-bg)}
+.now-result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--space-line)}
+.now-result[hidden]{display:none}
+.now-result b{font-size:1.1rem}
+.now-result p{margin:4px 0 0;color:var(--space-muted)}
+body .now-picker .now-go{min-height:48px;padding:0 32px;border:0;border-radius:999px;background:var(--space-accent);color:var(--space-bg);font-weight:700;cursor:pointer}
+#view-dashboard .pause-room-hero{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  body.motion-pass #view-dashboard.active .pause-room-hero>img{animation:now-drift 24s ease-in-out 2 alternate}
+  body.motion-pass .now-result:not([hidden]){animation:now-in .3s ease-out}
+  body.motion-pass .now-picker .now-chips button{transition:background-color .2s,border-color .2s}
+}
+@keyframes now-drift{to{transform:scale(1.08)}}
+@keyframes now-in{from{opacity:0;transform:translateY(6px)}}
+
+.now-picker .now-note{margin:0 0 14px;color:var(--space-muted);line-height:1.5}
+.now-picker .now-result > div{min-width:0;flex:1 1 180px}
+.now-picker .now-chips button[aria-pressed="true"]{font-weight:750}
+.now-picker button:focus-visible,.week-start:focus-visible{outline:2px solid var(--space-accent);outline-offset:3px}
+@media(max-width:480px){.now-picker{padding:16px}.now-picker .now-go{width:100%}}

@@ -235,7 +235,7 @@ def check_clarity_routes(browser, url):
     page.locator('#view-progress.active').wait_for()
     assert page.locator('#view-progress .page-top>.back').is_hidden()
     assert page.locator('#view-progress .chart-panel').is_hidden()
-    assert page.locator('#sparkWeekSummary').inner_text().startswith('No activities')
+    assert page.locator('#sparkWeekSummary').inner_text().startswith('No activity')
     assert page.locator('#v24StatsCalendar [role=gridcell][aria-label*="No entry"]').count() > 0
     assert '0 XP' not in page.locator('#v24StatsCalendar').inner_text()
     desktop=page.locator('#topbar .app-nav')
@@ -260,10 +260,10 @@ def check_clarity_routes(browser, url):
     page.locator('#topbar [data-view=settings]').filter(visible=True).first.click()
     assert page.locator('#view-settings').is_visible()
     assert page.locator('#view-settings .page-top>.back').is_hidden()
-    assert 'No backup file exported yet' in page.locator('#backupSettingsSummary').inner_text()
+    assert 'Saved in this browser' in page.locator('#backupSettingsSummary').inner_text()
     page.locator('#openRecoveryCenter').click()
     assert page.locator('#recoveryExport').is_visible()
-    assert page.locator('#backupExternalStatus').inner_text() == 'Not exported yet'
+    assert page.locator('#backupExternalStatus').inner_text() == 'No file recorded'
     assert page.locator('#runFullDiagnostics').is_hidden()
     page.locator('.recovery-advanced summary').click()
     assert page.locator('#runFullDiagnostics').is_visible()

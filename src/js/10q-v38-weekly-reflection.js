@@ -39,7 +39,10 @@ function renderGentleWeek() {
   const {days,rows,checkins,missingMoods,prompt} = sparkWeekSnapshot(state);
   const range = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric'});
   document.getElementById('sparkWeekDates').textContent = (range.formatRange ? range.formatRange(days[0].date, days[6].date) : [range.format(days[0].date),range.format(days[6].date)].join(' to '));
-  const recordedDays=days.filter(day=>sparkDayDisplayStatus(state,localDateKey(day.date)).recorded).length;
+  const historyDays = new Set((state.activityHistory || []).filter(entry => entry && Number.isFinite(entry.at)).map(entry => localDateKey(new Date(entry.at))));
+  const recorded = days.map(day=>sparkDayDisplayStatus(state,localDateKey(day.date),historyDays).recorded);
+  const recordedDays=recorded.filter(Boolean).length;
+  if (typeof renderSparkWeekRhythm === 'function') renderSparkWeekRhythm(days, recorded);
   const summary=recordedDays===1 ? 'One day with recorded activity.' : `${recordedDays} days with recorded activity.`;
   document.getElementById('sparkWeekSummary').textContent = recordedDays
     ? (rows.length ? summary : summary + ' No session breakdown is available for these dates.')

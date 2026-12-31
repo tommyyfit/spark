@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CURRENT = (ROOT / 'VERSION').read_text().strip()
 NEXT = '.'.join(CURRENT.split('.')[:-1] + [str(int(CURRENT.split('.')[-1]) + 1)])
 
+def controller(page):
+    # Poll the actual browser state without CSP-prohibited eval-based waitForFunction.
+    for _ in range(150):
+        if page.evaluate('navigator.serviceWorker.controller !== null'): return
+        page.wait_for_timeout(100)
+    raise AssertionError('No service worker controller')
+
 def main():
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
@@ -37,7 +44,7 @@ def main():
                 ctx=browser.new_context(viewport={'width':390,'height':820})
                 page=ctx.new_page()
                 page.goto(url)
-                page.wait_for_function('navigator.serviceWorker.controller !== null')
+                controller(page)
                 expect(page.locator('#sparkUpdateNotice')).to_be_hidden()
                 page.locator('.today-journal').click()
                 page.locator('#journalText').fill('Synthetic update retention test')
@@ -45,7 +52,7 @@ def main():
                 page.locator('#journalClose').click()
                 other=ctx.new_page()
                 other.goto(url)
-                other.wait_for_function('navigator.serviceWorker.controller !== null')
+                controller(other)
                 selected[0]=str(copy/'out')
                 page.reload()
                 expect(page.locator('#sparkUpdateNotice')).to_be_visible(timeout=20000)

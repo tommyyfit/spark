@@ -1,5 +1,11 @@
 # Release history
 
+## 0.8.0 — 2026-12-31
+
+- Added a voluntary, unsaved six-option Today picker that opens the existing practices and tools, with a time-of-day greeting.
+- Added a seven-day activity rhythm to Progress, based on the same recorded-day evidence as the weekly reflection. An empty week offers one optional one-minute pause.
+- Refined focus, motion, and theme-aware styling; no changes to saved data, backup format or safety checks.
+
 ## 0.7.0 — 2026-12-30
 
 - Added Daylight, an optional light environment with coordinated accent palettes and readable, consistent components, while retaining the default dark appearance and saved settings.

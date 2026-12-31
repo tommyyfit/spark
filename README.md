@@ -1,12 +1,12 @@
 # SPARK
 
-**Version 0.7.0** · [Release history](CHANGELOG.md).
+**Version 0.8.0** · [Release history](CHANGELOG.md).
 
 ![SPARK — Take a moment for yourself](assets/share.jpg)
 
 Take a one-minute pause, settle into a focus session or write a private note. SPARK runs in your browser without an account. After the first successful load, you can reopen it offline if your browser retains the site data.
 
-**Today** opens breathing, focus and journal tools in one tap. **Explore** offers short practices for grounding, worry and low energy. **Progress** lets you revisit your check-ins. Sound is optional, and Gentle Mode hides scores and streaks by default. Appearance includes a light Daylight environment and six accent palettes, alongside the original dark environments.
+**Today** opens breathing, focus and journal tools in one tap and offers an optional, unsaved “How are you right now?” picker. **Explore** offers short practices for grounding, worry and low energy. **Progress** lets you revisit your check-ins and see seven days of recorded activity. Sound is optional, and Gentle Mode hides scores and streaks by default. Appearance includes a light Daylight environment and six accent palettes, alongside the original dark environments.
 
 SPARK is for everyday wellbeing in adults. It does not diagnose or treat illness. Nobody monitors your entries. If you are in immediate danger, call local emergency services (112 in the EU). [Support and research](docs/SAFETY.md)
 
